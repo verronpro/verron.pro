@@ -5,7 +5,7 @@ date: 2024-02-01 09:00:00
 categories: [ personal ]
 tags: [ beijing, career-change, relocation, china, energy, software-development, open-source, office-stamper, life-update ]
 author: Joseph
-description: Moving to Beijing to reunite with my significant other after years of separation due to pandemic restrictions. Transitioning from Software Craftsmanship Coach at a digital factory in Paris to IT Manager at the Chinese subsidiary of a major energy company, while continuing to maintain my open-source project office-stamper and share insights on software development best practices.
+description: Reuniting in Beijing after pandemic years apart — trading a coaching role in Paris for an IT Manager post in energy, while keeping office-stamper alive.
 ---
 
 After 14 years together and years of separation due to pandemic restrictions,

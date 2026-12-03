@@ -5,7 +5,7 @@ date: 2023-04-01 09:00:00
 categories: [ office-stamper ]
 author: Joseph
 tags: [ office-stamper,testing, java, templates, docs-as-code, wordprocessingml, agility, craftsmanship, test-infrastructure, refactoring, tables, java17, debugging-tool ]
-description: Before fixing a tricky table‑cell bug, we invested in inspectable outputs, modern Java patterns, and stable assertions—turning infrastructure into leverage for complex WordprocessingML debugging.
+description: Before fixing a tricky table-cell bug — inspectable outputs, modern Java patterns, and stable assertions as leverage for WordprocessingML debugging.
 ---
 
 Before fixing a table cell bug, invest in the tools to understand it — this

@@ -5,7 +5,7 @@ date: 2024-04-01
 categories: [ office-stamper ]
 tags: [ office-stamper, java, templates, testing, extensibility, pptx, pptx4j, docx4j ]
 author: Joseph
-description: A deep dive into adding PowerPoint (PPTX) stamping to Office‑stamper as a bounded adapter, validating that the engine model scales to a new format without polluting the core.
+description: Adding PowerPoint (PPTX) stamping to Office-stamper as a bounded adapter — proof the engine model scales to a new format without polluting the core.
 ---
 
 PPTX stamping was added as a bounded adapter, proving the engine scales to a new

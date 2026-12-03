@@ -5,7 +5,7 @@ date: 2023-11-01
 categories: [ office-stamper ]
 tags: [ office-stamper,testing, craftsmanship, agility, docs-as-code, solo-maintainer, enterprise, readability, maintainability ]
 author: Joseph
-description: Centralized test assertion descriptions to make failures readable, replacing brittle object dumps with domain-meaningful narratives that accelerate debugging and onboard contributors.
+description: Centralizing test assertion descriptions so failures read like narratives instead of object dumps — faster debugging and easier onboarding.
 ---
 
 Centralized test result descriptions across 157 test cases, replacing ad-hoc

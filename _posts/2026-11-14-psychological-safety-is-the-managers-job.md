@@ -5,9 +5,7 @@ date: 2026-11-14
 categories: [ governance ]
 tags: [ leadership, psychological-safety, management, reorganization, morale ]
 author: Joseph
-description: >
-  A reorganisation handed one of my direct reports a scope I didn't own, and I stepped back because
-  he was autonomous. The result was two weeks of sick leave for depression.
+description: A reorganisation handed one of my reports a scope I didn't own, and I stepped back because he was autonomous. Two weeks of sick leave for depression.
 toc: true
 ---
 

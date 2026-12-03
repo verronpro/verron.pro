@@ -5,10 +5,7 @@ date: 2026-06-01
 categories: [ maven, debugging ]
 tags: [ velocity, maven-skin, date, tooling, craftsmanship ]
 author: Joseph
-description: >
-  How I chased a missing footer year in a custom Maven skin and solved it with
-  old‑school debugging: render `getClass().getSimpleName()` to learn what `$date`
-  really is, then read the source. The real lesson is mindfulness and knowing your tools.
+description: Chasing a missing footer year in a custom Maven skin — what `$date` really is, reading the source, and the mindfulness of old-school debugging.
 toc: true
 ---
 

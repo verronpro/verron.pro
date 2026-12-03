@@ -5,10 +5,7 @@ date: 2026-06-15
 categories: [ office-stamper, tutorial ]
 tags: [ cli, troubleshooting, java, diagnostics, dry-run ]
 author: Joseph
-description: >
-  Stop guessing why your template is failing. The office-stamper CLI ships a
-  diagnostic mode, a dry-run validator, and a traceability report — here is how
-  to use all three to find the root cause fast.
+description: Stop guessing why a DOCX template fails — the office-stamper CLI's diagnostic mode, dry-run validator, and traceability report find root causes fast.
 toc: true
 ---
 

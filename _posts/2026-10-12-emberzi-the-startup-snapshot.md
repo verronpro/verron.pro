@@ -5,9 +5,7 @@ date: 2026-10-12
 categories: [ emberzi ]
 tags: [ emberzi, performance, react-native, caching ]
 author: Joseph
-description: >
-  Startup was 7.6 seconds, and a content snapshot that was supposed to fix it silently never
-  landed. The cause took several days to find, and it was my own sideloaded deck.
+description: Startup took 7.6 seconds, and the content snapshot meant to fix it silently never landed. The cause took days to find — my own sideloaded deck.
 ---
 
 A cold launch took 7.6 seconds: sources, dictionary, projection, then first

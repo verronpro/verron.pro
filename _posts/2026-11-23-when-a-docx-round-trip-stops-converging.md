@@ -5,9 +5,7 @@ date: 2026-11-23
 categories: [ documentation-as-code ]
 tags: [ asciidoc, docx, testing, docs-as-code ]
 author: Joseph
-description: >
-  A DOCX section carries page setup, headers, footers, and inheritance rules. Making those survive
-  AsciiDoc conversion meant treating round-trips as fixed points, not as one successful conversion.
+description: A DOCX section carries page setup, headers, footers, and inheritance. Making them survive AsciiDoc conversion means treating round-trips as fixed points.
 toc: true
 ---
 

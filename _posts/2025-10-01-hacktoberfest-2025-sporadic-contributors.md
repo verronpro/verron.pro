@@ -5,7 +5,7 @@ date: 2025-10-01
 categories: [ community ]
 tags: [ office-stamper, community, craftsmanship, governance ]
 author: Joseph
-description: Join Office-stamper for Hacktoberfest 2025. We're optimizing for high-signal, "sporadic" contributions to move the needle on document processing reliability.
+description: Join Office-stamper for Hacktoberfest 2025 — we're optimizing for high-signal, sporadic contributions to document-processing reliability.
 ---
 
 October is here, and with it, Hacktoberfest 2025. For `office-stamper`, this is

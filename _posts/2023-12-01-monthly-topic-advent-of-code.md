@@ -5,7 +5,7 @@ date: 2023-12-01
 categories: [ community ]
 tags: [ algorithms, craftsmanship, coaching, community, challenge ]
 author: Joseph
-description: Why I practice Advent of Code every December, how it keeps core algorithmic skills fresh, and how it inspired a tiny internal platform to run Extreme Startup-style Katas with colleagues.
+description: Why I practice Advent of Code every December, how it keeps algorithmic skills fresh, and how it inspired an internal kata platform at work.
 ---
 
 Every December, Advent of Code (AoC) drops two small programming puzzles each

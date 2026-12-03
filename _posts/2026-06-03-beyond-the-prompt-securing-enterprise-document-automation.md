@@ -5,9 +5,7 @@ date: 2026-06-03
 categories: [ security ]
 tags: [ ai, security, ciso, governance, office-stamper ]
 author: Joseph
-description: >
-  LLMs are great at writing text and bad at producing compliant documents. The pattern that works
-  is AI for content, deterministic Java for structure and security.
+description: LLMs write great text and non-compliant documents — the pattern that works is AI for content, deterministic Java for structure and security.
 toc: true
 ---
 

@@ -5,9 +5,7 @@ date: 2026-10-19
 categories: [ security ]
 tags: [ security, crisis-management, brand-protection, fraud, china ]
 author: Joseph
-description: >
-  A fraudulent app on a Chinese Android store spent nearly a year using my employer's name to
-  promise investment returns. We found out when the victims came to our office.
+description: A fraudulent Android app used my employer's name for nearly a year to promise investment returns — we found out when the victims came to our office.
 toc: true
 ---
 

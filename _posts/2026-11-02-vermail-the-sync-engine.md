@@ -5,9 +5,7 @@ date: 2026-11-02
 categories: [ vermail ]
 tags: [ vermail, imap, sync, qresync, uidvalidity, java ]
 author: Joseph
-description: >
-  The local store is a rebuildable projection of IMAP, and sync is three conversations: full
-  snapshot, flag delta (CONDSTORE), and state diff (QRESYNC). The interesting part is reconciliation.
+description: The local store is a rebuildable IMAP projection — full snapshot, flag delta (CONDSTORE), state diff (QRESYNC). Reconciliation is the hard part.
 ---
 
 The first decision in Vermail was that the local store is a rebuildable

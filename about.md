@@ -2,7 +2,7 @@
 layout: page
 title: About
 author: Joseph
-description: Joseph Verron — IT Manager & CISO in the energy sector in China, software craftsman, and maintainer of Office-stamper. Caring Coder at the intersection of Java, security, and AI.
+description: Joseph Verron — IT Manager and CISO in China's energy sector, software craftsman, Office-stamper maintainer, writing about Java, security, and AI.
 ---
 
 <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap; margin-bottom:2rem;">

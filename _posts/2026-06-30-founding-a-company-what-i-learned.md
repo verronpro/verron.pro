@@ -5,9 +5,7 @@ date: 2026-06-30
 categories: [ personal ]
 tags: [ partnership, company, proprietary, open-source, china ]
 author: Joseph
-description: >
-  A colleague and I started a company to build apps and services in the age of AI. What I learned
-  about partnerships, proprietary software, and the open-source tools you can no longer lean on.
+description: Starting a company to build apps in the age of AI — lessons on partnerships, proprietary software, and the open-source tools you can no longer lean on.
 toc: true
 ---
 

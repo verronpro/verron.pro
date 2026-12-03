@@ -5,7 +5,7 @@ date: 2026-05-10
 categories: [ office-stamper ]
 tags: [ office-stamper, cli, windows, packaging, jpackage ]
 author: Joseph
-description: Package the Office‑stamper CLI into a portable EXE and a Windows installer using jpackage. Includes verification steps and notes on native executable experiments.
+description: Package the Office-stamper CLI as a portable EXE and Windows installer with jpackage — verification steps and notes on native executables.
 ---
 
 Long‑term goal: provide a friendly command‑line that can batch‑generate documents from business‑friendly sources — Word/PowerPoint/Excel templates with data from CSV/JSON. This post documents the Windows packaging path with `jpackage`, plus a short note on native executable experiments.

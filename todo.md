@@ -1,0 +1,66 @@
+# Blog TODO — from Ahrefs Site Audit reports (Nov 25 + Dec 2, 2026 crawl)
+
+Latest crawl: 96 internal URLs · Health Score 98 · Errors 2 · Warnings 77 · Notices 95.
+Dashboard (full per-URL lists): <https://app.ahrefs.com/site-audit/9763240/issues>
+
+## 1. Add Open Graph tags — 94 URLs flagged (notice) — DONE 2026-12-03
+
+- [x] Created `_includes/head/social.html`:
+  `og:type` (`article` for post/article layouts, `website` elsewhere), `og:title`,
+  `og:description`, `og:url` (canonical), `og:site_name`,
+  `og:image` (`page.image` front matter if set, else site default),
+  `article:published_time` on posts.
+- [x] Included in `_layouts/default.html` `<head>` (after canonical, before favicon/structured data).
+- [x] Generated `assets/images/og-default.png` (1200×630, solarized palette + concentric-circle
+  motif matching the logo). Posts can override with `image:` front matter.
+
+## 2. Add X (Twitter) card tags — 94 URLs flagged (notice) — DONE 2026-12-03
+
+- [x] Same `_includes/head/social.html`:
+  `twitter:card` = `summary_large_image` (default image always exists),
+  `twitter:title`, `twitter:description`, `twitter:image`,
+  `twitter:site`/`twitter:creator` = `@j_verron` (from `_data/authors.yml`).
+
+## 3. Trim long meta descriptions — 27 URLs flagged (warning) — DONE 2026-12-03
+
+- [x] Dashboard not opened; measured instead from the built site (`_site`), threshold >160 chars.
+      Found 32 pages: 10 were falling back to the 273-char `site.description`, 22 had own
+      over-long front matter.
+- [x] `site.description` in `_config.yml` shortened to 146 chars — fixes all 10 fallback pages.
+- [x] All 22 page/post `description:` front matters rewritten to 137–153 chars
+      (about.md + 21 posts; see commit for the list). Rebuild verified: zero pages >160.
+
+## 4. Outdated content — 36 URLs (new notice, Dec 2 crawl) — PARTLY DONE
+
+- [x] `jekyll-last-modified-at` 1.3.2 is ALREADY in Gemfile + Gemfile.lock + `_config.yml`
+      (todo note was stale). `dateModified` in `structured-data.html` therefore tracks the
+      last git commit that touched each file — committing the #3 description edits will
+      refresh `dateModified` for those 22 pages automatically.
+- [ ] The remaining flagged URLs are genuinely stale posts (not touched recently). Refresh
+      content of the ones worth keeping; the flag clears on a later crawl once they're
+      committed again. (Editorial work, not template work.)
+
+## 5. Identify and fix the 2 errors — NEEDS DASHBOARD (blocked)
+
+- [ ] The emails don't name them and I can't log into the Ahrefs dashboard. From here:
+      every sitemap URL on the live site answers 200 (94/94), and the built site has
+      zero broken internal links — so they're likely 404/5xx URLs Ahrefs remembered from
+      earlier crawls, or something only visible in the dashboard.
+- [ ] Open <https://app.ahrefs.com/site-audit/9763240/issues>, filter by Errors, and note
+      the 2 URLs.
+- [x] Bonus finding while probing: genuinely broken OUTGOING external links (404, verified
+      Dec 3 — fix at leisure, these are warnings at best): fosstodon.org/@caringcoder,
+      amazon.com TDD ebook (B095SQ9WP4), nelly-sattari.atlassian.net wiki page,
+      github.com/verronpro/vieilles.photos, github.com/verronpro/office-stamper/stargazers,
+      github.com/verronpro/office-stamper/commit/5241817, github.com/josephverron/{talon,euler,disk-store},
+      github.com/derhuerst/ascii2svg, geek-and-poke.com. (LinkedIn 999, SO/Medium 403 and
+      plantuml/gnu timeouts are bot-blocks, not real breaks.)
+
+## 6. Housekeeping
+
+- [x] Rebuilt locally (`bundle exec jekyll build`) — clean, all checks above verified on output.
+- [ ] Commit + push from Joseph's terminal (sandbox can't use the SSH key); GitHub Actions
+      (`jekyll.yml`) deploys. Next scheduled crawl should drop Warnings ~27 and Notices ~190+.
+- [ ] Security note from the mailbox: an Ahrefs **password reset request** arrived
+      Dec 3 (`support@ahrefs.com`). If you didn't request it, someone probed your
+      account — check Ahrefs login activity and rotate the password if unsure.

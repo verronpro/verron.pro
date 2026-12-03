@@ -5,10 +5,7 @@ date: 2026-06-22
 categories: [ asciidoc, office-stamper ]
 tags: [ asciidoc, docx, docs-as-code, asciidoctor, eclipse-austen, ai ]
 author: Joseph
-description: >
-  The real story behind office-stamper's AsciiDoc journey: from a developer
-  debugging tool to a specialized, AI-assisted converter for DOCX-native
-  features like headers, footnotes, and even SVG previews.
+description: The real story of office-stamper's AsciiDoc journey — from a developer debugging tool to a specialized, AI-assisted converter for DOCX-native features.
 toc: true
 ---
 
