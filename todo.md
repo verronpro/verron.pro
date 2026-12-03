@@ -40,14 +40,19 @@ Dashboard (full per-URL lists): <https://app.ahrefs.com/site-audit/9763240/issue
       content of the ones worth keeping; the flag clears on a later crawl once they're
       committed again. (Editorial work, not template work.)
 
-## 5. Identify and fix the 2 errors — NEEDS DASHBOARD (blocked)
+## 5. Identify and fix the 2 errors — FIXED 2026-12-03 (orphan pages in sitemap)
 
-- [ ] The emails don't name them and I can't log into the Ahrefs dashboard. From here:
-      every sitemap URL on the live site answers 200 (94/94), and the built site has
-      zero broken internal links — so they're likely 404/5xx URLs Ahrefs remembered from
-      earlier crawls, or something only visible in the dashboard.
-- [ ] Open <https://app.ahrefs.com/site-audit/9763240/issues>, filter by Errors, and note
-      the 2 URLs.
+- [x] The 2 errors were `/AGENTS.html` and `/action-plan.html` (Joseph pulled them from the
+      dashboard): pages in the sitemap with ZERO internal links of any kind → Ahrefs
+      "orphan pages in site map" error. They were internal repo docs that Jekyll was
+      publishing as public pages, along with `backfill-plan-2026.html` and `todo.html`
+      (the latter leaked the audit notes incl. the password-reset warning — good riddance).
+- [x] Added an `exclude:` block to `_config.yml` (AGENTS.md, todo.md, action-plan.md,
+      backfill-plan-2026.md, plus README.adoc/pom.xml/renovate.json static junk). Rebuild
+      verified: files gone from `_site` and from `sitemap.xml`; sitemap now has only real
+      content pages.
+- [ ] After deploy, the four old URLs will 404 for a while — Ahrefs will stop flagging them
+      once they fall out of the sitemap; the 404s have no inlinks, so they're harmless.
 - [x] Bonus finding while probing: genuinely broken OUTGOING external links (404, verified
       Dec 3 — fix at leisure, these are warnings at best): fosstodon.org/@caringcoder,
       amazon.com TDD ebook (B095SQ9WP4), nelly-sattari.atlassian.net wiki page,

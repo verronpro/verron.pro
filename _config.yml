@@ -6,6 +6,16 @@ description: >-
 baseurl: ""
 url: "https://verron.pro"
 
+# Internal repo docs — never publish (they would become orphan pages in the sitemap)
+exclude:
+  - AGENTS.md
+  - todo.md
+  - action-plan.md
+  - backfill-plan-2026.md
+  - README.adoc
+  - pom.xml
+  - renovate.json
+
 github_username: caring-coder
 ghos: "https://github.com/verronpro/office-stamper"
 
