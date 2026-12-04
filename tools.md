@@ -255,26 +255,26 @@ A selection of my open‑source projects and deliberate practice playgrounds.
 
 - [Blog](https://github.com/verronpro/blog) — Source of this site.
 - [office‑stamper](https://github.com/verronpro/office-stamper) — The **office‑stamper** project: stamp or fill Word documents programmatically. This is where I actively pair with AI assistants while keeping a strict cybersecurity posture.
-- [Hyrule ID Generator](https://github.com/josephverron/hyrule-id-generator) — Playful ID generation for TDD practice.
-- [HTTP Workshop](https://github.com/josephverron/http-workshop) — Hands‑on HTTP protocol workshop materials.
-- [Scrapy](https://github.com/josephverron/scrapy) — Web scraping experiments.
-- [Workshop Secure Messenger](https://github.com/josephverron/workshop-secure-messenger) — Encryption and secure coding workshop.
-- [Gource](https://github.com/josephverron/Gource) — Version control history visualisation.
-- [GitHub Visualizer](https://github.com/josephverron/GitHubVisualizer) — Repository activity trends.
-- [Advent of Code](https://github.com/josephverron/adventofcode) — Multi‑language puzzle solutions.
-- [Orgnosis](https://github.com/josephverron/orgnosis) — Personal knowledge management exploration.
-- [Trip Service Kata](https://github.com/josephverron/trip-service-kata) — Legacy‑code refactoring kata.
-- [Dojo](https://github.com/josephverron/dojo) — Coding dojo setup for group practice.
-- [gource-action](https://github.com/josephverron/gource-action) — GitHub Action to auto‑generate Gource videos.
-- [Sonar Extractor](https://github.com/josephverron/sonar-extractor) — Pull metrics from SonarQube.
-- [Presentations](https://github.com/josephverron/presentations) — Slide decks from talks.
-- [Manga Library](https://github.com/josephverron/manga_library) — Full‑stack cataloguing project.
-- [Graphical Sorter](https://github.com/josephverron/graphical-sorter) — Sorting algorithm visualisations.
-- [Java Evolutions](https://github.com/josephverron/java-evolutions) — Feature showcases across Java versions.
-- [CodinGame](https://github.com/josephverron/codingame) — Puzzle solutions.
-- [Notes](https://github.com/josephverron/notes) — Public digital garden.
-- [Codeology](https://github.com/josephverron/codeology) — Code structure and aesthetics study.
-- [Code Swarm](https://github.com/josephverron/code_swarm) — Developer activity visualisation.
+- [Hyrule ID Generator](https://github.com/caring-coder/hyrule-id-generator) — Playful ID generation for TDD practice.
+- [HTTP Workshop](https://github.com/caring-coder/http-workshop) — Hands‑on HTTP protocol workshop materials.
+- [Scrapy](https://github.com/caring-coder/scrapy) — Web scraping experiments.
+- [Workshop Secure Messenger](https://github.com/caring-coder/workshop-secure-messenger) — Encryption and secure coding workshop.
+- [Gource](https://github.com/caring-coder/Gource) — Version control history visualisation.
+- [GitHub Visualizer](https://github.com/caring-coder/GitHubVisualizer) — Repository activity trends.
+- [Advent of Code](https://github.com/caring-coder/adventofcode) — Multi‑language puzzle solutions.
+- [Orgnosis](https://github.com/caring-coder/orgnosis) — Personal knowledge management exploration.
+- [Trip Service Kata](https://github.com/caring-coder/trip-service-kata) — Legacy‑code refactoring kata.
+- [Dojo](https://github.com/caring-coder/dojo) — Coding dojo setup for group practice.
+- [gource-action](https://github.com/caring-coder/gource-action) — GitHub Action to auto‑generate Gource videos.
+- [Sonar Extractor](https://github.com/caring-coder/sonar-extractor) — Pull metrics from SonarQube.
+- [Presentations](https://github.com/caring-coder/presentations) — Slide decks from talks.
+- [Manga Library](https://github.com/caring-coder/manga_library) — Full‑stack cataloguing project.
+- [Graphical Sorter](https://github.com/caring-coder/graphical-sorter) — Sorting algorithm visualisations.
+- [Java Evolutions](https://github.com/caring-coder/java-evolutions) — Feature showcases across Java versions.
+- [CodinGame](https://github.com/caring-coder/codingame) — Puzzle solutions.
+- [Notes](https://github.com/caring-coder/notes) — Public digital garden.
+- [Codeology](https://github.com/caring-coder/codeology) — Code structure and aesthetics study.
+- [Code Swarm](https://github.com/caring-coder/code_swarm) — Developer activity visualisation.
 
 ---
 
