@@ -54,12 +54,16 @@ Dashboard (full per-URL lists): <https://app.ahrefs.com/site-audit/9763240/issue
 - [ ] After deploy, the four old URLs will 404 for a while — Ahrefs will stop flagging them
       once they fall out of the sitemap; the 404s have no inlinks, so they're harmless.
 - [x] Bonus finding while probing: genuinely broken OUTGOING external links (404, verified
-      Dec 3 — fix at leisure, these are warnings at best): fosstodon.org/@caringcoder,
-      amazon.com TDD ebook (B095SQ9WP4), nelly-sattari.atlassian.net wiki page,
-      github.com/verronpro/vieilles.photos, github.com/verronpro/office-stamper/stargazers,
-      github.com/verronpro/office-stamper/commit/5241817, github.com/josephverron/{talon,euler,disk-store},
-      github.com/derhuerst/ascii2svg, geek-and-poke.com. (LinkedIn 999, SO/Medium 403 and
-      plantuml/gnu timeouts are bot-blocks, not real breaks.)
+      Dec 3 — **FIXED 2026-12-04**): fosstodon.org/@caringcoder (footer Mastodon link removed),
+      amazon.com TDD ebook (→ Goodreads), nelly-sattari.atlassian.net wiki page (no archive —
+      link dropped, name kept), github.com/verronpro/vieilles.photos (entry removed),
+      github.com/verronpro/office-stamper/stargazers (about.md badge → repo root; the repo is
+      alive but its /stargazers tab 404s), github.com/verronpro/office-stamper/commit/5241817
+      (pre-history commit — hash kept as plain text, link dropped),
+      github.com/josephverron/{talon,euler,disk-store} (entries removed — the other
+      josephverron/* repos still resolve via redirect), github.com/derhuerst/ascii2svg (no
+      archive — entry removed), geek-and-poke.com (→ web.archive.org snapshot 2025-05-11).
+      Verified by rebuild: zero dead patterns in the built HTML.
 
 ## 6. Housekeeping
 

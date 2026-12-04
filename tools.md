@@ -42,8 +42,6 @@ Smaller, specialised tools that turn ASCII art or concise text into clean graphi
   [https://ditaa.sourceforge.net/](https://ditaa.sourceforge.net/)
 - **shaape** — ASCII‑art to SVG with stylistic flexibility.  
   [https://github.com/christiangoltz/shaape](https://github.com/christiangoltz/shaape)
-- **ascii2svg** — Lightweight ASCII‑diagram to SVG converter.  
-  [https://github.com/derhuerst/ascii2svg](https://github.com/derhuerst/ascii2svg)
 
 ### Plotting, charting and science
 When raw numbers need visual form.
@@ -149,7 +147,7 @@ The day‑to‑day practices that turn code into well‑crafted software.
 - **Software Craftsmanship Manifesto** — An explicit commitment to well‑crafted software, continuous learning, and productive partnerships.  
   [http://manifesto.softwarecraftsmanship.org/](http://manifesto.softwarecraftsmanship.org/)
 - **TDD (Test‑Driven Development)** — Writing the test first as a design technique, not just a testing technique.  
-  [Kata 1](https://osherove.com/tdd-kata-1) | [TDD book by Kent Beck](https://www.amazon.com/Test-Driven-Development-Kent-Beck-ebook/dp/B095SQ9WP4)
+  [Kata 1](https://osherove.com/tdd-kata-1) | [TDD book by Kent Beck](https://www.goodreads.com/book/show/6954016)
 - **Design patterns & refactorings** — Reusable solutions that improve communication and structure.  
   [Refactoring Guru](https://refactoring.guru/design-patterns) | [GoF tutorial](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns) | [Patterns reference](https://www.gofpatterns.com/) | [PDF reference](http://w3sdesign.com/GoF_Design_Patterns_Reference0100.pdf) | [Refactoring to Patterns (Fowler)](https://www.martinfowler.com/books/r2p.html)
 - **Clean Architecture** — Isolate business logic from frameworks so that the system is testable and adaptable.  
@@ -257,7 +255,6 @@ A selection of my open‑source projects and deliberate practice playgrounds.
 
 - [Blog](https://github.com/verronpro/blog) — Source of this site.
 - [office‑stamper](https://github.com/verronpro/office-stamper) — The **office‑stamper** project: stamp or fill Word documents programmatically. This is where I actively pair with AI assistants while keeping a strict cybersecurity posture.
-- [Vieilles Photos](https://github.com/verronpro/vieilles.photos) — Old‑photo processing/storytelling.
 - [Hyrule ID Generator](https://github.com/josephverron/hyrule-id-generator) — Playful ID generation for TDD practice.
 - [HTTP Workshop](https://github.com/josephverron/http-workshop) — Hands‑on HTTP protocol workshop materials.
 - [Scrapy](https://github.com/josephverron/scrapy) — Web scraping experiments.
@@ -270,14 +267,11 @@ A selection of my open‑source projects and deliberate practice playgrounds.
 - [Dojo](https://github.com/josephverron/dojo) — Coding dojo setup for group practice.
 - [gource-action](https://github.com/josephverron/gource-action) — GitHub Action to auto‑generate Gource videos.
 - [Sonar Extractor](https://github.com/josephverron/sonar-extractor) — Pull metrics from SonarQube.
-- [Talon](https://github.com/josephverron/talon) — Voice‑coding / automation experiment.
 - [Presentations](https://github.com/josephverron/presentations) — Slide decks from talks.
 - [Manga Library](https://github.com/josephverron/manga_library) — Full‑stack cataloguing project.
 - [Graphical Sorter](https://github.com/josephverron/graphical-sorter) — Sorting algorithm visualisations.
 - [Java Evolutions](https://github.com/josephverron/java-evolutions) — Feature showcases across Java versions.
-- [Project Euler](https://github.com/josephverron/euler) — Mathematical programming challenges.
 - [CodinGame](https://github.com/josephverron/codingame) — Puzzle solutions.
-- [Disk Store](https://github.com/josephverron/disk-store) — Simple key‑value store exercise.
 - [Notes](https://github.com/josephverron/notes) — Public digital garden.
 - [Codeology](https://github.com/josephverron/codeology) — Code structure and aesthetics study.
 - [Code Swarm](https://github.com/josephverron/code_swarm) — Developer activity visualisation.
@@ -288,8 +282,8 @@ A selection of my open‑source projects and deliberate practice playgrounds.
 
 Things that inform my work, make me smile, or remind me that technology is a human endeavour.
 
-- **Webcomics** — [Geek and Poke](https://geek-and-poke.com/), [Glasbergen](https://www.glasbergen.com/), CommitStrip, XKCD.
+- **Webcomics** — [Geek and Poke (archived)](https://web.archive.org/web/20250511212243/https://geek-and-poke.com/), [Glasbergen](https://www.glasbergen.com/), CommitStrip, XKCD.
 - **NDC Oslo** — Rich archive of talks on craftsmanship and architecture.  
-  [YouTube channel](https://www.youtube.com/@NDC/videos) | [Be a Compass (Nelly Sattari)](https://nelly-sattari.atlassian.net/wiki/spaces/4Cs/pages/21299251/Be+a+Compass)
+  [YouTube channel](https://www.youtube.com/@NDC/videos) | Be a Compass (Nelly Sattari)
 - **Minitel experiments** — Vintage French pre‑internet tinkering; a reminder that constraint breeds creativity.
 - **QR generation** — [QR.io](https://qr.io/) when a quick scannable link is needed.

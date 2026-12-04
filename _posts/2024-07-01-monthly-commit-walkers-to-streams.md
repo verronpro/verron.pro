@@ -85,4 +85,4 @@ expression failed without cluttering the production logs for everyone else.
 
 ---
 *Referenced Commits:* [`367b16c`]({{site.ghos}}/commit/367b16c) (Walkers to
-Streams), [`5241817`]({{site.ghos}}/commit/5241817) (OfficeStamper branding).
+Streams), `5241817` (OfficeStamper branding, pre-history).

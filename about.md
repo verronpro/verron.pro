@@ -48,7 +48,7 @@ software-oriented projects.
 
 ### Office-stamper ecosystem — Open-Source Document Automation
 
-[![GitHub Stars](https://img.shields.io/github/stars/verronpro/office-stamper?style=flat-square&logo=github&label=Stars)](https://github.com/verronpro/office-stamper/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/verronpro/office-stamper?style=flat-square&logo=github&label=Stars)](https://github.com/verronpro/office-stamper)
 [![GitHub Forks](https://img.shields.io/github/forks/verronpro/office-stamper?style=flat-square&logo=github&label=Forks)](https://github.com/verronpro/office-stamper/network/members)
 [![Maven Central](https://img.shields.io/maven-central/v/pro.verron.office-stamper/engine?style=flat-square&logo=apachemaven&label=Maven+Central)](https://central.sonatype.com/artifact/pro.verron.office-stamper/engine)
 [![Issues Closed](https://img.shields.io/github/issues-closed/verronpro/office-stamper?style=flat-square&label=Issues+Closed)](https://github.com/verronpro/office-stamper/issues?q=is%3Aissue+is%3Aclosed)
