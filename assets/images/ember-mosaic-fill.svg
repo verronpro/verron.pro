@@ -3,8 +3,8 @@
     @media (prefers-color-scheme:dark){
       .ground{fill:#1C1C1C}
       .edge{stroke:#E6E6E6}
-      .seam{stroke:#1C1C1C}
-      .seam-d{stroke:#1C1C1C;stroke-dasharray:6 4}
+      .seam{stroke:#E6E6E6}
+      .seam-d{stroke:#E6E6E6;stroke-dasharray:6 4}
       .lbl{fill:#9A9A94}
       .good{fill:#5CBF8E}.hard{fill:#D9A53F}.forgot{fill:#E08589}.easy{fill:#7AA8D8}.empty{fill:#3A3A3A}
     }
@@ -16,8 +16,8 @@
     <path class="good" fill="#3E9B6C" d="M0 0L100 0L50 50Z"/>
     <path class="hard" fill="#C08A1F" d="M100 100L0 100L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 2: easy good good good -->
@@ -26,8 +26,8 @@
     <path class="good" fill="#3E9B6C" d="M0 0L100 0L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 100L0 100L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 3: good hard hard good -->
@@ -36,8 +36,8 @@
     <path class="hard" fill="#C08A1F" d="M0 0L100 0L50 50Z"/>
     <path class="hard" fill="#C08A1F" d="M100 100L0 100L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 4: good good good easy -->
@@ -46,8 +46,8 @@
     <path class="good" fill="#3E9B6C" d="M0 0L100 0L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 100L0 100L50 50Z"/>
     <path class="easy" fill="#4E83B8" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 5: hard good good good -->
@@ -56,8 +56,8 @@
     <path class="good" fill="#3E9B6C" d="M0 0L100 0L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 100L0 100L50 50Z"/>
     <path class="good" fill="#3E9B6C" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 6: 3 of 4 cards, right quarter blank -->
@@ -66,8 +66,8 @@
     <path class="good" fill="#3E9B6C" d="M0 0L100 0L50 50Z"/>
     <path class="hard" fill="#C08A1F" d="M100 100L0 100L50 50Z"/>
     <path class="empty" fill="#E2E2DE" d="M100 0L100 100L50 50Z"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
-    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
     <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <!-- square 7: no card yet -->
