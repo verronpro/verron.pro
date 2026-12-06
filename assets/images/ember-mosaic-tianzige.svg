@@ -1,43 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 152" role="img" aria-label="A tianzige practice square with the character tian, beside an eight-wedge grade square ruled the same way">
   <style>
-    :root{--ground:#F4F4F2;--ink:#333333;--paper:#FBFBF8;--guide:#9C9C90;--muted:#666660;--forgot:#C75E64;--hard:#C08A1F;--good:#3E9B6C;--easy:#4E83B8}
-    @media (prefers-color-scheme:dark){:root{--ground:#1C1C1C;--ink:#E6E6E6;--paper:#262626;--guide:#77776C;--muted:#9A9A94;--forgot:#E08589;--hard:#D9A53F;--good:#5CBF8E;--easy:#7AA8D8}}
-    .ground{fill:var(--ground)}
-    .paper{fill:var(--paper)}
-    .edge{stroke:var(--ink);stroke-width:2.5;fill:none}
-    .seam{stroke:var(--ground);stroke-width:2.5;fill:none}
-    .seam-d{stroke:var(--ground);stroke-width:2.5;fill:none;stroke-dasharray:6 4}
-    .guide{stroke:var(--guide);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
-    .lbl{font:12px ui-monospace,'JetBrains Mono',Menlo,monospace;fill:var(--muted)}
-    .hz{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}
+    @media (prefers-color-scheme:dark){
+      .ground{fill:#1C1C1C}
+      .paper{fill:#262626}
+      .edge{stroke:#E6E6E6}
+      .seam{stroke:#1C1C1C}
+      .seam-d{stroke:#1C1C1C;stroke-dasharray:6 4}
+      .guide{stroke:#77776C;stroke-dasharray:6 4}
+      .lbl{fill:#9A9A94}
+      .hz{fill:#E6E6E6}
+      .good{fill:#5CBF8E}.hard{fill:#D9A53F}.forgot{fill:#E08589}.easy{fill:#7AA8D8}
+    }
   </style>
-  <rect class="ground" width="250" height="152"/>
+  <rect class="ground" fill="#F4F4F2" width="250" height="152"/>
   <!-- the copybook grid -->
   <g transform="translate(10,18)">
-    <rect class="paper" width="100" height="100"/>
-    <path class="guide" d="M50 0L50 100"/>
-    <path class="guide" d="M0 50L100 50"/>
-    <rect class="edge" width="100" height="100"/>
-    <text class="hz" x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="58">田</text>
+    <rect class="paper" fill="#FBFBF8" width="100" height="100"/>
+    <path class="guide" fill="none" stroke="#9C9C90" stroke-width="1.5" stroke-dasharray="6 4" d="M50 0L50 100"/>
+    <path class="guide" fill="none" stroke="#9C9C90" stroke-width="1.5" stroke-dasharray="6 4" d="M0 50L100 50"/>
+    <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
+    <text class="hz" fill="#333333" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" text-anchor="middle" dominant-baseline="central" x="50" y="50">田</text>
   </g>
   <!-- the wedged grade square, ruled the same way -->
   <g transform="translate(140,18)">
-    <path class="good" d="M0 0L50 0L50 50Z"/>
-    <path class="good" d="M0 50L0 0L50 50Z"/>
-    <path class="hard" d="M0 100L0 50L50 50Z"/>
-    <path class="good" d="M50 100L0 100L50 50Z"/>
-    <path class="forgot" d="M50 0L100 0L50 50Z"/>
-    <path class="good" d="M100 0L100 50L50 50Z"/>
-    <path class="easy" d="M100 50L100 100L50 50Z"/>
-    <path class="hard" d="M100 100L50 100L50 50Z"/>
-    <path class="seam-d" d="M0 0L100 100"/>
-    <path class="seam-d" d="M100 0L0 100"/>
-    <path class="seam" d="M50 0L50 100"/>
-    <path class="seam" d="M0 50L100 50"/>
-    <rect class="edge" width="100" height="100"/>
+    <path class="good" fill="#3E9B6C" d="M0 0L50 0L50 50Z"/>
+    <path class="good" fill="#3E9B6C" d="M0 50L0 0L50 50Z"/>
+    <path class="hard" fill="#C08A1F" d="M0 100L0 50L50 50Z"/>
+    <path class="good" fill="#3E9B6C" d="M50 100L0 100L50 50Z"/>
+    <path class="forgot" fill="#C75E64" d="M50 0L100 0L50 50Z"/>
+    <path class="good" fill="#3E9B6C" d="M100 0L100 50L50 50Z"/>
+    <path class="easy" fill="#4E83B8" d="M100 50L100 100L50 50Z"/>
+    <path class="hard" fill="#C08A1F" d="M100 100L50 100L50 50Z"/>
+    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M0 0L100 100"/>
+    <path class="seam-d" fill="none" stroke="#F4F4F2" stroke-width="2.5" stroke-dasharray="6 4" d="M100 0L0 100"/>
+    <path class="seam" fill="none" stroke="#F4F4F2" stroke-width="2.5" d="M50 0L50 100"/>
+    <path class="seam" fill="none" stroke="#F4F4F2" stroke-width="2.5" d="M0 50L100 50"/>
+    <rect class="edge" fill="none" stroke="#333333" stroke-width="2.5" width="100" height="100"/>
   </g>
   <g text-anchor="middle">
-    <text class="lbl" x="60" y="140">田字格</text>
-    <text class="lbl" x="190" y="140">the wedged square</text>
+    <text class="lbl" fill="#666660" font-family="ui-monospace,'JetBrains Mono',Menlo,monospace" font-size="12" x="60" y="140">田字格</text>
+    <text class="lbl" fill="#666660" font-family="ui-monospace,'JetBrains Mono',Menlo,monospace" font-size="12" x="190" y="140">the wedged square</text>
   </g>
 </svg>
