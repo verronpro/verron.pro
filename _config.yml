@@ -6,7 +6,10 @@ description: >-
 baseurl: ""
 url: "https://verron.pro"
 
-# Internal repo docs — never publish (they would become orphan pages in the sitemap)
+# Internal repo docs — never publish (they would become orphan pages in the sitemap).
+# `vendor` and `.bundle` MUST stay excluded: in Jekyll 3.x a user exclude list REPLACES the
+# defaults (which exclude vendor), and on CI bundler installs gems under vendor/bundle —
+# Jekyll then scans the gems' site templates and dies on their ERB front matter.
 exclude:
   - AGENTS.md
   - todo.md
@@ -15,6 +18,8 @@ exclude:
   - README.adoc
   - pom.xml
   - renovate.json
+  - vendor
+  - .bundle
 
 github_username: caring-coder
 ghos: "https://github.com/verronpro/office-stamper"
