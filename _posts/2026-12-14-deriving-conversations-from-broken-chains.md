@@ -1,6 +1,7 @@
 ---
 layout: article
 title: "Vermail: Deriving Conversations from Broken Chains"
+date: 2026-12-14 09:00:00
 categories: [ vermail ]
 tags: [ vermail, threading, algorithms, bdd, java ]
 author: Joseph
@@ -15,11 +16,12 @@ toc: true
 Vermail derives conversations from `References` and `In-Reply-To` — the message-id chains email
 has used for threading since the nineties. Before designing anything around them, I measured how
 often real mailboxes actually contain them. The answer shapes every design decision below, so it
-had to be measured, not assumed: **73 of 75 messages in my main INBOX — 97% — carry no reference
-chain at all.** After generating known-reply traffic between two accounts, the ratio barely moved:
-76 of 80. The replies with "Re:" subjects arrive stripped, because the sending client or an
-intermediary removed the headers. Email threading is mostly guesswork in the wild, and any
-conversation system built only on the chain would render almost every mailbox as singletons.
+had to be measured, not assumed: **73 of 75 messages in my Gandi INBOX — 97% — carry no reference
+chain at all.** After generating known-reply traffic between two Gandi accounts, the ratio barely
+moved: 76 of 80. A 163 (Coremail) mailbox audited even emptier — zero chain evidence anywhere.
+The replies with "Re:" subjects arrive stripped, because the sending client or an intermediary
+removed the headers. Email threading is mostly guesswork in the wild, and any conversation system
+built only on the chain would render almost every mailbox as singletons.
 
 So the design question becomes: given that the chain is *usually broken*, what does it mean to
 derive conversations from it honestly? Vermail's answer is a pure kernel that groups what the
@@ -58,23 +60,58 @@ ruled that a reply sent to fewer recipients than its parent is a fork, not a con
 predicate is deliberately small:
 
 ```java
-/** Decision 17's per-message fact: a non-empty strict subset of the parent's To/Cc audience. */
+/**
+ * Decision 17's per-message fact: the child's To/Cc audience is a non-empty
+ * strict subset of its parent's.
+ */
 private static boolean narrower(Set<String> child, Set<String> parent) {
-    return !child.isEmpty() && !parent.isEmpty() && parent.containsAll(child) && parent.size() > child.size();
+    if (child.isEmpty()) {
+        return false;
+    }
+    if (parent.isEmpty()) {
+        return false;
+    }
+    if (!parent.containsAll(child)) {
+        return false;
+    }
+    return parent.size() > child.size();
 }
 ```
 
-The reply-all is the conversation; the private aside cut from it becomes its own thread, linked
-back to the parent's. A five-message group with one narrower reply derives as two conversations
-and one `Fork` record — which is exactly the shape you want for a mailbox you actually read.
+The reply-all is the conversation; the aside trimmed from it becomes its own thread, linked back
+to the parent's through a `Fork` record. Local split/merge pins (`ConversationOverrides`) are
+applied last, so a human can overrule the derivation without the kernel knowing why.
 
-**Sent copies.** A message you sent and the copy that came back are the same message twice. They
-collapse for display but stay individually addressable — collapse is a view decision, not a store
-decision, so the kernel takes copies and yields one `Message` per identity with its copies intact.
+## A mailbox, walked
 
-Everything is pure and Android-safe: no I/O, no bodies, no provider names. The account boundary
-is an argument, never a lookup. Local split/merge pins (`ConversationOverrides`) are applied
-last, so the human can overrule the derivation without the kernel knowing why.
+Five messages as the store holds them — ids shortened to their local parts, audience meaning the
+To/Cc addresses:
+
+1. `a` — A writes to B and C: "Lunch tomorrow?" (no chain; own id `a`; audience {B, C})
+2. `b` — B replies to all: `References: a` (audience {A, C})
+3. `c` — A replies to all: `References: b a` (audience {B, C})
+4. `d` — B trims the reply down to C alone: `References: c b a` (audience {C})
+5. `e` — C replies to A and B: `References: missing b a` — the oldest ancestor `missing`
+   never arrived (audience {A, B})
+
+The derivation, in order:
+
+- **Copies collapse.** None here, but a sent copy and its returned duplicate are already one
+  identity with two copies before any grouping starts.
+- **Parents resolve.** Each reply's `answers` id (the last reference, or `In-Reply-To`) is looked
+  up among held messages. `d` and `e` both answer `a` — message 1.
+- **The fork cuts.** `d`'s audience {C} is a non-empty strict subset of its parent's {B, C}:
+  `narrower` fires, so `d` is *excluded* from the union step and becomes its own conversation,
+  recorded as a `Fork` linking it back to message 1's group.
+- **The chain joins, including absence.** `a`, `b`, `c` and `e` union with their own-id aliases
+  and every id in their chains. `e` references `missing`, which names no held message — the
+  alias node `h:missing` exists anyway, holding a place for mail the mailbox will never contain.
+- **Components become conversations.** One component holds `a`, `b`, `c`, `e`; the other holds
+  `d` alone. The result is two conversations and one fork — no cycles, nothing invented.
+
+That is the whole algorithm: nothing here is email-specific beyond the two headers it reads. The
+same kernel would derive threads from any store that can answer "who does this item reference,
+and who received it".
 
 ## Spec first, kernel two weeks later
 
@@ -93,13 +130,3 @@ Automated mail writes "Re:" and "Fwd:" subjects too, and folding a newsletter in
 was never part of is worse than a singleton, so the repair waits for a no-chain classifier that
 can tell human replies from automated mail. A message with no usable chain is, for now, its own
 conversation — the kernel would rather be visibly incomplete than confidently wrong.
-
-## Questions for Joseph (delete before publishing)
-
-1. Dec 14 slot, replacing the shelved audit post — OK?
-2. Keep the audit number (73/75, 97%) as the opener without naming Gandi/163 anywhere?
-3. The running example is folded into the narrower-replies paragraph ("five-message group with
-   one narrower reply") — enough, or do you want a fuller walked example?
-4. `ConversationOverrides` gets one sentence here; worth expanding or saving for a later post?
-5. The audit draft stays shelved in _drafts/ as raw material (the 163 "Unsafe Login" story is
-   the seed of a future short post) — or delete it from the repo?
