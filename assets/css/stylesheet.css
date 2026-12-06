@@ -712,3 +712,20 @@ tbody tr:nth-child(even) {
     flex-wrap: wrap;
     margin-top: 0.5rem;
 }
+
+/* The expandable seam that hides the long tail of the tag cloud */
+.tag-cloud-more {
+    flex-basis: 100%;
+    margin-top: 0.4rem;
+}
+
+.tag-cloud-more summary {
+    cursor: pointer;
+    color: var(--cc-muted);
+    font-size: 0.85rem;
+    user-select: none;
+}
+
+.tag-cloud-more[open] summary {
+    margin-bottom: 0.4rem;
+}

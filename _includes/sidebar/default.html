@@ -45,10 +45,36 @@
 
   <div class="card">
     <h3>Tags</h3>
+    {% comment %}
+      Order tags by article count, descending; ties stay alphabetical.
+      Liquid cannot sort hash entries by value size, so walk the counts from
+      max down and pick matching tags from the alphabetically sorted list.
+      Tags beyond the first 30 hide behind an expandable <details> seam.
+    {% endcomment %}
+    {% assign alpha_tags = site.tags | sort %}
+    {% assign max_count = 0 %}
+    {% for t in alpha_tags %}
+      {% if t[1].size > max_count %}{% assign max_count = t[1].size %}{% endif %}
+    {% endfor %}
+    {% assign sorted_names = false | split: ',' %}
+    {% for c in (1..max_count) reversed %}
+      {% for t in alpha_tags %}
+        {% if t[1].size == c %}{% assign sorted_names = sorted_names | push: t[0] %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% assign visible = 30 %}
+    {% assign seam = visible | plus: 1 %}
+    {% assign extra = sorted_names.size | minus: visible %}
     <div class="tag-cloud">
-      {% assign tags = site.tags | sort %}
-      {% for tag in tags %}
-        <span class="tag" style="cursor:pointer" onclick="document.getElementById('search-input').value='{{ tag[0] }}'; document.getElementById('search-input').dispatchEvent(new Event('input'));">{{ tag[0] }}</span>
+      {% for name in sorted_names %}
+        {% assign tag_posts = site.tags[name] %}
+        {% if forloop.index <= visible %}
+          <span class="tag" style="cursor:pointer" title="{{ tag_posts.size }} posts" onclick="document.getElementById('search-input').value='{{ name }}'; document.getElementById('search-input').dispatchEvent(new Event('input'));">{{ name }}</span>
+        {% else %}
+          {% if forloop.index == seam %}<details class="tag-cloud-more"><summary>Show {{ extra }} more tags</summary>{% endif %}
+          <span class="tag" style="cursor:pointer" title="{{ tag_posts.size }} posts" onclick="document.getElementById('search-input').value='{{ name }}'; document.getElementById('search-input').dispatchEvent(new Event('input'));">{{ name }}</span>
+          {% if forloop.last %}</details>{% endif %}
+        {% endif %}
       {% endfor %}
     </div>
   </div>
