@@ -1,6 +1,7 @@
 ---
 layout: article
 title: "Progress Bar as a Mosaic of Wedged Squares"
+date: 2026-12-07 09:00:00
 categories: [ emberzi ]
 tags: [ emberzi, react-native, svg, design, ai ]
 author: Joseph
@@ -154,10 +155,3 @@ the missing feedback channel. The design survived because it was already a metap
 recognises (the copybook), already a pure function, and already documented as rulings with
 recorded conflicts. When a rule can be stated that exactly, a model can build it — but only you
 can tell it what the screen did.
-
-## Questions for Joseph (delete before publishing)
-
-1. Figures are generated from the production path data (`WEDGE_PATHS`/`WEDGE_BORDERS`), not
-   device screenshots — OK, or do you want real device captures instead?
-2. One article with two parts (my choice), or split into a design post and an AI-workflow post?
-3. Title "Progress Bar as a Mosaic of Wedged Squares" — final, or another pass?
