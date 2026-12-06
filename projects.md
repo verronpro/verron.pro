@@ -116,8 +116,10 @@ ruling.
 
 **A conversation-first email client — my solo answer to "just add me on WeChat".**
 
-Vermail is a desktop email client I build alone. Its purpose is simple: keep my exchanges with
-contacts outside China flowing over plain email, without pushing them onto WeChat. It syncs IMAP
+Vermail is an email client I build alone — a desktop app today, with mobile
+planned in due time. Its purpose is simple: keep my exchanges with
+contacts outside China flowing over plain email, without pushing them onto
+WeChat. It syncs IMAP
 mailboxes into a local SQLite store and presents mail as conversations, not lists. It is spec-first:
 behavior lives in executable Cucumber features that are written before the kernel that satisfies
 them. Its design is driven by measured provider quirks — 163/Coremail refusing mailboxes that don't
