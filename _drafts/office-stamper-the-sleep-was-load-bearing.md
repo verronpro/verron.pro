@@ -6,7 +6,7 @@ tags: [ office-stamper, java, testing, gc, sonar ]
 author: Joseph
 description: >
   A linter flagged Thread.sleep in a GC regression test. Removing it broke CI — because the sleep
-was masking a real race between a cleared WeakReference and the pool that holds it.
+  was masking a real race between a cleared WeakReference and the pool that holds it.
 toc: true
 ---
 

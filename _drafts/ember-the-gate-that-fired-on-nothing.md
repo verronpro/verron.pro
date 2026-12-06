@@ -6,7 +6,7 @@ tags: [ emberzi, testing, coverage, ci, quality-gates ]
 author: Joseph
 description: >
   A coverage gate failed with no code change behind it. The arithmetic of pinned floors explains
-it — and six weeks later the same gate caught a real 10-point drop on the day it happened.
+  it — and six weeks later the same gate caught a real 10-point drop on the day it happened.
 toc: true
 ---
 

@@ -6,8 +6,8 @@ tags: [ office-stamper, maven, javadoc, ci ]
 author: Joseph
 description: >
   The first push to main after the big 4.0 merge failed the documentation build — twice, for two
-unrelated Maven reporting reasons. What the javadoc plugin's reportSet merge rules had to say
-about it.
+  unrelated Maven reporting reasons. What the javadoc plugin's reportSet merge rules had to say
+  about it.
 toc: true
 ---
 

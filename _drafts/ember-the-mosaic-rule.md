@@ -1,74 +1,163 @@
 ---
 layout: article
-title: "Ember: The Mosaic Rule — a Square That Wedges"
+title: "Progress Bar as a Mosaic of Wedged Squares"
 categories: [ emberzi ]
-tags: [ emberzi, react-native, svg, design, testing ]
+tags: [ emberzi, react-native, svg, design, ai ]
 author: Joseph
 description: >
-  One grade square stands for one card — until there are too many cards to print. The rule that
-  keeps the mosaic readable: the frame never grows, only the grain falls, and every full square
-  takes the same power-of-two number of wedges.
+  A progress bar for a Chinese-learning app, drawn like the copybook grid that teaches
+  characters: ruled squares that wedge into halves, quarters and sectors. Part design story,
+  part field report on building an interface with text-only AI agents.
 toc: true
 ---
 
-Ember's progress surfaces — the session bar, the done board, the Today page, the Today share card —
-draw your graded cards as squares. One square, one card, until the surface cannot print that many.
-The rule that keeps this readable as a deck grows is written at the top of `bucketGrades.ts`:
-
-> Pasting one square per card at 401 cards gives a sheet three screens long, and at 100 cards a
-> track whose cells are 0.8 dp wide — thinner than a pixel, so the mosaic is gone rather than
-> small. The frame never grows; only the grain falls.
+Ember's progress surfaces — the session bar, the done board, the Today page, the Today share
+card — draw your graded cards as squares. One square, one card, until the surface cannot print
+that many. At 401 cards, one square per card is a sheet three screens long; at 100 cards squeezed
+into one row, the cells are 0.8 dp wide — thinner than a pixel, so the mosaic is gone rather than
+small. The frame never grows; only the grain falls.
 
 When the cards outnumber the squares, every full square takes the same **power-of-two** number of
-cards: 2, 4, 8, 16. One factor for the whole mosaic — never a mix.
+cards: 2, 4, 8, 16. One factor for the whole mosaic — never a mix. The rest of this post is two
+stories about the same rule: why a Chinese-learning app draws progress as ruled squares at all,
+and what a week of building it with text-only AI agents taught me.
 
-## Wedges, seams, and the fill order
+## Part I — squares that learned from the copybook
 
-A square holding two cards splits on the diagonal; three or four split into quarters; five to eight
-into eight compass sectors. Past eight, the wedges stop subdividing: each wedge becomes the *modal*
-grade of its share of cards — the grade most of them took, ties going to the worse. Modal, not
-worst: one lapse among four good cards should not paint the whole bucket, because the mosaic is the
-shape of the work, not a verdict on it.
+![A tianzige practice square holding 田, beside an eight-wedge grade square ruled the same way](/assets/images/ember-mosaic-tianzige.svg)
 
-The seams are ruled like a copybook: axis-aligned boundaries solid, diagonals dashed — the 田字格
-guide under every Chinese character. And since Amendment 3, every square holding two or more cards
-shows its seams, even when all its grades agree. Plain squares are reserved for the honest cases:
-zero cards, or exactly one.
+Children in China learn to write on 田字格: a square ruled with dashed centre lines, so every
+stroke knows where it lives. Ember's review cards sit on that grid, its Today page is ruled like
+稿纸 manuscript paper, and the progress marks inherited the metaphor: a square is a square, and
+when it must hold more than one card it subdivides the same way the practice grid does — along
+lines that are either ruled solid or dashed on the diagonal. The seams are cut in the surface
+behind the square, so they read as the page showing through, not as another border.
 
-The fill runs from the front, left half first, right half last, top to bottom. Only the **last used
-square** may be short, and only its trailing wedges are blank. An earlier design spread the
-remainder evenly across squares; the amendment that replaced it exists so blanks cannot look like
-scattered unfinished work in the middle of a finished mosaic.
+Two cell families carry this. A **progress mark** (the session bar) is flat, one size for every
+session — 18 dp, so legibility comes from size, never from capping a tier. A **manuscript cell**
+(Home's page, the done board, the share card) has the ruled edge and no rounding. Same geometry,
+two materials, one brand.
 
-## Two device bugs the emulator never showed
+### The grain rule
 
-The wedge geometry is SVG, and SVG on a real Android device is not quite SVG in a preview.
+The counting is a pure function in `packages/ui`, shared by all four surfaces. Here is its
+whole shape, lightly renamed for the page:
 
-`vectorEffect="non-scaling-stroke"` — the standard way to keep a hairline a hairline — reset the
-native CTM on device, stacking every dashed diagonal at the card's top-left corner. The fix was to
-give up on the attribute and pre-scale the stroke widths. Separately, the session bar's ring was
-clipped in half at viewport edges; the fix baked the inset into the path data itself
-(`translate(8 8) scale(0.84)`), so the path carries its own margin.
+```ts
+/** The smallest power of two that fits `total` cards in `cells` squares. */
+export function bucketFactor(total: number, cells: number): number {
+  if (total <= 0 || cells <= 0) return 1;
+  const cardsPerSquare = Math.ceil(total / cells);
+  let factor = 1;
+  while (factor < cardsPerSquare) {
+    factor *= 2;
+  }
+  return factor;
+}
 
-Both fixes landed the same day, both found only on device. The rule I took from it: for stroke
-geometry, the emulator is a sketch, the device is the review.
+export function bucketSpans(
+  total: number,
+  cells: number,
+  factor = bucketFactor(total, cells),
+): BucketSpans {
+  const usedSquares = total <= 0 ? 0 : Math.min(cells, Math.ceil(total / factor));
+  const spans = Array.from({ length: cells }, (_, square): readonly [number, number] => {
+    if (square >= usedSquares) return [total, total];
+    const firstCard = square * factor;
+    const lastCard = Math.min(total, firstCard + factor);
+    return [firstCard, lastCard];
+  });
+  return { factor, used: usedSquares, spans };
+}
+```
 
-## What a sitting looks like, end to end
+`bucketSpans` fills from the front and lets exactly one square run short: only the **last used**
+square may trail blanks, and only its trailing wedges are empty. An earlier design spread the
+remainder evenly across squares — the amendment that replaced it exists so blanks cannot look
+like scattered unfinished work in the middle of a finished mosaic.
 
-The same geometry serves four surfaces with different needs. The session bar freezes its cell count
-from the study plan, so a growing grade list cannot shrink the filled width. The done board and the
-Today page take the factor that fits what they draw. The Today share card re-uses the exact grades
-expression the Home page uses, so the picture you share is the picture you had. One rule, four
-surfaces, zero special cases — that was the point of writing it as a pure function in
-`packages/ui` instead of four implementations in app code.
+![A 23-card sitting at factor 4: five full squares, one short square with its blank on the right edge, one empty square](/assets/images/ember-mosaic-fill.svg)
+
+Past eight cards per square the wedges stop subdividing: each wedge becomes the *modal* grade of
+its share of cards — the grade most of them took, ties going to the worse. Modal, not worst: one
+lapse among four good cards should not paint the whole bucket, because the mosaic is the shape of
+the work, not a verdict on it. That is ergonomics too — the emotional kind.
+
+### The ruling
+
+The seams are data, one table beside the wedge paths. The two centre diagonals come first —
+dashed, the 田字格 guide — and each tier states which of them it draws, plus any solid
+axis-aligned seam:
+
+```ts
+/** The two centre diagonals, dashed: the copybook's 田字格 guide. */
+const DIAGONALS: readonly WedgeBorder[] = [
+  { d: 'M0 0L100 100', dashed: true },
+  { d: 'M100 0L0 100', dashed: true },
+];
+
+/** The internal seams of each tier: axis-aligned solid, diagonals dashed. */
+export const WEDGE_BORDERS: Record<2 | 4 | 8, readonly WedgeBorder[]> = {
+  2: [{ d: 'M100 0L0 100', dashed: true }], // the one diagonal the halves share
+  4: DIAGONALS,                             // quarters meet at the centre
+  8: [...DIAGONALS,                         // sectors also show the ruled cross
+      { d: 'M50 0L50 100', dashed: false },
+      { d: 'M0 50L100 50', dashed: false }],
+};
+```
+
+![One square per card, then two, four and eight wedges, then modal shares past eight](/assets/images/ember-mosaic-tiers.svg)
+
+Since a later amendment, every square holding two or more cards shows its seams, even when all
+its grades agree. The seams say "these are different cards", not "these grades disagreed". Plain
+squares are reserved for the honest cases: zero cards, or exactly one.
+
+## Part II — teaching geometry to a text-only apprentice
+
+I built this with AI agents. Not autocomplete — full sessions of planning, implementation and
+review delegated to a model that has never seen a screen. The design above took **seven
+amendments in six days** to the architecture decision record, and each amendment is a scar from
+something the text could not see.
+
+The first failure was arithmetic hiding a visual bug. My agent happily implemented an even
+spread of cards across squares — and the math was correct, and every eight-wedge square whose
+even shares landed on five cards had three wedges no card would ever come for. Dead wedges,
+symmetric, invisible in any log. I saw them on the device and ruled: five shapes only, blanks
+gather on the right edge. (Amendments 1 and 4.)
+
+Then the bar "restarted to fill from the middle". On a 100-card resumed session, the factor
+followed the grades already issued, so every factor boundary shrank the filled width — thirteen
+filled squares at factor 8, then seven at factor 7, then thirteen again. Each snapshot was
+correct; the motion was wrong. Motion is the one thing neither the agent nor its tests can
+perceive, because a wall of passing assertions renders nothing. The fix froze the factor with
+the rest of the plan. (Amendment 5.)
+
+The last class of failure was the platform lying to the browser. `vectorEffect=
+"non-scaling-stroke"` — the standard way to keep a hairline a hairline — bakes the element's
+transform matrix and resets it on Android; inside a nested SVG group, that stack is not
+preserved. On device, every dashed diagonal of the share card stacked at its top-left corner,
+and the marker ring drew half a square away from the wedge it should border — while the browser
+dump rendered the identical scene perfectly. The fixes are all the same shape: stop trusting
+transforms, bake the geometry into the path data itself. (Amendment 7 and two implementation
+notes.)
+
+The protocol that emerged is the interesting part. The agent implements exactly what the ADR
+says — faithfully, literally, including its mistakes — so the text has to be exact, and every
+amendment records its conflicts explicitly ("this clause supersedes that one, nothing else
+changes"). That discipline kept seven rulings from tangling the code. The cost is that *I* became
+the render loop: every geometry bug of the week was found by my eyes on a real device, reported
+in prose, and turned into a ruling the agent could execute. The emulator is a sketch; the device
+is the review.
+
+What I take from the week: with text-only agents, the bottleneck is not code generation — it is
+the missing feedback channel. The design survived because it was already a metaphor the learner
+recognises (the copybook), already a pure function, and already documented as rulings with
+recorded conflicts. When a rule can be stated that exactly, a model can build it — but only you
+can tell it what the screen did.
 
 ## Questions for Joseph (delete before publishing)
 
-1. Target week: Dec 7 (first forward slot). OK?
-2. Do you want figures — actual mosaic screenshots for the 1/2/4/8 tiers and the seam ruling? I'd
-   need them from you or a device screenshot.
-3. Should the amendment history (7 amendments in 7 days) be narrated as a story, or suppressed in
-   favor of only the final rule?
-4. How much of `bucketSpans` should appear as code — just `bucketFactor`, or the fill function too?
-5. Title: keep "The Mosaic Rule — a Square That Wedges", or match the release-log voice ("Grade
-   squares got easier to read")?
+1. Figures are generated from the production path data (`WEDGE_PATHS`/`WEDGE_BORDERS`), not
+   device screenshots — OK, or do you want real device captures instead?
+2. One article with two parts (my choice), or split into a design post and an AI-workflow post?
+3. Title "Progress Bar as a Mosaic of Wedged Squares" — final, or another pass?

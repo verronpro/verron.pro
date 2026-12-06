@@ -6,7 +6,7 @@ tags: [ emberzi, react-native, content, cdn, versioning ]
 author: Joseph
 description: >
   Ember's reader texts leave the binary: one installable format, bundled plus installed channels,
-and a content-derived version that is twelve hex characters of sha256.
+  and a content-derived version that is twelve hex characters of sha256.
 toc: true
 ---
 

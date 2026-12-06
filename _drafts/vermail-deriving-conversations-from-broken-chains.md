@@ -6,8 +6,8 @@ tags: [ vermail, threading, algorithms, bdd, java ]
 author: Joseph
 description: >
   The derivation kernel groups messages into conversations when the reference chains are broken,
-a lineage it doesn't hold, or loop. Union-find with alias nodes, cycles recorded not invented,
-and forks for narrower replies.
+  a lineage it doesn't hold, or loop. Union-find with alias nodes, cycles recorded not invented,
+  and forks for narrower replies.
 toc: true
 ---
 

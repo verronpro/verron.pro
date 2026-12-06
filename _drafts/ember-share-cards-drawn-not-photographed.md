@@ -6,8 +6,8 @@ tags: [ emberzi, react-native, svg, expo, architecture ]
 author: Joseph
 description: >
   Ember's share-your-progress cards are drawn as SVG scenes and rasterized with Svg.toDataURL —
-no view-shot, no photo permissions, no custom native modules, and a screenshot bug that never
-ships.
+  no view-shot, no photo permissions, no custom native modules, and a screenshot bug that never
+  ships.
 toc: true
 ---
 
