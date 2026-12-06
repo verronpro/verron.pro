@@ -22,10 +22,7 @@ pages) are done and documented in git history. Only open work stays here.
   Calendar: Dec 14 Vermail threading audit · Dec 21 office-stamper
   ServiceLoader post · Dec 28 Ember purchases (ADR-0094).
 
-## 3. Projects page — Play listing link unconfirmed
+## 3. ~~Projects page — Play listing link unconfirmed~~ — RESOLVED 2026-12-06
 
-- The Ember section links
-  `play.google.com/store/apps/details?id=com.emberzi.study` (built from the
-  applicationId and the prepared ASO docs).
-- **Awaiting Joseph**: confirm the listing is actually published; if not, swap
-  the link for `emberzi.com` only.
+- Confirmed by Joseph: the app is live on Google Play, in open testing (not yet
+  production). Link kept, wording on the projects page says so.

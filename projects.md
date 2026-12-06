@@ -100,7 +100,7 @@ ruling.
 |                       |                                                                                    |
 |-----------------------|------------------------------------------------------------------------------------|
 | 🌐 **Website**        | [emberzi.com](https://emberzi.com)                                                 |
-| 🤖 **Google Play**    | [Ember字 — com.emberzi.study](https://play.google.com/store/apps/details?id=com.emberzi.study) |
+| 🤖 **Google Play**    | [Ember字 — com.emberzi.study](https://play.google.com/store/apps/details?id=com.emberzi.study) — live, in open testing |
 | 📝 **Design record**  | 90+ ADRs and a 4000-scenario BDD suite, developed in the open on this blog         |
 
 ### Stories behind the code
