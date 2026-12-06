@@ -187,3 +187,11 @@ References
 	- [7cb6a38]({{site.ghos}}/commit/7cb6a38),
 	- [7f88ebf]({{site.ghos}}/commit/7f88ebf),
 	- [022679]({{site.ghos}}/commit/022679).
+
+
+## Addendum (2026-12)
+
+The namespaces kept their promise and then outgrew the jar. 4.0 turned the
+intention-revealing split into real modules: a docx4j-free engine, provider artifacts for
+docx4j 11 and 17, a raw-XML provider, and format-aware discovery. The "protected core" this
+post argued for is now literal — the engine cannot spell docx4j.

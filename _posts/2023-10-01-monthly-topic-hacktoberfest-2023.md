@@ -72,3 +72,12 @@ Getting set up
 Thanks to everyone who will participate in 2023. Even the smallest test or doc
 tweak reduces friction for the next contributor and for downstream teams
 adopting the library.
+
+
+## Addendum (2026-12)
+
+Hacktoberfest 2023 came and went, and I am still welcoming contributors — though a library
+this niche does not exactly flood the inbox. I keep the invitation open anyway, because
+seeing a maintainer actively open the project to contributions makes people more willing to
+share feedback and participate. If the event nudged even one reader toward filing an issue
+or leaving a comment, it earned its patch of October.

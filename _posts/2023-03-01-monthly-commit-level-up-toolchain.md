@@ -156,3 +156,10 @@ Planning a similar migration? Use this:
 	- [`2f53681`]({{site.ghos}}/commit/2f53681) (devcontainer)
 - **Build:** Maven + Surefire/JUnit 5
 - **Docs:** CONTRIBUTING and devcontainer documentation
+
+
+## Addendum (2026-12)
+
+The toolchain kept leveling: office-stamper now compiles with release 25, JUnit 5 is simply
+assumed, and the dev container of this post would look as dated to me as Java 17 looked
+modern then. The advice stands — predictable builds are a choice you keep making.

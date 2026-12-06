@@ -92,3 +92,11 @@ with Word's native features rather than fighting against them.
 *Referenced Issue:* [#286]({{site.ghos}}/issues/286)
 *Referenced Commits:* [`3a78067`]({{site.ghos}}/commit/3a78067) (StandardParagraph
 recursion), [`e21fd9e`]({{site.ghos}}/commit/e21fd9e) (IndexedRun optimizations).
+
+
+## Addendum (2026-12)
+
+The nested-structure work held up, but its landmarks moved in 4.0: `StandardParagraph` and
+friends are provider-internal now, and the pre-4.0 package locations survive only as
+deprecated shims in officestamper-docx4j11. The concepts in this post are unchanged; the
+migration guide maps every old name to its new one.

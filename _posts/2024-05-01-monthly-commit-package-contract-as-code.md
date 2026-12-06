@@ -70,3 +70,11 @@ import org.springframework.lang.NonNullApi;
 
 References: commit [`6d00de1`]({{site.ghos}}/commit/6d00de1); file path
 `src/main/java/pro/verron/docxstamper/preset/package-info.java`.
+
+
+## Addendum (2026-12)
+
+The contract grew teeth. 4.0 marks the provider packages `@NullMarked` — non-null is the
+default, not a per-method annotation — and a japicmp "apidiff" profile turns the public API
+into a CI-checked artifact, so every release line carries its own diff and a breaking change
+cannot pass unnoticed. The rules we live by are now rules the build can see.

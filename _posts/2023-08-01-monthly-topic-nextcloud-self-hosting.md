@@ -54,3 +54,12 @@ about product quality—I remained satisfied with Nextcloud itself. It simply no
 longer aligned with my professional workload, and my personal plan to move to
 China, where my priorities and constraints changed. If I need a private cloud
 again under similar conditions, I would consider Nextcloud without hesitation.
+
+
+## Addendum (2026-12)
+
+The instance is now down altogether, not merely unmaintained. Its running cost was in
+euros while my income is now in RMB, and my attention has moved to other projects. If I
+ever bring a family or self-hosted cloud back, I would still compare every candidate
+against Nextcloud — but I would keep an eye on what AI brings to that space before
+committing to another decade of maintenance.

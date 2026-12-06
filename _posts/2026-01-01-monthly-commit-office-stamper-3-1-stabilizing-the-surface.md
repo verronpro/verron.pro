@@ -117,3 +117,12 @@ to generate high-fidelity documents.
 - **Refactor**: Refined logging levels, shifting verbose engine traces to
   `TRACE`.
 - **Feat**: Moved experimental features to a dedicated `experimental` package.
+
+
+## Addendum (2026-12)
+
+3.1 was the last time the API could be consolidated without breaking it. 4.0 deliberately
+broke the surface: the engine is docx4j-free now, docx4j lives behind provider artifacts
+(officestamper-docx4j11 / docx4j17), and the pre-4.0 package locations survive only as
+deprecated compatibility shims. If 3.1 stabilized the surface, 4.0 rebuilt the house under
+it — the release notes and the migration guide carry the details.

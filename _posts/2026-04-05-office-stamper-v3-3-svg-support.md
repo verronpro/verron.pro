@@ -112,3 +112,11 @@ While SVG is the headline feature of v3.3, I also explored legacy vector formats
 - As part of the long‑term plan to reduce `docx4j` dependencies in `office‑stamper`, I started rolling my own **ImageIO plugins** to unify handling of SVG/EMF/WMF behind a single, modern pipeline. SVG remains the hero format for quality and file size. WMF/EMF are supported for compatibility, but expect a few sharp edges in non‑Word editors.
 
 This post stays focused on SVG; the broader unification (including EMF/WMF) is detailed in the May 3rd Monthly Commit post.
+
+
+## Addendum (2026-12)
+
+The vector story did not stop at SVG stamping. The next commit unified raster and vector
+handling behind ImageIO plugins — SVG first-class, EMF/WMF still on board — and the 4.0
+module split carried that pipeline into the providers. See the imageio-unification post for
+the deeper cut.
