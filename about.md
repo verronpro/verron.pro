@@ -72,7 +72,9 @@ tools:
 
 The goal is product-oriented but open-source friendly: build practical tools
 that solve real document-automation problems, while keeping the work reusable,
-documented, and inspectable.
+documented, and inspectable. Beyond open source, I build products with partners
+in China: **Ember** (ember字), a Chinese-learning Android app, and **Vermail**,
+a conversation-first email client — both chronicled on this blog as they grow.
 
 
 ### What users say

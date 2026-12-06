@@ -253,8 +253,11 @@ I have a strong affinity for self‑hosted, open‑source alternatives that keep
 
 A selection of my open‑source projects and deliberate practice playgrounds.
 
-- [Blog](https://github.com/verronpro/blog) — Source of this site.
 - [office‑stamper](https://github.com/verronpro/office-stamper) — The **office‑stamper** project: stamp or fill Word documents programmatically. This is where I actively pair with AI assistants while keeping a strict cybersecurity posture.
+- [asciidoc](https://github.com/verronpro/asciidoc) — Textual Word-document representation; converts DOCX to AsciiDoc and back with converging round-trips.
+- [imageio](https://github.com/verronpro/imageio) — ImageIO plugins for vector-image formats in Office workflows.
+- [maven-skin](https://github.com/verronpro/maven-skin) — Visual identity for the ecosystem's Maven-generated sites.
+- [Blog](https://github.com/verronpro/verron.pro) — Source of this site (repo renamed from `verronpro/blog`).
 - [Hyrule ID Generator](https://github.com/caring-coder/hyrule-id-generator) — Playful ID generation for TDD practice.
 - [HTTP Workshop](https://github.com/caring-coder/http-workshop) — Hands‑on HTTP protocol workshop materials.
 - [Scrapy](https://github.com/caring-coder/scrapy) — Web scraping experiments.

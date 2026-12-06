@@ -2,25 +2,24 @@
 layout: page
 title: Projects
 permalink: /projects.html
-description: A living list of ongoing work and projects I’m actively building — from Office automation to document testing, vector rendering, and Maven-based publishing.
+description: A living list of ongoing work and projects I’m actively building — document automation with Office-stamper, the Ember Chinese-learning app, the Vermail email client, and the open-source ecosystem around them.
 aside:
   toc: true
 ---
 
 This page tracks current projects and initiatives I’m actively building, along
-with a focused backlog of work in progress. Office-stamper is the origin project:
-what started as a Java template engine for Office documents is now expanding
-into a broader ecosystem around document automation, testing, rendering,
-publishing, and project presentation.
+with a focused backlog of work in progress. Three product lines dominate my
+time right now: **Office-stamper** (document automation, open source),
+**Ember** (a Chinese-learning app), and **Vermail** (an email client).
 
 If you want to collaborate on any of these, or if a topic would help your team,
 reach out via LinkedIn (see About) or GitHub issues.
 
 ## Office‑stamper
 
-**A Java template engine for dynamic DOCX generation — secure by default, crafted with care.**
+**A Java template engine for dynamic DOCX and PPTX generation — secure by default, crafted with care.**
 
-Office‑stamper lets you design a Word template in your favourite processor and stamp it at runtime with any Java object as context.
+Office‑stamper lets you design a Word or PowerPoint template in your favourite processor and stamp it at runtime with any Java object as context.
 It uses Spring Expression Language (SpEL) for powerful, type-safe expressions and preserves all formatting from the original template.
 
 **Why it exists:** generating `.docx` files programmatically and compliant to company graphic guidelines is harder than it looks.
@@ -32,7 +31,7 @@ Office‑stamper handles the edge cases — nested repeats, conditional sections
 |-----------------------|------------------------------------------------------------------------------------|
 | 📦 **Source**         | [github.com/verronpro/office-stamper](https://github.com/verronpro/office-stamper) |
 | 📖 **Docs**           | [office-stamper.verron.pro](https://office-stamper.verron.pro/engine)              |
-| 🚀 **Latest release** | v3.3 — SVG support, smart tag validation, hardened SpEL security                   |
+| 🚀 **Latest release** | v3.9 — weak-reference image pool, portable Windows EXE (December 2026)             |
 | 🪪 **License**        | MIT                                                                                |
 
 ### Quick start
@@ -41,9 +40,8 @@ Office‑stamper handles the edge cases — nested repeats, conditional sections
 <dependency>
   <groupId>pro.verron.office-stamper</groupId>
   <artifactId>engine</artifactId>
-  <version>3.3</version>
+  <version>3.9</version>
 </dependency>
-<!-- also include your version of docx4j -->
 ```
 
 ```java
@@ -56,58 +54,99 @@ void main(){
 }
 ```
 
+> **Coming in 4.0** — the engine is being decoupled from docx4j: a docx4j-free engine module,
+> provider artifacts (`officestamper-docx4j11` / `officestamper-docx4j17`) that each bring the
+> matching docx4j line, format-aware discovery (`OfficeStampers.stamper("pptx")`), and an
+> auditable API diff for the breaking changes. The migration machinery is already documented:
+> compatibility shims, a migration guide, and a japicmp report on every pull request.
+
 ### Stories behind the code
 
+- [The Engine That Stopped Needing docx4j]({% post_url 2026-11-30-office-stamper-the-engine-that-stopped-needing-docx4j %})
+- [Shipping a Breaking Release You Can Audit]({% post_url 2026-12-04-office-stamper-shipping-a-breaking-release-you-can-audit %})
+- [When a DOCX Round Trip Stops Converging]({% post_url 2026-11-23-when-a-docx-round-trip-stops-converging %})
+- [office-stamper 3.8: Shared Headers, Once]({% post_url 2026-11-13-office-stamper-3-8-shared-headers-once %})
+- [Expression Safety Patterns with SpEL]({% post_url 2026-05-17-monthly-topic-expression-safety-patterns-with-spel %})
 - [The Expression Pivot — Harnessing Spring SpEL]({% post_url 2026-03-01-monthly-topic-the-expression-pivot-harnessing-spring-spel %})
 - [Predicting the Unpredictable — the v3 Overhaul]({% post_url 2025-12-15-monthly-topic-predicting-the-unpredictable-v3-overhaul %})
-- [Office-stamper 3.1 — Stabilizing the Surface]({% post_url 2026-01-01-monthly-commit-office-stamper-3-1-stabilizing-the-surface %})
-- [Feedback Loops, and the AsciiDoc Pivot]({% post_url 2026-02-01-monthly-commit-feedback-loops-and-the-asciidoc-pivot %})
-- [Engine Refactoring — the Road to v3]({% post_url 2025-11-01-monthly-commit-engine-refactoring-the-road-to-v3 %})
-- TODO post 2026-05-17-monthly-topic-expression-safety-patterns-with-spel [Expression Safety Patterns with SpEL]()
 
 ### Current status
 
-- **Shipped:** v3.3 — SVG support, smart tag attribute validation, hardened XML parser for XXE/DTD mitigation.
-- **In progress:** ecosystem consolidation around vector-image support, textual document testing, and Maven-based publishing.
+- **Shipped:** v3.9 (December 2026) — fully weak image-pool (no more memory growth on large
+  documents with images), section round-trips that converge, and a portable Windows EXE shipped
+  with the release.
+- **In progress:** 4.0 — the docx4j split described above, hardened by static analysis
+  (Sonar, Qodana) and an automated API-diff workflow.
 - **Used in:** energy sector document automation in China, where strict schema compliance and security are non-negotiable.
 
 ---
 
-## Office-stamper ecosystem
+## Ember (ember字)
 
-Office-stamper remains the origin project, but the work around it has become
-larger than a single template engine. The surrounding projects address recurring
-needs that appear when document automation becomes a real product concern:
-rendering fidelity, testability, documentation, and coherent presentation.
+**A Chinese-learning app that treats studying as a daily sitting, not a chore.**
 
-### Vector-image format support
+Ember is an Android app for learners of Chinese: spaced repetition with FSRS, graded reader texts,
+a CC-CEDICT dictionary of 125,000+ entries, vocabulary and grammar packages organized by level,
+and share-your-progress cards you can hand to a friend. Grades are squares that wedge; the study
+day starts at 4 a.m.; every design decision has an ADR behind it.
 
-Office documents often need diagrams, logos, and technical illustrations to
-remain sharp and editable across export pipelines. This work focuses on ImageIO
-plugins and related tooling for vector-image formats, with the goal of improving
-support for formats commonly encountered in Office automation workflows.
+The product is now moving past the free tier: paid levels with accounts, one SKU per level,
+Play Billing and a merchant-of-record web checkout, gated CDN downloads, and refunds that
+uninstall what you paid for — with "a purchase belongs to the account, not the store" as the
+ruling.
 
-The ambition is to make vector assets easier to load, test, convert, and embed
-when producing Word or PowerPoint documents programmatically.
+### Key links
 
-### Textual Word-document representation
+|                       |                                                                                    |
+|-----------------------|------------------------------------------------------------------------------------|
+| 🌐 **Website**        | [emberzi.com](https://emberzi.com)                                                 |
+| 🤖 **Google Play**    | [Ember字 — com.emberzi.study](https://play.google.com/store/apps/details?id=com.emberzi.study) |
+| 📝 **Design record**  | 90+ ADRs and a 4000-scenario BDD suite, developed in the open on this blog         |
 
-Testing generated Word documents is difficult when the only artifact is a binary
-`.docx` file. The AsciiDoc-oriented tooling explores a more reviewable approach:
-representing relevant document structures in a textual form so they can be
-tested, compared, documented, and discussed like source code.
+### Stories behind the code
 
-This supports the broader Office-stamper goal: make document generation not only
-powerful, but observable and maintainable.
+- [The Study Day and Share Cards]({% post_url 2026-11-09-emberzi-the-study-day-and-share-cards %})
+- [Slimming the Decks]({% post_url 2026-10-26-emberzi-slimming-the-decks %})
+- [Naming the Product and Going Proprietary]({% post_url 2026-09-28-emberzi-naming-the-product-and-going-proprietary %})
+- [Testing on Device with Maestro]({% post_url 2026-08-31-emberzi-testing-on-device-with-maestro %})
 
-### Maven-based visual identity
+---
 
-The Maven skin work helps give related Maven-generated sites a consistent visual
-identity. It supports the product side of the ecosystem: documentation should not
-only exist, it should feel coherent across projects.
+## Vermail
 
-The goal is to make project sites easier to recognize, navigate, and maintain,
-while keeping the publishing workflow close to standard Maven practices.
+**A conversation-first email client, built for the Chinese market.**
+
+Vermail is a desktop email client that syncs IMAP mailboxes into a local SQLite store and
+presents mail as conversations, not lists. It is spec-first: behavior lives in executable
+Cucumber features that are written before the kernel that satisfies them. Its design is driven
+by measured provider quirks — 163/Coremail refusing mailboxes that don't announce themselves,
+reference chains missing from 97% of real mail, CJK full-text search via character bigrams.
+
+In active development; the design journey is documented here:
+
+- [The Sync Engine]({% post_url 2026-11-02-vermail-the-sync-engine %})
+- [CJK Search with Character Bigrams]({% post_url 2026-11-09-vermail-cjk-search-character-bigrams %})
+- [Decisions Before Code]({% post_url 2026-09-07-vermail-decisions-before-code %})
+- [Test Against the Real Server]({% post_url 2026-09-21-vermail-test-against-the-real-server %})
+
+---
+
+## The Office-stamper ecosystem
+
+Office-stamper remains the origin project, but the work around it has become larger than a single
+template engine. The surrounding projects address recurring needs that appear when document
+automation becomes a real product concern:
+
+- **[asciidoc](https://github.com/verronpro/asciidoc) — textual Word-document representation**:
+  representing document structures in AsciiDoc so generated `.docx` files can be tested,
+  compared, and discussed like source code. Recently released 4.1.0, with section round-trips
+  that converge.
+- **[imageio](https://github.com/verronpro/imageio) — vector-image format support**: ImageIO
+  plugins and tooling so diagrams, logos, and illustrations stay sharp when embedded in Office
+  documents.
+- **[maven-skin](https://github.com/verronpro/maven-skin) — Maven-based visual identity**: a
+  consistent look for the ecosystem's Maven-generated sites, keeping publishing close to
+  standard Maven practice.
 
 ---
 
@@ -116,20 +155,20 @@ while keeping the publishing workflow close to standard Maven practices.
 - Le cloud familial — https://cloud.verron.pro/
 - L'espace de Pascal — https://pascal.verron.pro/
 - Les recettes d'Yvette — https://yvette.verron.pro/
-- use Documentero as inspiration and office-stamper as technical base for my own word processing SaaS
 - Isabelle Muñoz, Ennoblisseur textile à l'habit en roses — https://habit-en-roses.fr/
 - Hugues Malbreil, Sculpteur — https://malbreil.fr/
 - Docs‑as‑Code pipelines for diagrams
 
-# Next ideas / backlog
-
-- Anki inspired app for Chinese learners
-  - Description: Partnering with a local enthusiast in China to develop a dedicated app for Chinese learners that integrates and streamlines the learning process. (Replacing the previous idea of sharing a static HSK deck).
-  - Output: Functional app and write-up on the development journey.
+## Backlog
 
 - Mock screenshot generator for Office apps (Word/PowerPoint)
   - Description: generate images that mimic editor chrome, and a sample document layout from a simple text input.
   - Status: **Prototype phase**. Using JavaFX as the graphical engine and the Office-stamper AsciiDoc module to compile formatted text to a JavaFX Scene. Rendering is functional but still needs refinement for clean, usable outputs.
+
+- Word-processing SaaS on the Office-stamper base
+  - Description: a hosted template-stamping service — Office-stamper as the technical base,
+    Documentero as the market inspiration.
+  - Status: **Idea**. Revisits naturally once 4.0 ships and the provider model is proven.
 
 - Le coin des fantasmes — http://fantas.me
 - Best emails — http://isda.best and http://isze.best
