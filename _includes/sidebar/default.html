@@ -56,7 +56,7 @@
     {% for t in alpha_tags %}
       {% if t[1].size > max_count %}{% assign max_count = t[1].size %}{% endif %}
     {% endfor %}
-    {% assign sorted_names = false | split: ',' %}
+    {% assign sorted_names = '' | split: ',' %}
     {% for c in (1..max_count) reversed %}
       {% for t in alpha_tags %}
         {% if t[1].size == c %}{% assign sorted_names = sorted_names | push: t[0] %}{% endif %}
