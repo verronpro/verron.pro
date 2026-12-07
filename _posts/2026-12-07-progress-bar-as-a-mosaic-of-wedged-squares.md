@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "Progress Bar as a Mosaic of Wedged Squares"
-date: 2026-12-07 09:00:00
+date: 2026-12-07
 categories: [ emberzi ]
 tags: [ emberzi, react-native, svg, design, ai ]
 author: Joseph
