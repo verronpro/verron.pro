@@ -259,6 +259,16 @@ img, svg, video, canvas {
     height: auto;
 }
 
+/* Post figures: centred, at most the text column wide, and capped so wide
+   diagrams never stretch into long strips on desktop. Small images keep
+   their own size; diagrams with only a viewBox fill the cap instead. */
+.post-content img {
+    display: block;
+    margin: 1.5rem auto;
+    max-width: min(100%, 30rem);
+    height: auto;
+}
+
 code {
     overflow-wrap: anywhere;
     white-space: pre-wrap;
