@@ -66,18 +66,28 @@ export function bucketFactor(total: number, cells: number): number {
   return factor;
 }
 
+/** The card range one square holds: [first, last), or the empty span past the end. */
+function squareSpan(
+  square: number,
+  usedSquares: number,
+  total: number,
+  factor: number,
+): readonly [number, number] {
+  if (square >= usedSquares) return [total, total];
+  const firstCard = square * factor;
+  const lastCard = Math.min(total, firstCard + factor);
+  return [firstCard, lastCard];
+}
+
 export function bucketSpans(
   total: number,
   cells: number,
   factor = bucketFactor(total, cells),
 ): BucketSpans {
   const usedSquares = total <= 0 ? 0 : Math.min(cells, Math.ceil(total / factor));
-  const spans = Array.from({ length: cells }, (_, square): readonly [number, number] => {
-    if (square >= usedSquares) return [total, total];
-    const firstCard = square * factor;
-    const lastCard = Math.min(total, firstCard + factor);
-    return [firstCard, lastCard];
-  });
+  const spans = Array.from({ length: cells }, (_, square) =>
+    squareSpan(square, usedSquares, total, factor),
+  );
   return { factor, used: usedSquares, spans };
 }
 ```
