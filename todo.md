@@ -71,7 +71,27 @@ Full reasoning in the (gitignored) `AI-Review-Implementation-Plan.md` §4.
   `llms.txt`, enriched JSON-LD, `rel="me"` links, clean-URL stubs for
   `/about/`, `/projects/`, `/archive/`, `/contact/`, and employer names on
   `about.md`.
-- [ ] 5.1 After deploy, fetch every live URL and confirm status 200.
-- [ ] 5.2 Re-run the CTO-assessment prompt in ChatGPT, Claude and Gemini. Check
-  each finds the 200+ coaching scope and distinguishes interests from experience.
-- [ ] 5.3 Record what each agent still misses, then feed gaps into §4.
+- [x] 5.1 After deploy, fetched every live URL — all 200; internal docs 404.
+  Verified live profile.json (17 roles, lastVerified 2026-12-08), valid
+  ProfilePage JSON-LD on /career/ and /about.html, 4 rel=me links.
+- [x] 5.2 Ran three independent model families (DeepSeek-V4.1-Flash, Kimi-K3.1-Pro,
+  GLM-5.4) as profiling agents against the live site only, starting from
+  llms.txt, with no local-file access. All three found the 200+ coaching scope
+  labelled "coaching / matrix influence", the elected works-council role, the
+  current CISO mandate, the career intent verbatim, and the machine-readable
+  profile. All three separated demonstrated employment from open-source
+  hobbies. NOTE: ChatGPT, Claude and Gemini were not available from this
+  workspace (no API keys or CLIs), so those three named agents were not run.
+- [x] 5.3 Gaps the agents still reported, to feed into §4:
+  - No line management above 8–10; 200+ is coaching, not authority. Three
+    agents flagged this as the main CTO-scale gap.
+  - No P&L figure, budget size, hiring authority, or multi-team delivery
+    evidence. Section 4 case studies (4.6) should target these.
+  - No security certification, named framework or incident outcome behind
+    the CISO title.
+  - All data is "self-reported" with only about.html/GitHub as evidence;
+    no third-party references. Section 4.12 proof points are the start of a fix.
+  - Career intent does not name a CTO/executive ambition explicitly.
+  - llms.txt compresses 2021–2024 into one line and hides the concurrent
+    Social Committee role; the dated /career/ page was more precise. Keep
+    llms.txt as an index, not the source of truth.
