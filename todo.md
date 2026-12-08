@@ -26,3 +26,52 @@ pages) are done and documented in git history. Only open work stays here.
 
 - Confirmed by Joseph: the app is live on Google Play, in open testing (not yet
   production). Link kept, wording on the projects page says so.
+
+## 4. Capability map / evidence classification — DEFERRED
+
+From ChatGPT's review, kept for a later item after the AGENT-CTO validation in
+§5. Each capability links to a role, a project, an article and an evidence tier.
+Full reasoning in the (gitignored) `AI-Review-Implementation-Plan.md` §4.
+
+- [ ] 4.1 Define the capability taxonomy: software engineering, engineering
+  leadership, organisational leadership, technology management, product
+  development, independent product development. Keep labels close to the review
+  wording so agent queries match.
+- [ ] 4.2 Define the evidence vocabulary: `documented`, `self-reported`,
+  `interpretation`. Map to Deepseek's `sourceType` / `confidence` /
+  `lastVerified` fields.
+- [ ] 4.3 For each capability, link to the role where it was exercised using the
+  stable ids from `_data/career.yml` (e.g. `totalenergies-2022-craftsmanship-coach`),
+  not prose.
+- [ ] 4.4 For each capability, link to a demonstrating project or achievement:
+  Office-stamper 4.0, Ember, Vermail, the internal TotalEnergies knowledge app.
+- [ ] 4.5 For each capability, link to one explaining blog post. Prefer dated
+  posts; avoid orphan links. (Also closes plan item 3.3.)
+- [ ] 4.6 Define a case-study shape per major achievement: Context, Scope,
+  Responsibility, Action, Outcome, Evidence. First two: 200+ engineer coaching,
+  EDF China security policy.
+- [ ] 4.7 Publish `capabilities.md` and add it to `llms.txt`.
+- [ ] 4.8 Add one inbound link per cluster from `about.md` and `/career/`. No
+  link dumps.
+- [ ] 4.9 Add `knowsAbout` cross-references in `_includes/head/structured-data.html`
+  pointing at capability anchors, once those anchors are stable.
+- [ ] 4.10 Validate with an agent: "is Joseph suitable for a CTO role in a
+  30-person SaaS startup?" Check that cited capabilities resolve to evidence.
+- [ ] 4.11 Review privacy labels on capabilities touching CISO and works-council
+  facts. Joseph declared all CV content public; re-check before naming third
+  parties.
+- [ ] 4.12 Add GitHub issue proof points (#775, #805, #799, #808) to the relevant
+  capabilities. Frame as adoption/engagement evidence, not praise — they are bug
+  reports.
+
+## 5. AI-profiling work — shipped 2026-12-08, validation pending
+
+- Shipped locally: `_data/career.yml` (17 dated roles), `/profile.json` plus
+  `career.json`/`resume.json`/`cv.json` aliases, `/career/`, `/career.md`,
+  `llms.txt`, enriched JSON-LD, `rel="me"` links, clean-URL stubs for
+  `/about/`, `/projects/`, `/archive/`, `/contact/`, and employer names on
+  `about.md`.
+- [ ] 5.1 After deploy, fetch every live URL and confirm status 200.
+- [ ] 5.2 Re-run the CTO-assessment prompt in ChatGPT, Claude and Gemini. Check
+  each finds the 200+ coaching scope and distinguishes interests from experience.
+- [ ] 5.3 Record what each agent still misses, then feed gaps into §4.

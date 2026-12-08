@@ -1,0 +1,343 @@
+# Canonical career facts — single source of truth for /profile.json, /career/ and /career.md.
+# Harvested from AI Reviews/CV/Profile.pdf (dated roles, 7 pages) and
+# AI Reviews/CV/CV_Joseph_Verron*.docx/.pdf (scope numbers). Joseph confirmed all facts public
+# on 2026-12-08. Keep dates as YYYY-MM strings; JSON-LD converts them to startDate/endDate.
+# Stable ids are permanent: do not renumber them, agents cite them.
+
+person:
+  id: "https://verron.pro/#joseph-verron"
+  name: "Joseph Verron"
+  givenName: "Joseph"
+  familyName: "Verron"
+  jobTitle: "CISO & IT Manager"
+  worksFor: "EDF China"
+  location: "Beijing, China"
+  email: "joseph@verron.pro"
+  brand: "Caring Coder"
+  summary: >-
+    Technical leader and software craftsman focused on building reliable systems and clear
+    documentation. My work explores the intersection of software craftsmanship and docs-as-code:
+    practical techniques, repeatable pipelines, and the small improvements that compound over
+    time. Today I serve as IT Manager and CISO for EDF in China. While my daily focus is on IT
+    leadership and security, I remain a passionate software craftsman and maintain Office-stamper
+    as an open-source project.
+  careerIntent: >-
+    Improving the life of people by leveraging technology in a sustainable and quality oriented
+    way. I'm looking for positions where my sense of responsibility and care, as well as system
+    design and creative problem solving, can be appreciated and used to their best effects. I'm
+    okay to move around the world for that, as long as I can keep caring for my family at the
+    same time.
+  knowsAbout:
+    - "IT leadership and governance"
+    - "Cybersecurity and risk management"
+    - "Software architecture"
+    - "Software craftsmanship coaching"
+    - "Documentation as code"
+    - "CI/CD and DevOps"
+    - "Team mentoring"
+    - "Java and distributed systems"
+    - "Document automation"
+  knowsLanguage:
+    - "French (native)"
+    - "English (professional)"
+    - "Italian (limited working)"
+    - "Spanish (limited working)"
+    - "Chinese (elementary)"
+  sameAs:
+    - "https://www.linkedin.com/in/josephverron/"
+    - "https://github.com/caring-coder"
+    - "https://github.com/verronpro"
+    - "https://github.com/jing-joes"
+    - "https://github.com/verronpro/office-stamper"
+    - "https://central.sonatype.com/artifact/pro.verron.office-stamper/engine"
+  alumniOf:
+    name: "Polytech Angers — University of Angers"
+    degree: "Master of Engineering (MEng), Automation and Information Technologies"
+    field: "Industrial Systems Engineering — Automatic and Computer Engineering, HMI and Virtual Reality option"
+    start: "2007"
+    end: "2013"
+  alsoEducatedAt:
+    name: "Lycée David d'Angers"
+    degree: "Baccalaureate, Sciences"
+    start: "2004"
+    end: "2007"
+
+# Evidence vocabulary: documented (public deliverable), self-reported (CV), interpretation.
+# All roles below are self-reported; documented links are added where a public record exists.
+metadata:
+  schemaVersion: "1.0"
+  source: "self-reported"
+  lastVerified: "2026-12-08"
+  canonicalUrl: "https://verron.pro/career/"
+  reuse: "Public professional profile; may be used for evaluation with attribution to https://verron.pro."
+
+roles:
+  - id: "edf-china-2024-ciso-it-manager"
+    employer: "EDF China"
+    employerContext: "Energy sector, Chinese subsidiary of EDF"
+    title: "CISO & IT Manager"
+    category: "IT leadership / security"
+    start: "2024-02"
+    end: null
+    location: "Chaoyang District, Beijing, China"
+    responsibilityType: "line management"
+    teamSize: 8
+    budgetAuthority: "IT budget management"
+    highlights:
+      - "Lead a team of 8 covering IT budget, internal IT projects, maintenance in operational conditions, cybersecurity, user support and inter-subsidiary projects with EDF."
+      - "Deploy security policies adapted to the Chinese context."
+      - "Coordinate local infrastructure and group IT services."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "caring-coder-2023-content-editor"
+    employer: "Caring Coder"
+    employerContext: "Independent publishing"
+    title: "Online Content Editor"
+    category: "Independent product development"
+    start: "2023-06"
+    end: null
+    location: "Online"
+    responsibilityType: "independent"
+    highlights:
+      - "Write and publish practical material on software craftsmanship, documentation as code and secure document automation."
+      - "Maintain Office-stamper as an open-source project used by Java teams for document generation."
+    evidence:
+      - "https://verron.pro/archive.html"
+      - "https://github.com/verronpro/office-stamper"
+
+  - id: "totalenergies-2022-craftsmanship-coach"
+    employer: "TotalEnergies"
+    employerContext: "Digital Factory"
+    title: "Software Craftsmanship Coach"
+    category: "Engineering coaching"
+    start: "2022-10"
+    end: "2024-01"
+    location: "Paris, Île-de-France, France"
+    responsibilityType: "coaching / matrix influence"
+    teamSize: 200
+    highlights:
+      - "Guided 200+ engineers at the TotalEnergies Digital Factory through 10+ talks and workshops."
+      - "Applied a tailored agile and craftsmanship model, boosting team efficiency."
+      - "Implemented a Git-based behavioral pattern detector to enhance code quality."
+      - "Led bi-monthly new joiner bootcamps for swift onboarding."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "totalenergies-2022-social-committee-secretary"
+    employer: "TotalEnergies"
+    employerContext: "Social and economic committee (comité social et économique)"
+    title: "Social Committee Secretary"
+    category: "Organisational leadership"
+    start: "2022-03"
+    end: "2024-01"
+    location: "Paris, Île-de-France, France"
+    responsibilityType: "elected employee representation"
+    highlights:
+      - "Led discussions with the steering committee to refine roles, negotiate benefits and improve workplace satisfaction."
+      - "Organised subsidised cultural and sports events to sustain team morale."
+      - "Prioritised employee well-being and a safe, accessible environment for people facing challenges."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "totalenergies-2021-team-lead"
+    employer: "TotalEnergies"
+    employerContext: "Digital Factory"
+    title: "Software Engineering Team Lead"
+    category: "Engineering leadership"
+    start: "2021-02"
+    end: "2022-10"
+    location: "Greater Paris, France"
+    responsibilityType: "line management"
+    teamSize: 9
+    highlights:
+      - "Led a 9-person team building a knowledge and project management app with Spring, Angular, Azure, OpenAPI, GitHub and Terraform."
+      - "Introduced an API-first approach with several continuous deployments per day."
+      - "Built an integrated team through mob programming and videoconferencing during remote work in the pandemic."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "bnp-paribas-2020-lead-engineer"
+    employer: "BNP Paribas"
+    employerContext: "Consultant for Softeam"
+    title: "Lead Software Engineer"
+    category: "Engineering leadership"
+    start: "2020-01"
+    end: "2021-02"
+    location: "Montreuil, Île-de-France, France"
+    responsibilityType: "technical lead"
+    teamSize: 10
+    highlights:
+      - "Led a team of junior engineers on AML/CFT compliance filtering."
+      - "Built a highly configurable payment filtering plugin with mandatory test-driven development."
+      - "Experimented with one-day sprints in legacy software redressing projects."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "bnp-paribas-2019-advisor"
+    employer: "BNP Paribas"
+    employerContext: "Consultant for Softeam"
+    title: "Software Development Advisor"
+    category: "Engineering coaching"
+    start: "2019-06"
+    end: "2019-12"
+    location: "Montreuil, Île-de-France, France"
+    responsibilityType: "advisory"
+    highlights:
+      - "Conducted international audits of IT contractor processes and internal decision chains, notably with Romanian teams."
+      - "Integrated Agile manifesto principles into contract practices with sourcing managers."
+      - "Taught SonarQube usage to technical staff and managers; created a team practices maturity model."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "softeam-2013-consultant"
+    employer: "Softeam Cadextan"
+    employerContext: "IT consulting"
+    title: "Information Technology Consultant"
+    category: "Software engineering"
+    start: "2013-09"
+    end: "2021-02"
+    location: "Paris, Île-de-France, France"
+    responsibilityType: "consulting"
+    highlights:
+      - "Led software projects in banking, real estate and energy distribution with on-site customer responsibility."
+      - "Worked in Java, Python, C#, C++/CLI and web/desktop applications with Agile and CI/CD."
+      - "Served as Scrum master and participated in communities of practice and PMP training."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "enedis-2016-craftsman"
+    employer: "Enedis"
+    employerContext: "Consultant for Softeam"
+    title: "Software Craftsman"
+    category: "Software engineering"
+    start: "2016-09"
+    end: "2019-05"
+    location: "Nanterre, France"
+    responsibilityType: "engineering"
+    teamSize: 3
+    highlights:
+      - "Built a modular, multithreaded C# framework for distributed electric computations on a computer cluster."
+      - "Integrated the Powerfactory electrotechnical engine via C++/CLI, C and WCF interfaces."
+      - "Implemented Python-driven CI/CD in the absence of organisation support, with zero regressions over three years."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "amundi-2015-java-engineer"
+    employer: "Amundi"
+    employerContext: "Consultant for Softeam"
+    title: "Java Software Engineer"
+    category: "Software engineering"
+    start: "2015-04"
+    end: "2016-09"
+    location: "Île-de-France, France"
+    responsibilityType: "engineering"
+    teamSize: 2
+    highlights:
+      - "Maintained and evolved legacy Java applications for Amundi's real estate branch."
+      - "Upgraded Java applications from version 1.5 to 7; replaced Ant with Maven and introduced Jenkins and SonarQube."
+      - "Started GitLab code review and weekly self-learning sessions."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "enedis-2014-java-engineer"
+    employer: "Enedis"
+    employerContext: "Consultant for Softeam"
+    title: "Java Software Engineer"
+    category: "Software engineering"
+    start: "2014-06"
+    end: "2015-04"
+    location: "Nanterre, France"
+    responsibilityType: "engineering"
+    highlights:
+      - "Implemented Spring web services on an existing PHP application managing the French electricity distribution network."
+      - "Built a GWT-based web client and proposed database schema improvements."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "banque-postale-2013-data-analyst"
+    employer: "La Banque Postale Assurances IARD"
+    employerContext: "Consultant for Softeam"
+    title: "Consultant Data Analyst"
+    category: "Software engineering"
+    start: "2013-10"
+    end: "2014-02"
+    location: "Greater Paris, France"
+    responsibilityType: "consulting"
+    highlights:
+      - "Built report generators in SAS and advised marketing direction from data analysis."
+      - "Trained junior data analysts in SQL."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "worldline-2013-intern"
+    employer: "Worldline by Atos"
+    employerContext: "Internship"
+    title: "Software Engineer Intern"
+    category: "Software engineering"
+    start: "2013-03"
+    end: "2013-08"
+    location: "Blois region, France"
+    responsibilityType: "engineering"
+    highlights:
+      - "Built RESTful APIs with Hibernate and Spring for a municipal bike rental system."
+      - "Unified divergent codebases for different customers."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "thales-2012-intern"
+    employer: "Thales Communications"
+    employerContext: "Internship"
+    title: "Software Engineer Intern"
+    category: "Software engineering"
+    start: "2012-01"
+    end: "2012-07"
+    location: "Cholet, Pays de la Loire, France"
+    responsibilityType: "engineering"
+    highlights:
+      - "Prototyped a 3D space management application in Unity 3D and C#."
+      - "Added a 2D graphical overlay to reduce the learning curve and enabled runtime model loading."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "monroc-2011-intern"
+    employer: "MONROC axles"
+    employerContext: "Summer internship"
+    title: "Summer Engineering Intern"
+    category: "Software engineering"
+    start: "2011-05"
+    end: "2011-08"
+    location: "Pingdu, Shandong, China"
+    responsibilityType: "engineering"
+    highlights:
+      - "Managed ERP change requests, installed the software on the company server and trained staff."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "thyssenkrupp-2008-intern"
+    employer: "ThyssenKrupp Elevator"
+    employerContext: "Summer internship"
+    title: "Summer Intern"
+    category: "Early career"
+    start: "2008-06"
+    end: "2008-07"
+    location: "Greater Angers, France"
+    responsibilityType: "engineering"
+    highlights:
+      - "Processed delivery orders and maintained stock inventory with the command system."
+    evidence:
+      - "https://verron.pro/about.html"
+
+  - id: "blue-bear-2007-kayak-instructor"
+    employer: "Blue Bear Camping"
+    employerContext: "Seasonal work"
+    title: "Kayak Instructor"
+    category: "Early career"
+    start: "2007-07"
+    end: "2007-08"
+    location: "Argelès-sur-Mer, Occitanie, France"
+    responsibilityType: "independent"
+    highlights:
+      - "Ran evening kayaking courses for English-speaking participants and enforced safety protocols."
+    evidence:
+      - "https://verron.pro/about.html"

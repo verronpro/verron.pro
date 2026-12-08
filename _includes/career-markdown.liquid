@@ -1,0 +1,39 @@
+{%- comment -%}
+  Shared career body for /career/ (rendered by the page layout) and /career.md (raw Markdown).
+  Generated from _data/career.yml — edit the data file, never this template.
+{%- endcomment -%}
+{%- assign c = site.data.career -%}
+{%- assign p = c.person -%}
+{{ p.summary }}
+
+Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url }}/profile.json)
+
+## Career intent
+
+{{ p.careerIntent }}
+
+## Career chronology
+
+{% for role in c.roles %}### {{ role.title }} — {{ role.employer }}
+
+**{{ role.start }}{% if role.end %} – {{ role.end }}{% else %} – Present{% endif %}** · {{ role.location }} · {{ role.responsibilityType }}{% if role.teamSize %} · {{ role.teamSize }} people{% endif %}{% if role.budgetAuthority %} · {{ role.budgetAuthority }}{% endif %}
+
+{% for h in role.highlights %}- {{ h }}
+{% endfor %}
+{% endfor %}## Education
+
+- **{{ p.alumniOf.degree }}**, {{ p.alumniOf.name }} ({{ p.alumniOf.start }}–{{ p.alumniOf.end }})
+- **{{ p.alsoEducatedAt.degree }}**, {{ p.alsoEducatedAt.name }} ({{ p.alsoEducatedAt.start }}–{{ p.alsoEducatedAt.end }})
+
+## Languages
+
+{% for lang in p.knowsLanguage %}- {{ lang }}
+{% endfor %}
+## Areas of expertise
+
+{% for area in p.knowsAbout %}- {{ area }}
+{% endfor %}
+## Elsewhere
+
+{% for link in p.sameAs %}- {{ link }}
+{% endfor %}

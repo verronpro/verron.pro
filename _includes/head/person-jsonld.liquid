@@ -1,0 +1,56 @@
+{%- comment -%}
+  Person JSON-LD object body (no outer braces), generated from _data/career.yml.
+  Included by head/structured-data.html. Edit the data file, never this template.
+{%- endcomment -%}
+{%- assign site_url = site.url | append: site.baseurl -%}
+{%- assign c = site.data.career -%}
+{%- assign p = c.person -%}
+"@type": "Person",
+"@id": {{ p.id | jsonify }},
+"name": {{ p.name | jsonify }},
+"givenName": {{ p.givenName | jsonify }},
+"familyName": {{ p.familyName | jsonify }},
+"url": "{{ site_url }}/",
+"jobTitle": {{ p.jobTitle | jsonify }},
+"description": {{ p.summary | jsonify }},
+"email": {{ p.email | jsonify }},
+"sameAs": [
+{%- for link in p.sameAs %}
+  {{ link | jsonify }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+],
+"knowsAbout": [
+{%- for a in p.knowsAbout %}
+  {{ a | jsonify }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+],
+"knowsLanguage": [
+{%- for l in p.knowsLanguage %}
+  {{ l | jsonify }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+],
+"alumniOf": {
+  "@type": "CollegeOrUniversity",
+  "name": {{ p.alumniOf.name | jsonify }}
+},
+"worksFor": {
+  "@type": "Organization",
+  "name": {{ p.worksFor | jsonify }}
+},
+"hasOccupation": [
+{%- for role in c.roles %}
+  {
+    "@type": "Occupation",
+    "name": {{ role.title | jsonify }},
+    "occupationalCategory": {{ role.category | jsonify }},
+    "startDate": "{{ role.start }}"
+    {%- if role.end %},
+    "endDate": "{{ role.end }}"{% endif %}
+    {%- if role.employer %},
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": {{ role.employer | jsonify }}
+    }{% endif %}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

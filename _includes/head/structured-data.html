@@ -1,10 +1,17 @@
 {%- comment -%}
-  JSON-LD structured data for SEO
-  - Person and WebSite on home/about and most non-post pages
-  - BlogPosting on posts (layout: post/article) when title and date are available
+  JSON-LD structured data.
+  - ProfilePage + Person on /about.html and /career/ (the canonical professional pages)
+  - WebSite + enriched Person publisher on every other non-post page
+  - BlogPosting on posts and articles
+  All person and career facts come from _data/career.yml — single source of truth.
 {%- endcomment -%}
 {%- assign site_url = site.url | append: site.baseurl -%}
-{%- assign author = site.data.authors.Joseph -%}
+{%- assign c = site.data.career -%}
+{%- assign p = c.person -%}
+{%- assign is_profile = false -%}
+{%- if page.url == '/about.html' or page.url == '/career/' or page.url == '/career' -%}
+{%- assign is_profile = true -%}
+{%- endif -%}
 
 {%- if page.layout == 'post' or page.layout == 'article' -%}
 <script type="application/ld+json">
@@ -20,12 +27,26 @@
   "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "author": {
     "@type": "Person",
-    "name": {{ author.name | default: 'Joseph Verron' | jsonify }},
-    "url": {{ author.url | default: site.url | jsonify }}
+    "@id": {{ p.id | jsonify }},
+    "name": {{ p.name | jsonify }},
+    "url": "{{ site_url }}/"
   },
   "publisher": {
     "@type": "Person",
-    "name": {{ author.name | default: 'Joseph Verron' | jsonify }}
+    "name": {{ p.name | jsonify }}
+  }
+}
+</script>
+{%- elsif is_profile -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "{{ site_url }}{{ page.url }}#profilepage",
+  "url": "{{ site_url }}{{ page.url }}",
+  "dateModified": "{{ page.last_modified_at | default: site.time | date_to_xmlschema }}",
+  "mainEntity": {
+    {% include head/person-jsonld.liquid %}
   }
 }
 </script>
@@ -35,14 +56,9 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": {{ site.title | jsonify }},
-  "url": "{{ site.url }}{{ site.baseurl }}",
+  "url": "{{ site_url }}",
   "publisher": {
-    "@type": "Person",
-    "name": {{ author.name | default: 'Joseph Verron' | jsonify }},
-    "sameAs": [
-      {{ 'https://github.com/' | append: site.github_username | strip | jsonify }},
-      {{ 'https://www.linkedin.com/in/' | append: author.linkedin | default: 'josephverron' | jsonify }}
-    ]
+    {% include head/person-jsonld.liquid %}
   }
 }
 </script>

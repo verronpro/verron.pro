@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /career.md
+sitemap: false
+---
+# Joseph Verron — Career
+
+{% include career-markdown.liquid %}

@@ -11,19 +11,24 @@ description: Joseph Verron — IT Manager and CISO in China's energy sector, sof
        style="width:160px; height:160px; border-radius:50%; object-fit:cover; flex-shrink:0;">
   <div>
     <h2 style="margin:0 0 .25rem;">Joseph Verron</h2>
-    <p style="margin:0; font-size:1.1rem; font-weight:600;">IT Manager &amp; CISO — Energy Sector, China</p>
+    <p style="margin:0; font-size:1.1rem; font-weight:600;">CISO &amp; IT Manager — EDF China, Beijing</p>
     <p style="margin:.5rem 0 0; color:var(--cc-muted);">Caring Coder · Java Craftsman · Secure AI Document Automation</p>
   </div>
 </div>
+
+*Dated roles, scope and career intent live on the [Career]({% link career/index.md %}) page.
+Last updated 2026-12-08.*
 
 I'm Joseph Verron. I help software teams build reliable systems and clear
 documentation. My work sits at the intersection of software craftsmanship,
 document automation, security, and docs‑as‑code: practical techniques,
 repeatable pipelines, and small improvements that compound over time.
 
-Today, I serve as the **IT Manager and CISO** for the Chinese subsidiary of a
-major organization in the energy sector. While my daily focus is on IT
-leadership and security, I remain a passionate software craftsman. I maintain
+Today, I serve as the **CISO and IT Manager** at EDF China in Beijing, leading a
+team of eight and owning the IT budget, cybersecurity and group IT coordination.
+Before moving to China I worked at the TotalEnergies Digital Factory in Paris,
+coaching more than 200 engineers. While my daily focus is on IT leadership and
+security, I remain a passionate software craftsman. I maintain
 **Office-stamper** as the origin project of a broader open-source ecosystem
 around document generation, testing, publishing, and project presentation. I
 also partner with fellow self-entrepreneurs in China on small-scale,
@@ -84,12 +89,19 @@ pushing them onto WeChat. Both are chronicled on this blog as they grow.
 > *"This library saved us weeks of work. The template-based approach is exactly
 what we needed for our standardized specifications document generation
 pipeline."*
-> — Oil & Gas enterprise Java team
+> — Oil & Gas enterprise Java team (TotalEnergies, Paris)
 
 > *"The stamping logic is sound, and I had .pptx slides working as expected in a
 few hours. Shame that the engine doesn't support more complex template
 structures."*
-> — Energy-sector independent R&D developer
+> — Energy-sector developer (EDF China)
+
+External developers also leave their mark in the issue tracker. One reporter opened
+[issue #775](https://github.com/verronpro/office-stamper/issues/775) with "First of all, thank you
+very much for maintaining this project", and another ran a 95-document regression harness across
+seven versions before filing [issue #805](https://github.com/verronpro/office-stamper/issues/805).
+Those are bug reports, not endorsements, but they show the library is used far enough from my own
+machine to be tested that way.
 
 ### Certifications & Publications
 
@@ -97,8 +109,9 @@ structures."*
   actively maintained since 2022. Forked
   from [docx-stamper](https://github.com/thombergs/docx-stamper).
 - Contributor to the Java craftsmanship community via [verron.pro]({{ site.base_url }}).
-- IT Manager & CISO with hands-on experience securing enterprise infrastructure
+- CISO & IT Manager with hands-on experience securing enterprise infrastructure
   in the energy sector.
+- [Career]({% link career/index.md %}) — full dated history and career intent.
 
 ---
 

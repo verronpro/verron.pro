@@ -15,6 +15,8 @@ exclude:
   - todo.md
   - action-plan.md
   - backfill-plan-2026.md
+  - AI-Review-Implementation-Plan.md
+  - AI Reviews
   - README.adoc
   - pom.xml
   - renovate.json
