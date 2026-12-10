@@ -39,9 +39,28 @@
                                     <type>jar</type>
                                 </artifactItem>
                             </artifactItems>
-                            <includes>css/tokens.css</includes>
-                            <!-- Unpacked as generated/css/tokens.css; no stripComponents in this goal. -->
+                            <includes>css/tokens.css,css/analytics-consent.css</includes>
+                            <!-- Unpacked under generated/css/; no stripComponents in this goal. -->
                             <outputDirectory>${project.basedir}/assets/css/generated</outputDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>unpack-shared-consent-script</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>pro.verron</groupId>
+                                    <artifactId>maven-skin</artifactId>
+                                    <version>${maven-skin.version}</version>
+                                    <type>jar</type>
+                                </artifactItem>
+                            </artifactItems>
+                            <includes>js/analytics-consent.js</includes>
+                            <outputDirectory>${project.basedir}/assets/js/generated</outputDirectory>
                         </configuration>
                     </execution>
                 </executions>

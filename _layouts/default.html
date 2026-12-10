@@ -21,20 +21,7 @@
     <script defer src="/assets/js/pako_v2.1.0.js"></script>
     <script defer src="/assets/js/code-copy.js"></script>
 
-    <script src="https://www.googletagmanager.com/gtag/js?id=G-Q4NVF5P5P7"
-            async></script>
-    <script src="https://analytics.ahrefs.com/analytics.js"
-            data-key="NrIzaPLzGmRdnukJ6UpIuA" async></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-        gtag('config', 'G-Q4NVF5P5P7');
-    </script>
+    {% comment %}Analytics scripts are injected by analytics-consent.js after opt-in.{% endcomment %}
 
     <script>
         function createDiagramElement(className) {
@@ -369,5 +356,10 @@ Z"/>
         });
     })();
 </script>
+<div id="analytics-consent"
+     data-ga-id="G-Q4NVF5P5P7"
+     data-ahrefs-key="NrIzaPLzGmRdnukJ6UpIuA"
+     hidden></div>
+<script defer src="{{ site.baseurl }}/assets/js/generated/js/analytics-consent.js"></script>
 </body>
 </html>

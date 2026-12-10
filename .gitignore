@@ -10,6 +10,7 @@ vendor/
 *.iml
 /target/
 /assets/css/generated/
+/assets/js/generated/
 
 # Local working notes — never committed to the public repo
 backfill-plan-2026.md
