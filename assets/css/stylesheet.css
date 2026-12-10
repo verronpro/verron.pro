@@ -147,7 +147,9 @@ a:hover {
     border-radius: 0;
     margin: 0 .5rem .25rem 0;
     background: var(--cc-primary-10);
-    color: var(--cc-primary);
+    /* --cc-primary on its own 10% tint is 4.06:1; the text-safe variant
+       clears the 4.5:1 floor for this 12px chip. */
+    color: var(--cc-primary-text);
     font-size: .85em;
 }
 
@@ -331,6 +333,14 @@ tbody tr:nth-child(even) {
 
     .bottom-nav__label {
         line-height: 1;
+    }
+
+    /* The consent banner and its settings trigger are fixed to the viewport
+       bottom, where the bottom navigation also sits; lift both above the bar
+       so no navigation target is obscured. */
+    .analytics-consent,
+    .analytics-consent__trigger {
+        bottom: calc(4rem + .5rem);
     }
 }
 
