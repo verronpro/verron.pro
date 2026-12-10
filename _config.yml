@@ -21,6 +21,10 @@ exclude:
   - renovate.json
   - vendor
   - .bundle
+  - target
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
 
 github_username: caring-coder
 ghos: "https://github.com/verronpro/office-stamper"

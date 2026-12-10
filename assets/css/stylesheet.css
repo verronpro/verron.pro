@@ -682,3 +682,70 @@ pre {
     outline: 3px solid var(--cc-primary);
     outline-offset: 1px;
 }
+
+/* Persisted light/dark toggle (shared with the Maven skin) */
+html {
+    color-scheme: light dark;
+}
+
+html[data-theme='light'] {
+    color-scheme: light;
+}
+
+html[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .4rem;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: .25rem;
+    transition: background-color .2s;
+}
+
+.theme-toggle:hover {
+    background-color: var(--cc-primary-10);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--cc-primary);
+    outline-offset: 2px;
+}
+
+.theme-toggle svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: currentColor;
+}
+
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+.theme-toggle .moon-icon {
+    display: block;
+}
+
+[data-theme='dark'] .theme-toggle .sun-icon {
+    display: block;
+}
+
+[data-theme='dark'] .theme-toggle .moon-icon {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .theme-toggle .sun-icon {
+        display: block;
+    }
+
+    :root:not([data-theme='light']) .theme-toggle .moon-icon {
+        display: none;
+    }
+}

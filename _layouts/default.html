@@ -9,6 +9,13 @@
           content="{{ page.description | default: site.description | strip | escape }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     {% include head/social.html %}
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     {% include head/favicon.html %}
     <script defer src="/assets/js/mermaid_v10.js"></script>
     <script defer src="/assets/js/pako_v2.1.0.js"></script>
@@ -223,6 +230,74 @@
             item.titles.en %}
             <a href="{{ item.url | prepend: site.baseurl }}">{{ label }}</a>
             {% endfor %}
+            <button id="theme-toggle" class="theme-toggle" type="button"
+                    aria-label="Toggle color theme" aria-pressed="false"
+                    title="Toggle color theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m 12,7
+c -2.76,0 -5,2.24 -5,5 0,2.76 2.24,5 5,5 2.76,0 5,-2.24 5,-5
+C 17,9.24 14.76,7 12,7
+Z
+
+M 2,13
+H 4
+C 4.55,13 5,12.55 5,12 5,11.45 4.55,11 4,11
+H 2
+c -0.55,0 -1,0.45 -1,1 0,0.55 0.45,1 1,1
+z
+
+m 18,0
+h 2
+c 0.55,0 1,-0.45 1,-1 0,-0.55 -0.45,-1 -1,-1
+h -2
+c -0.55,0 -1,0.45 -1,1 0,0.55 0.45,1 1,1
+z
+
+M 11,2
+v 2
+c 0,0.55 0.45,1 1,1 0.55,0 1,-0.45 1,-1
+V 2
+C 13,1.45 12.55,1 12,1 11.45,1 11,1.45 11,2
+Z
+
+m 0,18
+v 2
+c 0,0.55 0.45,1 1,1 0.55,0 1,-0.45 1,-1
+v -2
+c 0,-0.55 -0.45,-1 -1,-1 -0.55,0 -1,0.45 -1,1
+z
+
+M 5.99,4.58
+a 1,1 0 0 0 -1.41,0 1,1 0 0 0 0,1.41
+l 1.06,1.06
+c 0.39,0.39 1.03,0.39 1.41,0 0.38,-0.39 0.39,-1.03 0,-1.41
+z
+
+m 12.37,12.37
+a 1,1 0 0 0 -1.41,0 1,1 0 0 0 0,1.41
+l 1.06,1.06
+c 0.39,0.39 1.03,0.39 1.41,0 0.38,-0.39 0.39,-1.03 0,-1.41
+z
+
+M 19.42,5.99
+a 1,1 0 0 0 0,-1.41 1,1 0 0 0 -1.41,0
+l -1.06,1.06
+c -0.39,0.39 -0.39,1.03 0,1.41 0.39,0.38 1.03,0.39 1.41,0
+z
+
+M 7.05,18.36
+a 1,1 0 0 0 0,-1.41 1,1 0 0 0 -1.41,0
+l -1.06,1.06
+c -0.39,0.39 -0.39,1.03 0,1.41 0.39,0.38 1.03,0.39 1.41,0
+z"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m 7.23,3.57
+c -0.04,4.8 2.28,9.82 6.58,12.2 2.79,1.59 6.36,1.67 9.22,0.21 -1.64,4.48 -6.25,7.65 -11.03,7.52
+C 7.37,23.51 2.95,20.44 1.3,16.13 -0.45,11.82 0.72,6.53 4.15,3.39 5.11,2.49 6.21,1.75 7.41,1.22 7.3,2 7.23,2.78 7.23,3.57
+Z"/>
+                </svg>
+            </button>
         </nav>
     </div>
 </header>
@@ -278,6 +353,21 @@
       });
     }
   })();
+</script>
+<script>
+    (function () {
+        const themeToggle = document.getElementById('theme-toggle');
+        if (!themeToggle) return;
+        const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(isDark()));
+        themeToggle.addEventListener('click', function () {
+            const newTheme = isDark() ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.setAttribute('aria-pressed', String(newTheme === 'dark'));
+            document.dispatchEvent(new CustomEvent('themechange', {detail: {theme: newTheme}}));
+        });
+    })();
 </script>
 </body>
 </html>
