@@ -54,3 +54,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    uses: verronpro/maven-skin/.github/workflows/indexnow.yml@main
+    with:
+      host: verron.pro
+      key: ea3c95bd875839f7a48938781f406876
+      sitemap: https://verron.pro/sitemap.xml
+      skip-unchanged: true
