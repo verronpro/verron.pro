@@ -17,8 +17,14 @@
         })();
     </script>
     {% include head/favicon.html %}
+    {%- assign has_diagrams = false -%}
+    {%- if content contains 'language-mermaid' or content contains 'language-plantuml' or content contains 'language-dot' or content contains 'data-diagram-type' -%}
+    {%- assign has_diagrams = true -%}
+    {%- endif -%}
+    {%- if has_diagrams %}
     <script defer src="/assets/js/mermaid_v10.js"></script>
     <script defer src="/assets/js/pako_v2.1.0.js"></script>
+    {%- endif %}
     <script defer src="/assets/js/code-copy.js"></script>
 
     {% comment %}Analytics scripts are injected by analytics-consent.js after opt-in.{% endcomment %}
