@@ -32,6 +32,19 @@ jobs:
           bundler-cache: true
           cache-version: 1
 
+      # The layouts import assets/css/generated/**, which the POM unpacks from the
+      # maven-skin artifact. Without this step Jekyll publishes the pages but the
+      # token and consent files are missing at runtime.
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          java-version: 25
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Unpack shared skin assets
+        run: mvn -B -ntp generate-resources
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
