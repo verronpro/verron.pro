@@ -14,7 +14,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Shared design tokens are unpacked from the skin; bump with the release. -->
-        <maven-skin.version>1.0.14-SNAPSHOT</maven-skin.version>
+        <maven-skin.version>1.0.14</maven-skin.version>
     </properties>
 
     <build>
