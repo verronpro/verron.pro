@@ -9,6 +9,7 @@ vendor/
 /.junie/memory/
 *.iml
 /target/
+/assets/css/generated/
 
 # Local working notes — never committed to the public repo
 backfill-plan-2026.md
