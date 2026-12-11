@@ -13,8 +13,6 @@ url: "https://verron.pro"
 exclude:
   - AGENTS.md
   - todo.md
-  - action-plan.md
-  - backfill-plan-2026.md
   - repo-source-analysis.md
   - AI Reviews
   - README.adoc

@@ -12,8 +12,5 @@ vendor/
 /assets/css/generated/
 /assets/js/generated/
 
-# Local working notes — never committed to the public repo
-backfill-plan-2026.md
-
 # Internal AI reviews and CVs — discarded after the profile work
 AI Reviews/
