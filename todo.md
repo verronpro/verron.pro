@@ -14,13 +14,16 @@ could inform future work.
 - **Awaiting Joseph's pick** — historical monthly-commit posts may be better
   left as history.
 
-## 2. December editorial calendar — drafts awaiting answers
+## 2. Editorial calendar — reviewed 2026-12-13
 
-- 11 drafts queued in `_drafts/`, each ending with a "Questions for Joseph"
-  section to answer, then delete before publishing.
-- **Next slot: Dec 7** — `ember-the-mosaic-rule` (ADR-0091 wedges).
-  Calendar: Dec 14 Vermail threading audit · Dec 21 office-stamper
-  ServiceLoader post · Dec 28 Ember purchases (ADR-0094).
+- 11 drafts in `_drafts/`. All "Questions for Joseph" sections were answered on 2026-12-13 and
+  removed; the two stale June drafts were retired. See root `TODO.md` for the decision record.
+- Published: Dec 7 mosaic post; Dec 14 Vermail threading post dated for tomorrow's workflow run,
+  still uncommitted in `_posts/`.
+- Calendar: Dec 21 office-stamper Surefire post, with the GC-sleep post as backup · before Dec 28
+  Ember installable texts and share cards (after the mosaic post) · Dec 28 Ember purchases
+  (ADR-0094) · Vermail header capture after the Dec 14 post · coverage gate and docs-build posts in
+  the evergreen pool.
 
 ## 3. Capability map / evidence classification — DEFERRED
 

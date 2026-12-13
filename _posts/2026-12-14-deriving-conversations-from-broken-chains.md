@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "Vermail: Deriving Conversations from Broken Chains"
-date: 2026-12-14 09:00:00
+date: 2026-12-14
 categories: [ vermail ]
 tags: [ vermail, threading, algorithms, bdd, java ]
 author: Joseph
