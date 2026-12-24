@@ -30,6 +30,16 @@ a:hover {
     text-decoration: underline;
 }
 
+a:focus-visible {
+    outline: 3px solid var(--cc-primary);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--cc-primary-10);
+    color: inherit;
+}
+
 /* 2. LAYOUT & CONTAINERS */
 .container-wide {
     max-width: var(--cc-container, min(1200px, 100% - 3rem));
@@ -56,6 +66,7 @@ a:hover {
     letter-spacing: -0.02em;
     margin: 0 0 var(--cc-space-1);
     color: var(--cc-text);
+    text-wrap: balance;
 }
 
 .masthead__role {
@@ -324,21 +335,11 @@ th, td {
 }
 
 thead th {
-    background: rgba(17, 24, 39, .04);
+    background: var(--cc-table-header-bg);
 }
 
 tbody tr:nth-child(even) {
-    background: rgba(17, 24, 39, .02);
-}
-
-@media (prefers-color-scheme: dark) {
-    thead th {
-        background: var(--cc-tbl-header-bg);
-    }
-
-    tbody tr:nth-child(even) {
-        background: var(--cc-tbl-even-bg);
-    }
+    background: var(--cc-table-stripe-bg);
 }
 
 /* 5. SITE HEADER & FOOTER */
@@ -347,6 +348,7 @@ tbody tr:nth-child(even) {
     top: 0;
     z-index: 50;
     background: var(--cc-surface);
+    border-top: 2px solid var(--cc-primary);
     border-bottom: 1px solid var(--cc-border);
 }
 
