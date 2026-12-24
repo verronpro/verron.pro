@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "office-stamper: Shipping a Breaking Release You Can Audit"
+title: "office-stamper: A Breaking Release You Can Audit"
 date: 2026-12-04
 categories: [ office-stamper ]
 tags: [ office-stamper, java, maven, japicmp, migration, compatibility ]

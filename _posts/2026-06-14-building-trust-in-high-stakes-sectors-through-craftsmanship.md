@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Building Trust in High-Stakes Sectors Through Craftsmanship"
+title: Trust Through Craftsmanship in High-Stakes Sectors
 date: 2026-06-14
 categories: [ craftsmanship ]
 tags: [ trust, security, java, office-stamper ]

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Monthly Commit — Beyond JSON, Using Excel as a Data Source
+title: "Beyond JSON: Excel as a Data Source"
 date: 2025-03-01
 categories: [ office-stamper ]
 tags: [ office-stamper, java, excel, business-automation, docs-as-code, agility ]

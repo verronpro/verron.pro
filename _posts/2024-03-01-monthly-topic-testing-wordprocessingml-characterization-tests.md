@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Unit Tests Don’t Mean What You Think, Characterization Testing WordprocessingML in Office‑stamper
+title: Characterization Testing for WordprocessingML
 date: 2024-03-01
 categories: [ office-stamper ]
 tags: [ testing, docs-as-code, office-stamper, wordprocessingml, java ]

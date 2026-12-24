@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "How‑to — ExcelContext: Expose Excel Structure to SpEL (Sheets, Cells, Tables)"
+title: "ExcelContext: Exposing Excel Structure to SpEL"
 date: 2026-05-24
 categories: [ office-stamper ]
 tags: [ office-stamper, excel, spel ]

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "How‑to — Windows Packaging for the Office‑stamper CLI (jpackage: Portable EXE + Installer)"
+title: Packaging the Office-stamper CLI for Windows
 date: 2026-05-10
 categories: [ office-stamper ]
 tags: [ office-stamper, cli, windows, packaging, jpackage ]

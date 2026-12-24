@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Resolver Safety: Managing Nulls, Optionals, and Exception Strategies"
+title: "Resolver Safety: Nulls, Optionals, Exceptions"
 date: 2024-10-01
 categories: [ office-stamper ]
 tags: [ craftsmanship, null-safety, exception-handling, office-stamper, java ]

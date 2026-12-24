@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Readable Document Testing, The Power of Characterization
+title: Readable Document Testing and Characterization
 date: 2025-01-01
 categories: [ office-stamper ]
 tags: [ craftsmanship, testing, office-stamper, java, docs-as-code ]

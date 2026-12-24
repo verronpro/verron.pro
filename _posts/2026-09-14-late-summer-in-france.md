@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "France, Late Summer: A Late Project and a Growing Family"
+title: "France, Late Summer: A Project and a Growing Family"
 date: 2026-09-14
 categories: [ personal ]
 tags: [ personal, travel, cybersecurity, project-management, family, life-update ]

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Monthly Topic — Expression Safety Patterns with Spring SpEL"
+title: Expression Safety Patterns with Spring SpEL
 date: 2026-05-17
 categories: [ office-stamper ]
 tags: [ office-stamper, spel, security, docs-as-code ]

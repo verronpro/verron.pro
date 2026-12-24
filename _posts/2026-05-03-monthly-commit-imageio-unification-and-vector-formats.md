@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Monthly Commit — Unifying the Image Pipeline (SVG/EMF/WMF via ImageIO)"
+title: Unifying the Image Pipeline with ImageIO
 date: 2026-05-03
 categories: [ office-stamper ]
 tags: [ office-stamper, java, imageio, svg, emf, wmf ]

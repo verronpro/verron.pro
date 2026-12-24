@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Debugging $date in a Maven Skin: Old‑School Techniques Over Guesswork"
+title: Debugging $date in a Maven Skin
 date: 2026-06-01
 categories: [ maven, debugging ]
 tags: [ velocity, maven-skin, date, tooling, craftsmanship ]

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: A New Chapter in Beijing - Love, Career, and New Adventures
+title: A New Chapter in Beijing
 date: 2024-02-01 09:00:00
 categories: [ personal ]
 tags: [ beijing, career-change, relocation, china, energy, software-development, open-source, office-stamper, life-update ]

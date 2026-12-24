@@ -1,6 +1,6 @@
 ---
 layout: article
-title: How-to unify Test Reports across Java, Python, and TypeScript
+title: "Unify Test Reports: Java, Python, TypeScript"
 date: 2023-07-01 09:00:00
 categories: [ docs-as-code ]
 author: Joseph

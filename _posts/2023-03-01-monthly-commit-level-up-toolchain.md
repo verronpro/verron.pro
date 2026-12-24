@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Leveling Up the Toolchain with Java 17, JUnit 5, and a Dev Container
+title: Leveling Up the Toolchain with Java 17 and JUnit 5
 date: 2023-03-01 09:00:00
 categories: [ office-stamper ]
 author: Joseph

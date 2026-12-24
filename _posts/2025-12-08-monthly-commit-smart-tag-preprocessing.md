@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Smart Tag Preprocessing, Taming Word’s Run Fragmentation
+title: "Smart Tag Preprocessing: Taming Word Runs"
 date: 2025-12-08
 categories: [ office-stamper ]
 tags: [ office-stamper, java, robustness, templates ]

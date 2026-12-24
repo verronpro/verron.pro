@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Beyond the Prompt: Securing Enterprise Document Automation"
+title: "Beyond the Prompt: Securing Document Automation"
 date: 2026-06-03
 categories: [ security ]
 tags: [ ai, security, ciso, governance, office-stamper ]

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Fewer Magic Annotations, Clearer Contracts, Removing Lombok and Aligning Javadoc
+title: Removing Lombok and Clarifying Contracts
 date: 2023-08-15 09:00:00
 categories: [ office-stamper ]
 author: Joseph
