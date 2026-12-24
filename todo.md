@@ -26,7 +26,11 @@ reports 36 pages "Content not refreshed in 12+ months". That uses a broader
   likely around the enriched `Person`/`ProfilePage` JSON-LD shipped 2026-12-08.
 - [x] 1.4 Optional SEO hygiene from the Dec 23 crawl: 63 titles too long,
   9 meta descriptions too short, 5 too long, 4 missing or empty, 4 orphan
-  pages, 1 3XX redirect, 1 missing H1.
+  pages, 1 3XX redirect, 1 missing H1. Closed 2026-12-24: shortened the title suffix,
+  rewrote all 14 short/long descriptions plus 4 stub descriptions, added a homepage H1,
+  shortened the 23 remaining long post titles to 70 chars or less, and added dated 4.0
+  addenda to the four remaining version-superseded keepers. Zero title, description or
+  H1 findings left.
 
 ## 2. Editorial calendar — reviewed 2026-12-24
 
