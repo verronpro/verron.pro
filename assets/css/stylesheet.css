@@ -11,7 +11,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-family: inherit;
     margin-top: 0;
 }
 
@@ -32,7 +32,7 @@ a:hover {
 
 /* 2. LAYOUT & CONTAINERS */
 .container-wide {
-    max-width: min(1200px, 80vw);
+    max-width: var(--cc-container, min(1200px, 100% - 3rem));
     margin-inline: auto;
     padding-inline: 1rem;
 }
@@ -43,18 +43,74 @@ a:hover {
     padding: 0.35em;
 }
 
+/* Editorial masthead — the one display moment on the homepage. */
+.masthead {
+    padding: var(--cc-space-4) 0 var(--cc-space-3);
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.masthead h1 {
+    font-size: var(--cc-type-5, 3.5rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--cc-space-1);
+    color: var(--cc-text);
+}
+
+.masthead__role {
+    font-weight: 400;
+}
+
+.masthead__lead {
+    font-size: var(--cc-type-2, 1.125rem);
+    color: var(--cc-muted);
+    max-width: var(--cc-measure, 68ch);
+    margin: 0 0 var(--cc-space-2);
+}
+
+.masthead__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    margin: 0;
+    font-size: var(--cc-type-0, .875rem);
+}
+
+.masthead__links a {
+    color: var(--cc-primary-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cc-primary);
+    padding-bottom: .1rem;
+}
+
+.masthead__links a:hover {
+    background: var(--cc-primary-10);
+}
+
+@media (max-width: 800px) {
+    .masthead {
+        padding: var(--cc-space-3) 0 var(--cc-space-2);
+    }
+
+    .masthead h1 {
+        font-size: var(--cc-type-4, 2rem);
+    }
+}
+
 .hero {
     padding: 3rem 0;
 }
 
 .hero h1 {
-    font-size: 2.25rem;
-    line-height: 1.2;
+    font-size: var(--cc-type-5, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     margin-bottom: .5rem;
 }
 
 .hero p.lead {
-    font-size: 1.125rem;
+    font-size: var(--cc-type-2, 1.125rem);
     color: var(--cc-muted);
     margin: .5rem 0 1rem;
 }
@@ -90,6 +146,12 @@ a:hover {
 
 .posts-grid--single {
     grid-template-columns: 1fr !important;
+    gap: 0;
+}
+
+.feed-heading {
+    font-size: var(--cc-type-3, 1.5rem);
+    margin: 0 0 var(--cc-space-2);
 }
 
 .home-sidebar {
@@ -101,21 +163,68 @@ a:hover {
 }
 
 /* 3. COMPONENTS */
-.card, .post-card {
+.card {
     border: 1px solid var(--cc-border);
     border-radius: 0;
     padding: 1rem;
     background: var(--cc-surface);
 }
 
+.card h3 {
+    font-size: var(--cc-type-2, 1.125rem);
+    font-weight: 650;
+    margin: 0 0 .5rem;
+}
+
+/* Post rows: rules instead of boxes, with the newest post as the lead. */
+.post-card {
+    border: 0;
+    border-top: 1px solid var(--cc-border);
+    border-radius: 0;
+    padding: var(--cc-space-3) 0;
+    background: transparent;
+}
+
+.post-card--featured {
+    border-top: 2px solid var(--cc-primary);
+    padding-top: var(--cc-space-4, 2.5rem);
+}
+
 .post-card h3 {
-    margin: .25rem 0 .5rem;
-    font-size: 1.1rem;
+    margin: 0 0 .35rem;
+    font-size: var(--cc-type-3, 1.5rem);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.post-card h3 a {
+    color: var(--cc-text);
+    text-decoration: none;
+}
+
+.post-card h3 a:hover {
+    color: var(--cc-primary-text);
+    text-decoration: underline;
+}
+
+.post-card--featured h3 {
+    font-size: var(--cc-type-4, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.post-card p {
+    max-width: var(--cc-measure, 68ch);
+    margin: .5rem 0 0;
 }
 
 .post-meta {
     color: var(--cc-muted);
-    font-size: .9rem;
+    font-size: var(--cc-type-0, .875rem);
+}
+
+.post-card .tag:nth-of-type(n+4) {
+    display: none;
 }
 
 .btn {
@@ -150,7 +259,7 @@ a:hover {
     /* --cc-primary on its own 10% tint is 4.06:1; the text-safe variant
        clears the 4.5:1 floor for this 12px chip. */
     color: var(--cc-primary-text);
-    font-size: .85em;
+    font-size: var(--cc-type--1, .75rem);
 }
 
 blockquote {
@@ -311,35 +420,50 @@ tbody tr:nth-child(even) {
         align-items: center;
         justify-content: center;
         flex: 1;
-        gap: .2rem;
+        gap: .25rem;
         color: inherit;
         text-decoration: none;
-        font-size: .7rem;
+        font-size: var(--cc-type--1, .75rem);
+        line-height: 1;
         padding: .25rem .1rem;
         min-width: 44px;
         min-height: 44px;
     }
 
-    .bottom-nav__item:hover,
-    .bottom-nav__item:focus {
+    .bottom-nav__item:hover {
         background: var(--cc-primary-10);
         text-decoration: none;
     }
 
+    .bottom-nav__item:focus-visible {
+        outline: 3px solid var(--cc-primary);
+        outline-offset: -3px;
+    }
+
+    .bottom-nav__item:active {
+        background: var(--cc-primary-10);
+    }
+
+    .bottom-nav__item[aria-current="page"] {
+        background: var(--cc-primary-10);
+        box-shadow: inset 0 2px 0 var(--cc-primary);
+        color: var(--cc-primary-text);
+    }
+
     .bottom-nav__icon {
-        font-size: 1.3rem;
-        line-height: 1;
+        width: 24px;
+        height: 24px;
+        flex: none;
     }
 
     .bottom-nav__label {
         line-height: 1;
     }
 
-    /* The consent banner and its settings trigger are fixed to the viewport
-       bottom, where the bottom navigation also sits; lift both above the bar
-       so no navigation target is obscured. */
-    .analytics-consent,
-    .analytics-consent__trigger {
+    /* The consent banner is fixed to the viewport bottom, where the mobile
+       bottom navigation also sits; lift the banner above the bar so no
+       navigation target is obscured. The settings trigger is in page flow. */
+    .analytics-consent {
         bottom: calc(4rem + .5rem);
     }
 }
@@ -642,6 +766,7 @@ tbody tr:nth-child(even) {
 
 #results-container small {
     color: var(--cc-muted);
+    font-size: var(--cc-type-0, .875rem);
 }
 
 .tag-cloud {
@@ -659,7 +784,7 @@ tbody tr:nth-child(even) {
 .tag-cloud-more summary {
     cursor: pointer;
     color: var(--cc-muted);
-    font-size: 0.85rem;
+    font-size: var(--cc-type-0, .875rem);
     user-select: none;
 }
 

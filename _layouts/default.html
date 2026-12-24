@@ -308,21 +308,32 @@ Z"/>
     {% assign current_lang = site.lang | default: 'en' %}
     {% assign label = item.titles[current_lang] | default: item.titles.en %}
     {% assign url = item.url | prepend: site.baseurl %}
-    {% if item.url == '/' %}
-    {% assign icon = '🏠' %}
-    {% elsif item.url contains 'archive' %}
-    {% assign icon = '📚' %}
-    {% elsif item.url contains 'projects' %}
-    {% assign icon = '🛠️' %}
-    {% elsif item.url contains 'about' %}
-    {% assign icon = '👤' %}
-    {% elsif item.url contains 'contact' %}
-    {% assign icon = '✉️' %}
-    {% else %}
-    {% assign icon = '🔗' %}
-    {% endif %}
-    <a href="{{ url }}" class="bottom-nav__item">
-        <span class="bottom-nav__icon" aria-hidden="true">{{ icon }}</span>
+    <a href="{{ url }}" class="bottom-nav__item"{% if item.url == page.url %} aria-current="page"{% endif %}>
+        {% if item.url == '/' %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>
+        </svg>
+        {% elsif item.url contains 'archive' %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="4"/><path d="M5 8v12h14V8"/><path d="M9 12h6"/>
+        </svg>
+        {% elsif item.url contains 'projects' %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        {% elsif item.url contains 'about' %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+        </svg>
+        {% elsif item.url contains 'contact' %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        {% else %}
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/>
+        </svg>
+        {% endif %}
         <span class="bottom-nav__label">{{ label }}</span>
     </a>
     {% endfor %}

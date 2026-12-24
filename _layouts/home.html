@@ -1,14 +1,22 @@
 ---
 layout: default
 ---
-<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Joseph Verron - Caring Coder</h1>
+<section class="masthead container-wide" aria-labelledby="site-masthead">
+    <h1 id="site-masthead">Joseph Verron <span class="masthead__role">– Caring Coder</span></h1>
+    <p class="masthead__lead">Engineering practices, docs‑as‑code, and maintainable tooling.</p>
+    <p class="masthead__links">
+        <a href="https://github.com/{{ site.github_username | strip }}">GitHub</a>
+        <a href="{{ '/projects.html' | prepend: site.baseurl }}">Projects</a>
+        <a href="{{ '/about.html' | prepend: site.baseurl }}">About</a>
+    </p>
+</section>
 <section class="container-wide" style="padding: 1rem 0 2rem">
     <div class="home-grid">
         <div class="home-main">
-            <h2>Latest posts</h2>
+            <h2 class="feed-heading">Latest posts</h2>
             <div class="posts-grid posts-grid--single">
                 {% for post in site.posts limit:10 %}
-                <article class="post-card">
+                <article class="post-card{% if forloop.first %} post-card--featured{% endif %}">
                     <h3><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h3>
                     <div class="post-meta">{{ post.date | date: "%b %d, %Y" }}
                         {% if post.tags %} ·
