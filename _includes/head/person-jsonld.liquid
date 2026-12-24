@@ -43,14 +43,28 @@
     "@type": "Occupation",
     "name": {{ role.title | jsonify }},
     "occupationalCategory": {{ role.category | jsonify }},
-    "startDate": "{{ role.start }}"
-    {%- if role.end %},
-    "endDate": "{{ role.end }}"{% endif %}
-    {%- if role.employer %},
-    "hiringOrganization": {
-      "@type": "Organization",
-      "name": {{ role.employer | jsonify }}
-    }{% endif %}
+    "identifier": {{ role.id | jsonify }},
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "startDate",
+        "value": "{{ role.start }}"
+      }
+      {%- if role.end %},
+      {
+        "@type": "PropertyValue",
+        "name": "endDate",
+        "value": "{{ role.end }}"
+      }
+      {%- endif %}
+      {%- if role.employer %},
+      {
+        "@type": "PropertyValue",
+        "name": "hiringOrganization",
+        "value": {{ role.employer | jsonify }}
+      }
+      {%- endif %}
+    ]
   }{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]
