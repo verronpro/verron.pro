@@ -6,9 +6,8 @@ categories: [ emberzi ]
 tags: [ emberzi, react-native, svg, design, ai ]
 author: Joseph
 description: >
-  A progress bar for a Chinese-learning app, ruled like the copybook grid that teaches
-  characters, and the six days it took to build through rulings exchanged with text-only
-  AI agents that have never seen a screen.
+  A progress bar for Ember字, ruled like the copybook grid used to teach characters, built over six
+  days through rulings exchanged with text-only AI agents.
 toc: true
 ---
 

@@ -5,7 +5,7 @@ date: 2024-05-01
 categories: [ office-stamper ]
 tags: [ office-stamper, java, api ]
 author: Joseph
-description: Codifying package intent and non‑null defaults so tools can enforce the rules we live by.
+description: How module descriptors, package-info files and nullability annotations turn package intent into rules that tools can check on every build.
 ---
 
 Package‑level contracts, visible to humans and tools. I added

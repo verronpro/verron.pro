@@ -5,7 +5,7 @@ date: 2025-08-01
 categories: [ office-stamper ]
 tags: [ agility, craftsmanship, solo-maintainer, office-stamper, java, documentation ]
 author: Joseph
-description: Why I spent July rewriting Javadocs and adding JetBrains annotations to a 3-year-old codebase.
+description: Why I spent July rewriting Javadocs and adding JetBrains nullability annotations across a three-year-old Java codebase, and what the compiler caught.
 ---
 
 As I prepare `office-stamper` for its version 3.0 milestone, I've spent much of

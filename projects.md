@@ -2,7 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects.html
-description: A living list of ongoing work and projects I’m actively building — document automation with Office-stamper, the Ember Chinese-learning app, the Vermail email client, and the open-source ecosystem around them.
+description: Ongoing work across Office-stamper document automation, Ember字 for Chinese vocabulary, the Vermail email client, and the open-source tooling around them.
 aside:
   toc: true
 ---

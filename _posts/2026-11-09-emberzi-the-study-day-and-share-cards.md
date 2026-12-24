@@ -6,7 +6,8 @@ categories: [ emberzi ]
 tags: [ emberzi, srs, timezone, share ]
 author: Joseph
 description: >
-  Defining when a study day starts, and adding outbound share cards.
+  Defining when a study day starts and ends in Ember字, plus outbound share cards drawn from the
+  learner's own progress and calendar.
 ---
 
 Two unrelated things landed together.

@@ -5,7 +5,7 @@ date: 2025-05-01
 categories: [ office-stamper ]
 tags: [ agility, craftsmanship, solo-maintainer, enterprise, platform, ci-cd, risk-management ]
 author: Joseph
-description: How to implement a formal post-processing phase to ensure document hygiene and professional polish.
+description: Implementing a formal post-processing phase in office-stamper so generated documents pass hygiene checks before they reach the user.
 ---
 
 In document automation, generating the content is only half the battle. Once the

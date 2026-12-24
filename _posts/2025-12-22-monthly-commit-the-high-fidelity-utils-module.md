@@ -106,3 +106,10 @@ signaling that these are first-class citizens.
   creation.
 - **Docs**: Added comprehensive Markdown Javadoc to all utility classes.
 - **Refactor**: Standardized exception handling with the new `UtilsException`.
+
+## Addendum (2026-12)
+
+The standalone `utils` module kept its Maven coordinates into 4.0, but its contents changed
+completely: every docx-coupled class, including the iterators described here, moved into the docx4j
+provider artifacts. `utils` is now docx4j-free. If you depend on it directly, the migration guide
+explains how to pair it with the matching provider artifact.

@@ -6,9 +6,8 @@ categories: [ office-stamper ]
 tags: [ office-stamper, java, maven, japicmp, migration, compatibility ]
 author: Joseph
 description: >
-  A deliberately breaking library release should never surprise its users. Three tools make the
-  4.0 migration survivable: compatibility shims at the old class locations, a written migration
-  guide, and a japicmp API diff that runs on every pull request.
+  Three tools make office-stamper's 4.0 migration survivable: compatibility shims at old class
+  locations, a migration guide, and a japicmp API diff on every PR.
 toc: true
 ---
 

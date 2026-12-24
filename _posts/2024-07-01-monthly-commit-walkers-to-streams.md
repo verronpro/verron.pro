@@ -5,7 +5,7 @@ date: 2024-07-01
 categories: [ office-stamper ]
 tags: [ office-stamper, java, refactoring, clean-code ]
 author: Joseph
-description: Deleting legacy traversal boilerplate to reveal the multi-phase nature of the stamping engine.
+description: Replacing legacy traversal boilerplate with streams revealed the multi-phase structure of the stamping engine and made each phase easier to test.
 ---
 
 Sustainable maintenance often starts with deleting code that forces you to lie

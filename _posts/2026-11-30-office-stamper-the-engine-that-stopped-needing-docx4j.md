@@ -6,9 +6,8 @@ categories: [ office-stamper ]
 tags: [ office-stamper, java, jpms, maven, architecture ]
 author: Joseph
 description: >
-  office-stamper 4.0 splits the engine from docx4j: a docx4j-free engine module, two provider
-  modules compiled from one shared source tree, and a small SPI in between. Here is what the
-  split looks like and why each seam exists.
+  office-stamper 4.0 splits the engine from docx4j: a docx4j-free core, two provider modules compiled
+  from one shared source tree, and a small SPI between them.
 toc: true
 ---
 

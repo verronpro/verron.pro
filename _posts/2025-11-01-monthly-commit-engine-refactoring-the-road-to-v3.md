@@ -94,3 +94,10 @@ to Mend to ensure our security posture remains top-notch as the library grows.
   replacement.
 - **Chore**: Updated `jackson` to `2.20.1` and `junit-jupiter` to `6.0.1`.
 - **Docs**: Updated README to reflect version `2.9.0` status.
+
+## Addendum (2026-12)
+
+3.0 shipped, and the refactor kept going. 4.0 took the decoupling much further: the engine no longer
+depends on docx4j at all, and document access moved behind a small SPI with provider artifacts for
+docx4j 11 and 17. The `CommentProcessor` and `ProcessorContext` deprecations above are gone from the
+new surface; the migration guide maps the old names.

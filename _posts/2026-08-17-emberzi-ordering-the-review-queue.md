@@ -6,7 +6,7 @@ categories: [ emberzi ]
 tags: [ emberzi, srs, review, spaced-repetition ]
 author: Joseph
 description: >
-  The review queue used to interleave everything. ADR-0022 orders it by note type, in stages.
+  ADR-0022 splits the Ember字 review queue by note type into ordered stages, so learners see one kind of prompt at a time instead of a mixed stream.
 ---
 
 The review queue mixed every kind of card together. A session had no rhythm: a

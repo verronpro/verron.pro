@@ -6,7 +6,7 @@ categories: [ emberzi ]
 tags: [ emberzi, licensing, product, naming ]
 author: Joseph
 description: >
-  The product got its name, Ember字, and a licence that reflects what it actually is.
+  How the Chinese-learning app got its name, Ember字, and a proprietary licence that matches a product built for distribution rather than a prototype.
 ---
 
 Two things got settled in September. The product got a name, Ember字, and a

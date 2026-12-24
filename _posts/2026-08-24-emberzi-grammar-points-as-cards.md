@@ -6,7 +6,7 @@ categories: [ emberzi ]
 tags: [ emberzi, grammar, srs, content ]
 author: Joseph
 description: >
-  ADR-0024 turns grammar points from notes into cards, gated on viewing.
+  ADR-0024 turns grammar points from passive notes into cards in Ember字, gated on viewing so they appear only after the learner meets them.
 ---
 
 Grammar used to be taught by notes. ADR-0024 turns grammar points into cards,

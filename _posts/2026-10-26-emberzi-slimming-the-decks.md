@@ -6,8 +6,8 @@ categories: [ emberzi ]
 tags: [ emberzi, content, srs, performance ]
 author: Joseph
 description: >
-  ADR-0085 slims the decks: grammar points are taught by cards, not notes, and dead entries come
-  out.
+  ADR-0085 slims Ember字's decks: grammar points move to cards and dead entries come out, leaving a
+  smaller review set that still covers the level.
 ---
 
 Decks had accumulated weight: grammar points carried notes as well as cards, and

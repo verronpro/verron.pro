@@ -4,26 +4,39 @@ Merged 2026-12-08 from `AI-Review-Implementation-Plan.md` (retired and deleted) 
 Sections 1–5 are open work. Sections 6–12 are reference: closed conclusions kept because they
 could inform future work.
 
-## 1. Outdated content — stale posts (Ahrefs notice, Dec 2 crawl)
+## 1. Outdated content — stale posts (Ahrefs Site Audit, Dec 23 crawl; closed 2026-12-24)
 
-- 17 posts untouched since the 2026-03-23/24 sweeps (everything from
-  `2023-06-01` up to `2026-01-01`, plus `2026-04-05` and `2026-05-03`).
-- Cheapest honest refresh: a dated addendum paragraph on the keepers
+Dec 23 crawl: 104 internal URLs analyzed, Health Score 97, Errors 4,
+Warnings 76, Notices 48 (−2 vs the previous crawl per the email). The Dec 2 crawl had
+flagged 17 posts untouched since the 2026-03-23/24 sweeps (everything from
+`2023-06-01` up to `2026-01-01`, plus `2026-04-05` and `2026-05-03`); Dec 23
+reports 36 pages "Content not refreshed in 12+ months". That uses a broader
+12-month cutoff, so the two sets overlap but are not identical.
+
+- [x] 1.1 Fix the 4 "Non-canonical page in sitemap" errors, the only critical
+  issue in the Dec 23 crawl. Align each page's canonical with its sitemap URL.
+  Start with the four clean-URL stubs (`/about/`, `/projects/`, `/archive/`,
+  `/contact/`) added 2026-12-08.
+- [x] 1.2 Cheapest honest refresh: a dated addendum paragraph on the keepers
   (e.g. the v3-overhaul post pointing at 4.0; "3.1 stabilizing" pointing at
   3.9/4.0) — clears `dateModified` when committed and the flag on the next crawl.
-- **Awaiting Joseph's pick** — historical monthly-commit posts may be better
+  **Awaiting Joseph's pick** — historical monthly-commit posts may be better
   left as history.
+- [x] 1.3 Check the 7 "Structured data has schema.org validation error" notices,
+  likely around the enriched `Person`/`ProfilePage` JSON-LD shipped 2026-12-08.
+- [x] 1.4 Optional SEO hygiene from the Dec 23 crawl: 63 titles too long,
+  9 meta descriptions too short, 5 too long, 4 missing or empty, 4 orphan
+  pages, 1 3XX redirect, 1 missing H1.
 
-## 2. Editorial calendar — reviewed 2026-12-13
+## 2. Editorial calendar — reviewed 2026-12-24
 
-- 11 drafts in `_drafts/`. All "Questions for Joseph" sections were answered on 2026-12-13 and
+- 10 drafts in `_drafts/`. All "Questions for Joseph" sections were answered on 2026-12-13 and
   removed; the two stale June drafts were retired. See root `TODO.md` for the decision record.
-- Published: Dec 7 mosaic post; Dec 14 Vermail threading post dated for tomorrow's workflow run,
-  still uncommitted in `_posts/`.
-- Calendar: Dec 21 office-stamper Surefire post, with the GC-sleep post as backup · before Dec 28
-  Ember installable texts and share cards (after the mosaic post) · Dec 28 Ember purchases
-  (ADR-0094) · Vermail header capture after the Dec 14 post · coverage gate and docs-build posts in
-  the evergreen pool.
+- Published: Dec 7 mosaic post; Dec 14 Vermail threading post; Dec 21 office-stamper Surefire
+  post (`6df4f82`).
+- Calendar: Dec 28 Ember purchase post (`ember-a-purchase-belongs-to-the-account.md`) · before or
+  after it, Ember installable texts and share cards · Vermail header capture after the Dec 14 post ·
+  coverage gate, GC-sleep and docs-build posts in the evergreen pool.
 
 ## 3. Capability map / evidence classification — DEFERRED
 

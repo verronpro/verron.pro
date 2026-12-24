@@ -126,3 +126,10 @@ foundation for the future.
 - **API**: Introduced `EvaluationContextFactory` for better isolation.
 - **Breaking**: Consolidated public API into `.api` package.
 - **Refactor**: Strict document-order processing via `DocxIterator`.
+
+## Addendum (2026-12)
+
+v3.0's `ContextTree` and `EvaluationContextFactory` had a longer life than the package layout around
+them. In 4.0 the public API consolidated into `.api` again, this time in a docx4j-free engine, with
+providers handling the document formats and SpEL expression safety hardened along the way. The 4.0
+release notes explain the new seams.

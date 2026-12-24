@@ -6,10 +6,8 @@ categories: [ vermail ]
 tags: [ vermail, threading, algorithms, bdd, java ]
 author: Joseph
 description: >
-  Email replies arrive with their threading headers stripped — 97% of the messages I measured
-  carry no chain at all. How Vermail's derivation kernel still groups a mailbox into
-  conversations: union-find with alias nodes, cycles recorded not invented, forks for narrower
-  replies.
+  97% of the messages I measured had no threading headers. How Vermail groups a mailbox into
+  conversations with union-find, alias nodes and explicit forks.
 toc: true
 ---
 

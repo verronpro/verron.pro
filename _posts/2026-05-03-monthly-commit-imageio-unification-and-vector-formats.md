@@ -88,3 +88,9 @@ When stamping multiple times with the same image, the engine will reuse the exis
 - **Feat**: `Image` now accepts `InputStream`; synchronized byte caching.
 - **Feat**: Reuse identical images already present in the DOCX package.
 - **Refactor**: Centralized part creation for images across the engine.
+
+## Addendum (2026-12)
+
+The ImageIO pipeline survived the 4.0 module split and moved into the provider artifacts, where the
+image resolvers register against the new engine SPI. SVG, EMF and WMF support is still there, and the
+engine no longer needs docx4j to compile.
