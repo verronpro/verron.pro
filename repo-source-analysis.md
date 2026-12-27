@@ -71,6 +71,8 @@ These substantiate the *nature* of the coaching and independent-development work
 
 10 drafts exist (not 11 as `todo.md` §2 claims — the audit draft was removed in commit `f7e6350`). Every one ends with a "Questions for Joseph" section that must be answered and deleted before publishing.
 
+> Historical snapshot from 2026-12-13. Joseph answered every question and those sections were removed. On 2026-12-27 the batch was pruned: `ember-the-gate-that-fired-on-nothing.md` was absorbed into the 2026-12-28 gates post, and `office-stamper-when-docs-break-the-build.md` was merged into `office-stamper-a-green-pr-over-a-red-main.md`. Live drafts are in `_drafts/`.
+
 | Draft | Source repo | Blocker |
 |---|---|---|
 | `ember-a-purchase-belongs-to-the-account.md` | `jing-joes/ember` | Proprietary authorization; Joseph's answers |

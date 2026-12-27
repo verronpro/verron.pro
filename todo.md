@@ -34,13 +34,16 @@ reports 36 pages "Content not refreshed in 12+ months". That uses a broader
 
 ## 2. Editorial calendar — reviewed 2026-12-24
 
-- 10 drafts in `_drafts/`. All "Questions for Joseph" sections were answered on 2026-12-13 and
-  removed; the two stale June drafts were retired. See root `TODO.md` for the decision record.
+- 15 drafts in `_drafts/`, including six gate-type deep dives (`gate-*.md`: duplication,
+  complexity/size, coverage/mutation, hygiene/baselines, boundaries/contracts, branch/release).
+  They replace the stack-organised companion draft, which was retired. All "Questions for Joseph"
+  sections were answered on 2026-12-13 and removed. See root `TODO.md` for the decision record.
 - Published: Dec 7 mosaic post; Dec 14 Vermail threading post; Dec 21 office-stamper Surefire
-  post (`6df4f82`).
-- Calendar: Dec 28 Ember purchase post (`ember-a-purchase-belongs-to-the-account.md`) · before or
-  after it, Ember installable texts and share cards · Vermail header capture after the Dec 14 post ·
-  coverage gate, GC-sleep and docs-build posts in the evergreen pool.
+  post (`6df4f82`). Dec 28 gates post (`a-gate-for-every-cheap-move.md`) is prepared in `_posts/`,
+  uncommitted.
+- Calendar: Dec 28 gates post · next, the `gate-*` series (one article per gate type), Ember
+  republish and confirmed state, installable texts, share cards, office-stamper governance and
+  GC-sleep · purchase ADR, Maven Central rehearsal and Vermail header in the pool.
 
 ## 3. Capability map / evidence classification — DEFERRED
 

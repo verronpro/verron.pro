@@ -62,4 +62,12 @@ CI legs, Qodana and CodeQL.
 PR #827 added `Thread.currentThread().interrupt()` before the rethrow. The main gate came back to
 A, and the new check had something green to protect.
 
-The workflow is 41 lines of bash and needs no token.
+## The same blind spot, again
+
+The 4.0 decoupling merge was verified by CI on the exact tree that landed on main. The first push to main still failed. Tests and packaging were fine; `Deploy Site` failed twice on Maven's javadoc reporting.
+
+The engine had gained its first test sources ever, and the parent pom's `test-javadoc` reportSet found one package-private class: `No public or protected classes found to document`. Once a public class existed, doclint found a `reference not found` on a package-private method. The convention was a public test class in every test module, now written into `CONTRIBUTING.adoc`.
+
+The deeper constraint was Maven reporting itself. Child `<reporting>` blocks merge as a union with the parent; a child cannot remove a goal the parent added. `sourceFileExcludes` does not reach `test-javadoc`, and provider test `module-info.java` files are not on the site-generation module path. The fix belonged in the parent pom: the javadoc reportSet lists the javadoc goal only, with `test-javadoc` dropped and `sourceFileExcludes` for `module-info.java` (commit `c7470d74`).
+
+`Deploy Site` runs on push to main only, never on pull-request branches. A merge-verified tree and a deployment-verified tree are different claims.

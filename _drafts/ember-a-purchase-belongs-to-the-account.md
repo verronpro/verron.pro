@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Ember: A Purchase Belongs to the Account, Not the Store"
+title: "Ember: The Account Owns the Entitlement"
 categories: [ emberzi ]
 tags: [ emberzi, android, billing, architecture, adr ]
 author: Joseph
@@ -50,12 +50,18 @@ Downloads are authorized by a short-lived JWT listing owned level SKUs, checked 
 ForwardAuth. One host, two admission rules: `paid: false` artifacts serve to anyone, `paid: true`
 paths answer 401 without a valid token.
 
+A republish is trusted only after `validateManifest` accepts it, and the prune that follows removes CDN records the manifest no longer lists. Sideloaded local packages are never pruned. Readability follows the text package's own status, installed or updateable, so an updated grammar file does not hide an owned level.
+
 ## What a refund removes
 
 Staying owned is revalidating. On a quiet cadence the app re-checks entitlements. A refund revokes
 the entitlement and the app **uninstalls that level's paid packages** on the next revalidation,
 with a single explanation in the Library. That is lossless for what the learner knows. Progress is
 never written into a package, so uninstalling removes content and never knowledge.
+
+## What deletion removes
+
+Account deletion makes the same distinction at the row level. The screen used to say the data was erased while the handler only rewrote the email and revoked sessions, leaving the password hash, session rows and email tokens in Postgres. `DELETE /v1/account` now runs in one transaction: sessions and email tokens go, the password hash and verification are wiped, and the email is freed. An anonymous row keeps the entitlement history so refunds and chargebacks still have an answer. Migration 003 applies the same scrub to accounts deleted before the fix. The handler test checks the wiped row and the kept history; 34 out of 34 unit tests and 7 out of 7 Postgres tests pass on PG 16.
 
 ## Why email-only accounts
 
