@@ -1,13 +1,11 @@
 ---
 layout: article
-title: "office-stamper: A Breaking Release You Can Audit"
+title: "office-stamper 4.0 Migration: An Auditable API Diff"
 date: 2026-12-04
 categories: [ office-stamper ]
 tags: [ office-stamper, java, maven, japicmp, migration, compatibility ]
 author: Joseph
-description: >
-  Three tools make office-stamper's 4.0 migration survivable: compatibility shims at old class
-  locations, a migration guide, and a japicmp API diff on every PR.
+description: "Three tools make the office-stamper 4.0 migration survivable: compatibility shims, a migration guide, and a japicmp API diff on every PR."
 toc: true
 ---
 
@@ -137,8 +135,8 @@ cannot make it happen.
 
 ## The guide is a release artifact
 
-The last tool is the least tool-like: `compatibility.adoc`, shipped on the project site, grown by
-two hundred lines for this release. It has the expected sections — a numbered migration list, a
+The last tool is the least tool-like: [`compatibility.adoc`, shipped on the project site](https://office-stamper.verron.pro/engine/compatibility.html),
+grown by two hundred lines for this release. It has the expected sections — a numbered migration list, a
 per-type mapping table classifying every moved type as reshaped-same-FQCN, same-FQCN-new-role,
 deleted, or new. But the section that earns its keep is the porting example: a real processor,
 before and after, chosen because it shows all three recurring moves at once.
@@ -173,7 +171,7 @@ processor reads this, matches the compile errors against the three moves, and is
 instead of hours. The guide ends with the instruction that makes the loop concrete: iterate until
 the module compiles, then re-run your stamping tests.
 
-## My rule of thumb, for now
+## A checklist for auditable breaking releases
 
 Stripped of office-stamper specifics, the recipe is short:
 
@@ -189,3 +187,12 @@ Stripped of office-stamper specifics, the recipe is short:
 The diff report and the guide do not make the release less breaking. They make it *accounted for* —
 which is the only kind of breaking release a library with users gets to ship. And if your migration
 hits a case these tools miss, tell me: the guide and this post will both be revised.
+
+## Related
+
+For the architectural reason 4.0 moved classes in the first place, read
+[Java DOCX Library Without docx4j: office-stamper 4.0]({% post_url 2026-11-30-office-stamper-the-engine-that-stopped-needing-docx4j %}).
+The quality gates that made the diff trustworthy came out of
+[Feedback Loops and the AsciiDoc Pivot]({% post_url 2026-02-01-monthly-commit-feedback-loops-and-the-asciidoc-pivot %});
+the earlier API tightening is in
+[office-stamper 3.1, Stabilizing the Surface]({% post_url 2026-01-01-monthly-commit-office-stamper-3-1-stabilizing-the-surface %}).

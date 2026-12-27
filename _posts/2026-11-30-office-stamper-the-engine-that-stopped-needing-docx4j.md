@@ -1,13 +1,11 @@
 ---
 layout: article
-title: "office-stamper: The Engine That Stopped Needing docx4j"
+title: "Java DOCX Library Without docx4j: office-stamper 4.0"
 date: 2026-11-30
 categories: [ office-stamper ]
 tags: [ office-stamper, java, jpms, maven, architecture ]
 author: Joseph
-description: >
-  office-stamper 4.0 splits the engine from docx4j: a docx4j-free core, two provider modules compiled
-  from one shared source tree, and a small SPI between them.
+description: office-stamper 4.0 splits its docx4j-free Java DOCX engine from provider modules, so you choose the docx4j line you already run.
 toc: true
 ---
 
@@ -167,7 +165,7 @@ a stamping pass cannot silently rewrite parts it never meant to touch.
 
 The engine never noticed the difference. That is the whole test, and it passed.
 
-## What this means for users
+## What the split means for Java DOCX library users
 
 On the module path, nothing changes about how you *use* a stamper: the providers register through
 `ServiceLoader`, and the engine consumes them through `uses`. On the classpath, the dependency you
@@ -178,9 +176,10 @@ matching docx4j itself. Depending on the engine alone now fails loudly at startu
 missing.
 
 For code that touched internals, 4.0 keeps the pre-4.0 classes working through compatibility shims,
-and the project site carries a migration guide with a per-type mapping table. I will cover the
-migration machinery — the shims, the `utils` upgrade trap, and the auditable API diff — in a
-separate post.
+and the project site carries a [migration guide with a per-type mapping table](https://office-stamper.verron.pro/engine/compatibility.html).
+The [getting-started guide](https://office-stamper.verron.pro/getting-started.html) shows the new
+provider coordinates. I will cover the migration machinery — the shims, the `utils` upgrade trap,
+and the auditable API diff — in a separate post.
 
 The split took about two weeks of red-test-driven work across some seventy commits, and the shape
 it left behind is the one I wanted from the start: an engine that knows nothing about docx4j,
@@ -188,3 +187,10 @@ providers that each own their document model, and a seam between them narrow eno
 sitting. It also leaves open a door the welded engine could never open: trimming artifact size,
 and eventually streaming documents through the SPI instead of loading a full file into memory.
 That is a story for a later release.
+
+## Further reading
+
+The migration side is in [office-stamper 4.0 Migration: An Auditable API Diff]({% post_url 2026-12-04-office-stamper-shipping-a-breaking-release-you-can-audit %}).
+The engine simplification started earlier, in
+[Engine Refactoring, The Road to v3]({% post_url 2025-11-01-monthly-commit-engine-refactoring-the-road-to-v3 %})
+and [Test Suite Modernization, 12,000 Lines Lighter]({% post_url 2025-12-29-monthly-commit-test-suite-modernization %}).

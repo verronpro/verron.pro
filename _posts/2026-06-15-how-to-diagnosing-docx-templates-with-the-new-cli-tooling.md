@@ -1,24 +1,24 @@
 ---
 layout: article
-title: "How-To: Diagnosing DOCX Templates with the CLI Tooling"
+title: "Debug Java DOCX Templates with the office-stamper CLI"
 date: 2026-06-15
 categories: [ office-stamper, tutorial ]
 tags: [ cli, troubleshooting, java, diagnostics, dry-run ]
 author: Joseph
-description: Stop guessing why a DOCX template fails — the office-stamper CLI's diagnostic mode, dry-run validator, and traceability report find root causes fast.
+description: Use --dry-run, --report, and the diagnostic template to debug Java DOCX templates and find unresolved placeholders fast.
 toc: true
 ---
 
 You have a DOCX template. You run the stamper. You get a blank output, a
 cryptic stack trace, or a silently wrong document.
 
-The office-stamper CLI has three tools built specifically for this situation.
-This post shows you how to use them, with real command examples, and the source
-code behind each one.
+The [office-stamper CLI](https://office-stamper.verron.pro/cli/) has three tools
+built specifically for this situation. This post shows you how to use them, with
+real command examples, and the source code behind each one.
 
 ---
 
-## The Three Diagnostic Tools
+## Three CLI tools for debugging Java DOCX templates
 
 <table>
     <tr>
@@ -264,3 +264,13 @@ The office-stamper CLI is a debugging toolkit as much as a stamping tool.
 - Use `diagnostic` to capture the full runtime environment for reproducible bug
   reports.
 - Use `--watch` to iterate on templates without a manual re-run cycle.
+
+## Related debugging guides
+
+If `--dry-run` points at a placeholder that splits across Word runs,
+[placeholders that respect braces]({% post_url 2026-08-10-office-stamper-placeholders-that-respect-braces %})
+explains the parser rule behind it. For expressions that should resolve but don't,
+[expression safety patterns with Spring SpEL]({% post_url 2026-05-17-monthly-topic-expression-safety-patterns-with-spel %})
+covers the restricted mode. And when a provider works in tests but not at runtime,
+[the bug Surefire couldn't see]({% post_url 2026-12-21-office-stamper-the-bug-surefire-couldnt-see %})
+is the ServiceLoader failure mode to check.
