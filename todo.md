@@ -266,3 +266,38 @@ Verification performed: full build clean; all four JSON endpoints parse with 17 
 and `lastVerified: 2026-12-08`; every JSON-LD block parses with 17 `hasOccupation`
 entries; four live `rel="me"` links; `/career.md` is raw Markdown; private docs absent
 from `_site`; only live GitHub handles in `sameAs` and `rel="me"`.
+
+## 13. Long-tail keyword map & on-page refresh (2026-12-24)
+
+Hypotheses derived from existing content and search intent, not from Ahrefs keyword
+data (Domain-mode audit still blocked on Joseph). Validate impressions and position in
+Google Search Console before expanding. All `<title>` values stay at or below 70
+characters including the ` · Joseph Verron` suffix added by `_layouts/default.html`.
+
+| # | Long-tail query | Intent | Primary post (slug) | Status |
+|---|---|---|---|---|
+| K1 | compliant AI document generation enterprise Java | CISO / architect evaluating AI output | `2026-06-03-beyond-the-prompt-securing-enterprise-document-automation` | Refreshed title, description, H2s, 3 internal links |
+| K2 | secure document automation safe templating SpEL | Security review of template engines | `2026-06-12-secure-by-default-the-ciso-guide-to-safe-templating` | Refreshed title, description, H2s, 3 internal links |
+| K3 | prevent SpEL injection in document templates | Implementation / hardening | `2026-05-17-monthly-topic-expression-safety-patterns-with-spel` | Existing title and checklist match; linked from K1, K2, K4 |
+| K4 | debug Java DOCX templates CLI dry run | Troubleshooting a failing template | `2026-06-15-how-to-diagnosing-docx-templates-with-the-new-cli-tooling` | Refreshed title, description, H2, 3 internal links |
+| K5 | Java DOCX library without docx4j | Dependency / architecture choice | `2026-11-30-office-stamper-the-engine-that-stopped-needing-docx4j` | Refreshed title, description, H2, 3 internal links |
+| K6 | office-stamper 4.0 migration guide API diff | Upgrade from 3.x to 4.0 | `2026-12-04-office-stamper-shipping-a-breaking-release-you-can-audit` | Refreshed title, description, H2, 3 internal links |
+| K7 | Java generate Word document from Excel data | Task-focused integration | `2025-03-01-monthly-commit-excel-as-data-source` | Existing title and description match; deep link from K4 cluster |
+| K8 | Java Word template library preserving styles | Replacement evaluation | `2024-03-01-monthly-topic-testing-wordprocessingml-characterization-tests` | Indirect coverage only |
+| K9 | Apache POI alternative for Word templates | Replacement evaluation | **Content gap** — no post mentions Apache POI | Do not retitle an existing post to claim a comparison it does not make; write a dedicated, code-backed comparison post |
+| K10 | office-stamper ServiceLoader classpath vs module path | Debugging provider discovery | `2026-12-21-office-stamper-the-bug-surefire-couldnt-see` | Existing title matches; linked from K4 |
+
+Lab Core Web Vitals baseline (Chrome headless, mobile 390×844 at 4× CPU throttle and
+desktop 1440×900, 1.5 s settle; PageSpeed Insights API returned HTTP 504 from this
+network, so no CrUX field data yet):
+
+| URL | Mobile LCP | CLS | TBT | Desktop LCP |
+|---|---|---|---|---|
+| `https://verron.pro/` | 1.91 s | 0 | 15 ms | 3.65 s (proxy jitter; 1.73 s on second run) |
+| `/security/2026/06/03/beyond-the-prompt-…html` | 0.70 s | 0 | 0 ms | 0.70 s |
+| `/office-stamper/2026/11/30/office-stamper-the-engine-…html` | 1.23 s | 0.0004 | 69 ms | 1.89 s |
+| `https://office-stamper.verron.pro/` | 1.98 s | 0.0126 | 8 ms | 1.74 s |
+
+All within Core Web Vitals "good" thresholds (LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms).
+`office-stamper.verron.pro` reached `load` in ~22 s wall time from this network, worth
+re-checking from a clean connection before calling it a site regression.
