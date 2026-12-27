@@ -267,7 +267,7 @@ and `lastVerified: 2026-12-08`; every JSON-LD block parses with 17 `hasOccupatio
 entries; four live `rel="me"` links; `/career.md` is raw Markdown; private docs absent
 from `_site`; only live GitHub handles in `sameAs` and `rel="me"`.
 
-## 13. Long-tail keyword map & on-page refresh (2026-12-24)
+## 13. Long-tail keyword map & on-page refresh (2026-12-27)
 
 Hypotheses derived from existing content and search intent, not from Ahrefs keyword
 data (Domain-mode audit still blocked on Joseph). Validate impressions and position in
