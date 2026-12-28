@@ -1,34 +1,131 @@
 ---
 layout: default
 ---
-<section class="container-wide" style="padding: 1rem 0 2rem">
-    <div class="home-grid">
-        <article class="home-main">
-            <h1>Archive</h1>
-            <ul style="list-style:none;padding-left:0">
-                {% for post in site.posts %}
-                <li style="margin:.5rem 0;padding:.5rem 0;border-bottom:1px solid var(--cc-border)">
-                    <time datetime="{{ post.date | date_to_xmlschema }}">
-                        {{ post.date | date: "%Y-%m-%d" }}
-                    </time>
-                    ·
-                    <a href="{{ post.url | prepend: site.baseurl }}">
-                        {{ post.title }}
-                    </a>
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<section class="container-wide archive-section">
+    <header class="archive-header">
+        <h1>Archive</h1>
+        <p class="archive-intro">Every article on Caring Coder, {{ site.posts.size }} in all, grouped by year.</p>
+    </header>
 
-                    <p>{{ post.excerpt | strip_html | truncatewords: 80 }}</p>
+    <div class="archive-controls">
+        <div class="archive-years" role="group" aria-label="Filter by year">
+            <button type="button" class="archive-year-btn is-active" data-year="" aria-pressed="true">All <span class="archive-year-btn__count">{{ site.posts.size }}</span></button>
+            {% for year in posts_by_year %}
+            <button type="button" class="archive-year-btn" data-year="{{ year.name }}" aria-pressed="false">{{ year.name }} <span class="archive-year-btn__count">{{ year.items.size }}</span></button>
+            {% endfor %}
+        </div>
+        <div class="archive-filter-row">
+            <label for="archive-filter" class="visually-hidden">Filter articles by title or tag</label>
+            <input id="archive-filter" type="search" placeholder="Filter by title or tag…" autocomplete="off">
+            <button id="archive-clear" type="button" class="archive-clear" hidden>Clear</button>
+            <p id="archive-status" class="archive-status" role="status" aria-live="polite">Showing {{ site.posts.size }} of {{ site.posts.size }} articles</p>
+        </div>
+    </div>
+
+    <div id="archive-groups">
+        {% for year in posts_by_year %}
+        <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+            <h2 id="year-{{ year.name }}" class="archive-year__heading">{{ year.name }} <span class="archive-year__count">{{ year.items.size }}</span></h2>
+            <ul class="archive-list">
+                {% for post in year.items %}
+                <li class="archive-row"
+                    data-year="{{ year.name }}"
+                    data-search="{{ post.title | escape | downcase }} {{ post.tags | join: ' ' | escape | downcase }} {{ post.date | date: '%Y-%m-%d' }}">
+                    <time class="archive-row__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
+                    <a class="archive-row__title" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
                     {% if post.tags %}
-                    <p><span class="post-meta">
-                        {% for tag in post.tags %}
-                        <span class="tag">{{ tag }}</span>
-                        {% unless forloop.last %} · {% endunless %}
+                    <span class="archive-row__tags">
+                        {% for tag in post.tags limit:2 %}
+                        <button type="button" class="tag archive-row__tag" data-tag="{{ tag | escape }}">{{ tag }}</button>
                         {% endfor %}
-                    </span></p>
+                    </span>
                     {% endif %}
                 </li>
                 {% endfor %}
             </ul>
-        </article>
-        {% include sidebar/default.html %}
+        </section>
+        {% endfor %}
     </div>
+
+    <p id="archive-empty" class="archive-empty" hidden>
+        No articles match those filters.
+        <button type="button" id="archive-empty-clear">Reset filters</button>
+    </p>
 </section>
+
+<script>
+(function () {
+    var input = document.getElementById('archive-filter');
+    var clear = document.getElementById('archive-clear');
+    var emptyClear = document.getElementById('archive-empty-clear');
+    var status = document.getElementById('archive-status');
+    var empty = document.getElementById('archive-empty');
+    var yearButtons = document.querySelectorAll('.archive-year-btn');
+    var groups = document.querySelectorAll('.archive-year');
+    var rows = document.querySelectorAll('.archive-row');
+    if (!input || !rows.length) return;
+
+    var total = {{ site.posts.size }};
+    var activeYear = '';
+
+    function apply() {
+        var query = input.value.trim().toLowerCase();
+        var terms = query.split(/\s+/).filter(Boolean);
+        var visible = 0;
+
+        rows.forEach(function (row) {
+            var inYear = !activeYear || row.dataset.year === activeYear;
+            var hay = row.dataset.search || '';
+            var match = inYear && terms.every(function (term) {
+                return hay.indexOf(term) !== -1;
+            });
+            row.hidden = !match;
+            if (match) visible++;
+        });
+
+        groups.forEach(function (group) {
+            group.hidden = !group.querySelector('.archive-row:not([hidden])');
+        });
+
+        status.textContent = 'Showing ' + visible + ' of ' + total + ' articles';
+        clear.hidden = !query && !activeYear;
+        empty.hidden = visible !== 0;
+    }
+
+    function setYear(year) {
+        activeYear = year;
+        yearButtons.forEach(function (button) {
+            var active = button.dataset.year === year;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+        apply();
+    }
+
+    function reset() {
+        input.value = '';
+        setYear('');
+        input.focus();
+    }
+
+    yearButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            setYear(button.dataset.year);
+        });
+    });
+
+    input.addEventListener('input', apply);
+    clear.addEventListener('click', reset);
+    emptyClear.addEventListener('click', reset);
+
+    document.getElementById('archive-groups').addEventListener('click', function (event) {
+        var tag = event.target.closest('.archive-row__tag');
+        if (!tag) return;
+        setYear('');
+        input.value = tag.dataset.tag;
+        apply();
+        input.focus();
+    });
+})();
+</script>
