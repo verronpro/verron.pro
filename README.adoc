@@ -17,7 +17,7 @@ Content is Markdown‑only; diagrams are rendered client‑side to remain compat
 
 * **Static Site Generation**: Powered by Jekyll (via `github-pages` gem).
 * **Docs-as-Code**: Content written in Markdown under `_posts/` and `_drafts/`.
-* **Diagrams-as-Code**: Client-side rendering of Mermaid, PlantUML, and Graphviz/DOT via Kroki.
+* **Diagrams-as-Code**: Client-side rendering of Mermaid, PlantUML (`@plantuml/core`), and Graphviz/DOT (Viz.js).
 * **Modern Design**: Support for dark mode and print-friendly styles.
 * **Maven Integration**: Manage the blog using Maven for consistency with other projects.
 
@@ -74,9 +74,11 @@ This site renders diagrams client‑side to stay compatible with GitHub Pages.
 
 Supported formats:
 
-* **Mermaid**: Use fenced code blocks with `mermaid` language.
-* **PlantUML**: Rendered via Kroki using `plantuml` language.
-* **Graphviz/DOT**: Rendered via Kroki using `dot` language.
+* **Mermaid**: Use fenced code blocks with `mermaid` language, rendered by Mermaid JS.
+* **PlantUML**: Use fenced code blocks with `plantuml` language, rendered locally via `@plantuml/core`.
+* **Graphviz/DOT**: Use fenced code blocks with `dot` language, rendered locally via Viz.js.
+
+If a renderer fails to load or render, the original diagram source stays visible as text.
 
 [source,markdown]
 ----

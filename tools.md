@@ -27,8 +27,8 @@ Instead of dragging boxes, I describe diagrams in a simple language. The result 
   [https://plantuml.com/](https://plantuml.com/) | [Themes](https://plantuml.com/skinparam)  
   Supported kinds: Sequence, Use Case, Class, Activity, Component, State, Network Time, JSON/YAML visualisation, SALT GUI prototyping, Gantt, Mindmap, Work Breakdown Structure, Entity Relationship.
 
-- **Kroki** — A unified API to render all of the above, perfect for CI pipelines and tools without native diagram support.  
-  [https://kroki.io/](https://kroki.io/)
+- **@plantuml/core** — Official browser port of the PlantUML engine (TeaVM-compiled), rendering PlantUML diagrams locally without a server.  
+  [https://github.com/plantuml/plantuml](https://github.com/plantuml/plantuml)
 
 ### Other text‑to‑diagram DSLs
 Smaller, specialised tools that turn ASCII art or concise text into clean graphics.

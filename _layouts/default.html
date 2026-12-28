@@ -20,13 +20,32 @@
         })();
     </script>
     {% include head/favicon.html %}
+    {%- assign has_mermaid = false -%}
+    {%- assign has_engine = false -%}
+    {%- if content contains 'language-mermaid' or content contains 'data-diagram-type="mermaid"' -%}
+    {%- assign has_mermaid = true -%}
+    {%- endif -%}
+    {%- if content contains 'language-plantuml' or content contains 'language-dot' or content contains 'data-diagram-type="plantuml"' or content contains 'data-diagram-type="dot"' -%}
+    {%- assign has_engine = true -%}
+    {%- endif -%}
     {%- assign has_diagrams = false -%}
-    {%- if content contains 'language-mermaid' or content contains 'language-plantuml' or content contains 'language-dot' or content contains 'data-diagram-type' -%}
+    {%- if has_mermaid or has_engine or content contains 'data-diagram-type' -%}
     {%- assign has_diagrams = true -%}
     {%- endif -%}
-    {%- if has_diagrams %}
+    {%- if has_mermaid %}
     <script defer src="/assets/js/mermaid_v10.js"></script>
-    <script defer src="/assets/js/pako_v2.1.0.js"></script>
+    {%- endif %}
+    {%- if has_diagrams %}
+    <script>
+        window.diagramAssets = {
+            vizUrl: "/assets/js/plantuml/viz-global.js",
+            themesUrl: "/assets/js/plantuml/themes.js",
+            plantumlUrl: "/assets/js/plantuml/plantuml.js",
+            vizIntegrity: "sha512-+RLk9J/xKkjK8SxLxOLVUKnoOTMCDg2j48So2vPQLB2WgVwdLPfLnoiQstCTFutb7lDqIHyERssqwYDXYm7Wrg==",
+            themesIntegrity: "sha512-X8f72lfcPhX+ewS9lnUt7WY+kWeug3FdGT5eimraxG6k9N6oaRvvLm8EecOZnBlucsmW805J6N2JdpE72zti1A==",
+            plantumlIntegrity: "sha512-slit311klG7BHB4skR8HEtlb8784Mjf0wXa39wi9sOnwrjkXS57r61ITIChilrrXQX3nrlaF7CBCh4AAgmmikA=="
+        };
+    </script>
     {%- endif %}
     <script defer src="/assets/js/code-copy.js"></script>
 

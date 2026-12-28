@@ -650,6 +650,10 @@ tbody tr:nth-child(even) {
     min-height: 6rem;
 }
 
+.diagram-render[hidden] {
+    display: none;
+}
+
 .diagram-render img, .diagram-render svg {
     cursor: zoom-in;
 }
