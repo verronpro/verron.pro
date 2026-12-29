@@ -14,12 +14,15 @@
   <div class="career-log__legend" aria-hidden="true">
     <span class="career-log__key"><span class="career-log__swatch career-log__swatch--practice"></span>Practice</span>
     <span class="career-log__key"><span class="career-log__swatch career-log__swatch--learning"></span>Learning &amp; internships</span>
+    <span class="career-log__key"><span class="career-log__lanes-swatch"></span>Parallel lanes = overlap</span>
     <span class="career-log__key"><span class="career-log__meter"></span>Bar height = duration</span>
   </div>
   {%- for band in tl.bands reversed %}
+  {%- assign lane_count = band.lanes | default: 1 -%}
+  {%- assign lane_max = lane_count | minus: 1 %}
   <section class="career-log__branch" aria-labelledby="career-log-{{ band.id }}">
     <header class="career-log__branch-header">
-      <h3 id="career-log-{{ band.id }}">{{ band.title }} <span class="career-log__branch-span">{{ band.span }}</span></h3>
+      <h3 id="career-log-{{ band.id }}">{{ band.title }} <span class="career-log__branch-span">{{ band.span }}</span> <span class="career-log__branch-lanes">{{ band.lanes }} lanes</span></h3>
       <p class="career-log__branch-note">{{ band.note }}</p>
     </header>
     <ol class="career-log__commits">
@@ -100,11 +103,17 @@
           {%- endif -%}
         {%- endif -%}
         {%- assign dur_h = duration | times: 0.055 | round: 2 -%}
-        {%- if dur_h < 0.4 -%}
+        {%- if dur_h < 0.25 -%}
           {%- assign dur_h = 0.25 -%}
-        {%- endif %}
+        {%- endif -%}
+        {%- assign row_lane = item.lane | default: 0 -%}
+        {%- assign lane_x = row_lane | plus: 0.5 | times: 100.0 | divided_by: lane_count %}
       <li class="career-log__commit career-log__commit--{{ row_track }}" style="--dur-h: {{ dur_h }}rem;">
-        <div class="career-log__graph" aria-hidden="true">
+        <div class="career-log__graph" style="--lane-x: {{ lane_x | round: 2 }}%;">
+          {%- for l in (0..lane_max) %}
+            {%- assign lane_left = l | plus: 0.5 | times: 100.0 | divided_by: lane_count %}
+          <span class="career-log__lane" style="left: {{ lane_left | round: 2 }}%"></span>
+          {%- endfor %}
           <span class="career-log__node"></span>
           <span class="career-log__duration-bar"></span>
         </div>

@@ -1,21 +1,23 @@
 # Presentation-only grouping for the vertical career log on /career/.
 # Facts (titles, employers, dates) stay in _data/career.yml; this file only
-# groups role ids into narrative branches and carries the short branch notes.
-# Role ids must exist in career.yml. Education items are explicit display rows.
+# groups role ids into narrative branches, assigns display lanes and carries
+# the short branch notes. Role ids must exist in career.yml. Education items
+# are explicit display rows.
 
 intro: >-
   Four branches, newest first, like a git log. Every experience appears once;
-  the vertical bar below its node is scaled to its duration (longest = 7 yr
-  6 mo), and each branch gathers the roles that overlapped.
+  parallel lanes mark roles that overlapped, the node sits on its lane, and the
+  vertical bar below it is scaled to its duration (longest = 7 yr 6 mo).
 
 footnote: >-
   Durations are calculated from recorded start and end dates. Year-only
-  education entries show whole years.
+  education entries show whole years. Same-month handovers share a lane.
 
 bands:
   - id: "foundations"
     title: "Foundations — education and early internships"
     span: "2004 – 2013"
+    lanes: 2
     note: >-
       The engineering degree at Polytech Angers (2007–2013) spans every early
       internship rather than following them: ThyssenKrupp (2008), MONROC (2011),
@@ -25,6 +27,7 @@ bands:
     items:
       - type: "education"
         track: "learning"
+        lane: 0
         label: "Baccalaureate, Sciences — Lycée David d'Angers"
         start: "2004"
         end: "2007"
@@ -32,24 +35,31 @@ bands:
         duration_label: "3 years"
       - type: "education"
         track: "learning"
+        lane: 0
         label: "Master of Engineering — Polytech Angers"
         start: "2007"
         end: "2013"
         duration_months: 72
         duration_label: "6 years"
       - role: "blue-bear-2007-kayak-instructor"
+        lane: 1
       - role: "thyssenkrupp-2008-intern"
         track: "learning"
+        lane: 1
       - role: "monroc-2011-intern"
         track: "learning"
+        lane: 1
       - role: "thales-2012-intern"
         track: "learning"
+        lane: 1
       - role: "worldline-2013-intern"
         track: "learning"
+        lane: 1
 
   - id: "softeam"
     title: "Softeam consulting and client assignments"
     span: "2013 – 2021"
+    lanes: 2
     note: >-
       One consulting tenure at Softeam Cadextan (September 2013 – February 2021)
       contains six successive client assignments, from Banque Postale to BNP
@@ -57,16 +67,24 @@ bands:
       missions that sit inside it.
     items:
       - role: "softeam-2013-consultant"
+        lane: 0
       - role: "banque-postale-2013-data-analyst"
+        lane: 1
       - role: "enedis-2014-java-engineer"
+        lane: 1
       - role: "amundi-2015-java-engineer"
+        lane: 1
       - role: "enedis-2016-craftsman"
+        lane: 1
       - role: "bnp-paribas-2019-advisor"
+        lane: 1
       - role: "bnp-paribas-2020-lead-engineer"
+        lane: 1
 
   - id: "totalenergies"
     title: "TotalEnergies Digital Factory"
     span: "2021 – 2024"
+    lanes: 2
     note: >-
       Three mandates overlap inside the same three years: team lead (February
       2021 – October 2022), elected staff representative (March 2022 – January
@@ -75,12 +93,16 @@ bands:
       across both.
     items:
       - role: "totalenergies-2021-team-lead"
+        lane: 0
       - role: "totalenergies-2022-social-committee-secretary"
+        lane: 1
       - role: "totalenergies-2022-craftsmanship-coach"
+        lane: 0
 
   - id: "china"
     title: "China, independent practice and partnership"
     span: "2023 – present"
+    lanes: 3
     note: >-
       Caring Coder began in June 2023, while the TotalEnergies mandates shown
       above were still running and before the move to EDF China in February
@@ -88,5 +110,8 @@ bands:
       first project. All three engagements are concurrent today.
     items:
       - role: "caring-coder-2023-content-editor"
+        lane: 0
       - role: "edf-china-2024-ciso-it-manager"
+        lane: 1
       - role: "jing-joes-2026-partner"
+        lane: 2
