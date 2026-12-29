@@ -340,12 +340,12 @@
     {%- assign events_str = events_str | append: eeabs | append: "0" | append: merge_prio | append: inner_digit | append: "@" | append: t | append: "~" -%}
   {%- endif -%}
 {%- endfor -%}
-{%- comment -%} Life milestones are single point events on main (type "2", sorted above same-month starts). {%- endcomment -%}
+{%- comment -%} Life milestones are point events on main, ordered just before their month's branch events (the move to China preceded the EDF China appointment within February 2024). {%- endcomment -%}
 {%- for m in c.lifeEvents -%}
   {%- assign my = m.date | slice: 0, 4 | plus: 0 -%}
   {%- assign mm = m.date | slice: 5, 2 | plus: 0 -%}
-  {%- assign mabs = my | times: 12 | plus: mm | minus: 1 -%}
-  {%- assign events_str = events_str | append: mabs | append: "205" | append: "@" | append: m.id | append: "~" -%}
+  {%- assign mkey = my | times: 12 | plus: mm | minus: 2 -%}
+  {%- assign events_str = events_str | append: mkey | append: "25" | append: "@" | append: m.id | append: "~" -%}
 {%- endfor -%}
 {%- assign events = events_str | split: "~" | sort | reverse -%}
 
