@@ -78,7 +78,7 @@ Supported formats:
 * **PlantUML**: Use fenced code blocks with `plantuml` language, rendered locally via `@plantuml/core`.
 * **Graphviz/DOT**: Use fenced code blocks with `dot` language, rendered locally via Viz.js.
 
-Diagram themes are generated from the site's CSS design tokens at render time, so Mermaid and PlantUML use the exact light or dark palette of the active theme. If a renderer fails to load or render, the original diagram source stays visible as text.
+Diagram themes are generated from the site's CSS design tokens at render time, so Mermaid and PlantUML use the exact light or dark palette of the active theme. Diagrams display the rendered diagram by default; use the `Diagram` / `Text` / `Split` toolbar above each diagram to switch to the syntax‑coloured source or show both side by side. If a renderer fails to load or render, the original diagram source stays visible as text.
 
 [source,markdown]
 ----
