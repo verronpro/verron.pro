@@ -44,6 +44,7 @@
   {%- else -%}
     {%- assign school = c.person.alumniOf -%}
   {%- endif -%}
+  {%- if school and school.name -%}
   {%- assign sid = "study-" | append: i -%}
   {%- assign sy = school.start | plus: 0 -%}
   {%- assign ey = school.end | plus: 0 -%}
@@ -53,6 +54,7 @@
   {%- assign reg = reg | append: "|" | append: sid | append: "=" | append: sabs | append: "," | append: eabs | append: ",0,1|" -%}
   {%- assign ids_str = ids_str | append: sid | append: "~" -%}
   {%- assign study_meta = study_meta | append: "|" | append: sid | append: "@@" | append: school.degree | append: "@@" | append: school.name | append: "@@" | append: dates | append: "@@" | append: school.end | append: "|" -%}
+  {%- endif -%}
 {%- endfor -%}
 
 {%- for hob in c.hobbies -%}

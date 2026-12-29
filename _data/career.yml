@@ -56,11 +56,6 @@ person:
     field: "Industrial Systems Engineering — Automatic and Computer Engineering, HMI and Virtual Reality option"
     start: "2007"
     end: "2013"
-  alsoEducatedAt:
-    name: "Lycée David d'Angers"
-    degree: "Baccalaureate, Sciences"
-    start: "2004"
-    end: "2007"
 
 # Evidence vocabulary: documented (public deliverable), self-reported (CV), interpretation.
 # All roles below are self-reported; documented links are added where a public record exists.
@@ -418,3 +413,8 @@ lifeEvents:
     date: "2024-02"
     title: "Moved to China"
     context: "Rejoined my then girlfriend in China"
+
+  - id: "life-2007-06-baccalaureate"
+    date: "2007-06"
+    title: "Baccalaureate, Sciences"
+    context: "Lycée David d'Angers"

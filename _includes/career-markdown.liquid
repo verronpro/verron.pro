@@ -24,7 +24,8 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 {% endfor %}## Education
 
 - **{{ p.alumniOf.degree }}**, {{ p.alumniOf.name }} ({{ p.alumniOf.start }}–{{ p.alumniOf.end }})
-- **{{ p.alsoEducatedAt.degree }}**, {{ p.alsoEducatedAt.name }} ({{ p.alsoEducatedAt.start }}–{{ p.alsoEducatedAt.end }})
+{% if p.alsoEducatedAt %}- **{{ p.alsoEducatedAt.degree }}**, {{ p.alsoEducatedAt.name }} ({{ p.alsoEducatedAt.start }}–{{ p.alsoEducatedAt.end }})
+{% endif %}
 {% if c.hobbies %}
 ## Hobbies
 
