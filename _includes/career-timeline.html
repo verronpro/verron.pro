@@ -1,143 +1,581 @@
 {%- comment -%}
-  Vertical git-log style career history for /career/. Facts come from
-  _data/career.yml; branch grouping and notes come from
-  _data/career_timeline.yml. Included only on the HTML page so /career.md keeps
-  its plain Markdown chronology.
+  Career as a git history for /career/, newest first like a git log. Facts come
+  from _data/career.yml. Every tenure (role or degree) opens a branch at its
+  start and closes it when it ends; parent tenures gather their related work.
+  Missions delivered as a consultant for Softeam fork from the Softeam
+  branch; internships fork from the Master's degree branch; roles sharing a
+  non-consulting employer (TotalEnergies) fork from a synthetic employer
+  branch. Back-to-back tenures under the same parent continue on one lane with
+  a node each. Overlapping tenures get parallel lanes via greedy interval colouring
+  (done in Liquid because GitHub Pages runs Jekyll in safe mode). Merge events
+  are graph-only anchors, not text rows. Included only on the HTML page so
+  /career.md keeps its plain Markdown chronology.
 {%- endcomment -%}
 {%- assign c = site.data.career -%}
-{%- assign tl = site.data.career_timeline -%}
 {%- assign now_y = site.time | date: "%Y" | plus: 0 -%}
 {%- assign now_m = site.time | date: "%m" | plus: 0 -%}
-<section class="career-log" aria-labelledby="career-log-heading">
-  <h2 id="career-log-heading">Career history</h2>
-  <p class="career-log__intro">{{ tl.intro }}</p>
-  <div class="career-log__legend" aria-hidden="true">
-    <span class="career-log__key"><span class="career-log__swatch career-log__swatch--practice"></span>Practice</span>
-    <span class="career-log__key"><span class="career-log__swatch career-log__swatch--learning"></span>Learning &amp; internships</span>
-    <span class="career-log__key"><span class="career-log__lanes-swatch"></span>Parallel lanes = overlap</span>
-    <span class="career-log__key"><span class="career-log__meter"></span>Bar height = duration</span>
+{%- assign now_abs = now_y | times: 12 | plus: now_m | minus: 1 -%}
+
+{%- comment -%} Registry: |id=start_abs,end_abs,open,kind| (kind: 0 work, 1 study, 2 employer group). {%- endcomment -%}
+{%- assign reg = "" -%}
+{%- assign ids_str = "" -%}
+{%- assign study_meta = "" -%}
+
+{%- for role in c.roles -%}
+  {%- assign sy = role.start | slice: 0, 4 | plus: 0 -%}
+  {%- assign sm = role.start | slice: 5, 2 | plus: 0 -%}
+  {%- assign sabs = sy | times: 12 | plus: sm | minus: 1 -%}
+  {%- assign is_open = 0 -%}
+  {%- if role.end and role.end != "" -%}
+    {%- assign ey = role.end | slice: 0, 4 | plus: 0 -%}
+    {%- assign em = role.end | slice: 5, 2 | plus: 0 -%}
+    {%- assign eabs = ey | times: 12 | plus: em | minus: 1 -%}
+  {%- else -%}
+    {%- assign is_open = 1 -%}
+    {%- assign eabs = now_abs -%}
+  {%- endif -%}
+  {%- assign reg = reg | append: "|" | append: role.id | append: "=" | append: sabs | append: "," | append: eabs | append: "," | append: is_open | append: ",0|" -%}
+  {%- assign ids_str = ids_str | append: role.id | append: "~" -%}
+{%- endfor -%}
+
+{%- for i in (0..1) -%}
+  {%- if i == 0 -%}
+    {%- assign school = c.person.alsoEducatedAt -%}
+  {%- else -%}
+    {%- assign school = c.person.alumniOf -%}
+  {%- endif -%}
+  {%- assign sid = "study-" | append: i -%}
+  {%- assign sy = school.start | plus: 0 -%}
+  {%- assign ey = school.end | plus: 0 -%}
+  {%- assign sabs = sy | times: 12 | plus: 8 -%}
+  {%- assign eabs = ey | times: 12 | plus: 7 -%}
+  {%- assign dates = school.start | append: " – " | append: school.end -%}
+  {%- assign reg = reg | append: "|" | append: sid | append: "=" | append: sabs | append: "," | append: eabs | append: ",0,1|" -%}
+  {%- assign ids_str = ids_str | append: sid | append: "~" -%}
+  {%- assign study_meta = study_meta | append: "|" | append: sid | append: "@@" | append: school.degree | append: "@@" | append: school.name | append: "@@" | append: dates | append: "@@" | append: school.end | append: "|" -%}
+{%- endfor -%}
+
+{%- comment -%} Parent tenure for each role: Softeam missions, internships inside the MEng. {%- endcomment -%}
+{%- assign parent_of = "" -%}
+{%- assign parent_ids = "" -%}
+{%- for role in c.roles -%}
+  {%- assign ctx = role.employerContext | default: "" -%}
+  {%- assign cpre = ctx | slice: 0, 15 -%}
+  {%- assign ctxd = ctx | downcase -%}
+  {%- assign pid = "" -%}
+  {%- if cpre == "Consultant for " -%}
+    {%- assign firm = ctx | remove_first: "Consultant for " -%}
+    {%- for cand in c.roles -%}
+      {%- if pid == "" and cand.id != role.id and cand.employer contains firm -%}
+        {%- assign pid = cand.id -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif ctxd contains "internship" -%}
+    {%- if role.start >= "2007-09" and role.end and role.end != "" and role.end <= "2013-08" -%}
+      {%- assign pid = "study-1" -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if pid != "" -%}
+    {%- assign parent_of = parent_of | append: "|" | append: role.id | append: "=" | append: pid | append: "|" -%}
+    {%- assign pmark = "|" | append: pid | append: "|" -%}
+    {%- unless parent_ids contains pmark -%}
+      {%- assign parent_ids = parent_ids | append: pmark -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Employer group branches: roles sharing an employer, when not consultant missions. {%- endcomment -%}
+{%- assign handled_emp = "" -%}
+{%- assign group_n = 0 -%}
+{%- for role in c.roles -%}
+  {%- assign rneedle = "|" | append: role.id | append: "=" -%}
+  {%- assign is_grouped = false -%}
+  {%- if parent_of contains rneedle -%}
+    {%- assign is_grouped = true -%}
+  {%- endif -%}
+  {%- assign emark = "|" | append: role.employer | append: "|" -%}
+  {%- assign skip_group = false -%}
+  {%- if is_grouped -%}
+    {%- assign skip_group = true -%}
+  {%- endif -%}
+  {%- if handled_emp contains emark -%}
+    {%- assign skip_group = true -%}
+  {%- endif -%}
+  {%- if skip_group == false -%}
+    {%- assign count = 0 -%}
+    {%- for other in c.roles -%}
+      {%- assign oneedle = "|" | append: other.id | append: "=" -%}
+      {%- assign other_parented = false -%}
+      {%- if parent_of contains oneedle -%}
+        {%- assign other_parented = true -%}
+      {%- endif -%}
+      {%- if other_parented == false and other.employer == role.employer -%}
+        {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if count > 1 -%}
+      {%- assign gs = 999999 -%}
+      {%- assign ge = 0 -%}
+      {%- assign gopen = 0 -%}
+      {%- assign gstart = "" -%}
+      {%- assign gend = "" -%}
+      {%- for other in c.roles -%}
+        {%- assign oneedle2 = "|" | append: other.id | append: "=" -%}
+        {%- assign other_parented2 = false -%}
+        {%- if parent_of contains oneedle2 -%}
+          {%- assign other_parented2 = true -%}
+        {%- endif -%}
+        {%- if other_parented2 == false and other.employer == role.employer -%}
+          {%- assign obits2 = reg | split: oneedle2 | last | split: "|" | first | split: "," -%}
+          {%- assign os = obits2[0] | plus: 0 -%}
+          {%- assign oe = obits2[1] | plus: 0 -%}
+          {%- assign oo = obits2[2] -%}
+          {%- if os < gs -%}
+            {%- assign gs = os -%}
+            {%- assign gstart = other.start -%}
+          {%- endif -%}
+          {%- if oo == "1" -%}
+            {%- assign gopen = 1 -%}
+            {%- assign gend = "Present" -%}
+          {%- elsif gopen == 0 and oe > ge -%}
+            {%- assign ge = oe -%}
+            {%- assign gend = other.end -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if gopen == 1 -%}
+        {%- assign ge = now_abs -%}
+      {%- endif -%}
+      {%- assign group_n = group_n | plus: 1 -%}
+      {%- assign gid = "group-" | append: group_n -%}
+      {%- assign gdates = gstart | append: " – " | append: gend -%}
+      {%- assign reg = reg | append: "|" | append: gid | append: "=" | append: gs | append: "," | append: ge | append: "," | append: gopen | append: ",2|" -%}
+      {%- assign ids_str = ids_str | append: gid | append: "~" -%}
+      {%- assign study_meta = study_meta | append: "|" | append: gid | append: "@@" | append: role.employer | append: "@@@@" | append: gdates | append: "@@" | append: gend | append: "|" -%}
+      {%- for other in c.roles -%}
+        {%- assign oneedle3 = "|" | append: other.id | append: "=" -%}
+        {%- assign other_parented3 = false -%}
+        {%- if parent_of contains oneedle3 -%}
+          {%- assign other_parented3 = true -%}
+        {%- endif -%}
+        {%- if other_parented3 == false and other.employer == role.employer -%}
+          {%- assign parent_of = parent_of | append: "|" | append: other.id | append: "=" | append: gid | append: "|" -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign gmark = "|" | append: gid | append: "|" -%}
+      {%- assign parent_ids = parent_ids | append: gmark -%}
+      {%- assign handled_emp = handled_emp | append: emark -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign all_ids = ids_str | split: "~" -%}
+
+{%- comment -%} Order keys for lane assignment and event keys (newest first after reverse). {%- endcomment -%}
+{%- assign order_str = "" -%}
+{%- assign events_str = "" -%}
+{%- for t in all_ids -%}
+  {%- assign tneedle = "|" | append: t | append: "=" -%}
+  {%- assign bits = reg | split: tneedle | last | split: "|" | first | split: "," -%}
+  {%- assign sabs = bits[0] | plus: 0 -%}
+  {%- assign eabs = bits[1] | plus: 0 -%}
+  {%- assign open_bit = bits[2] -%}
+  {%- assign order_str = order_str | append: sabs | append: "@@" | append: t | append: "~" -%}
+{%- endfor -%}
+
+{%- assign lane_order = order_str | split: "~" | sort -%}
+
+{%- comment -%} Greedy lane assignment: a lane is free when the previous tenure on it ended. {%- endcomment -%}
+{%- assign lane_ends = "" | split: "~" -%}
+{%- assign lane_opens = "" | split: "~" -%}
+{%- assign lane_of = "" -%}
+{%- for entry in lane_order -%}
+  {%- assign eparts = entry | split: "@@" -%}
+  {%- assign lstart = eparts[0] | plus: 0 -%}
+  {%- assign ltid = eparts[1] -%}
+  {%- assign lneedle = "|" | append: ltid | append: "=" -%}
+  {%- assign lbits = reg | split: lneedle | last | split: "|" | first | split: "," -%}
+  {%- assign lend = lbits[1] | plus: 0 -%}
+  {%- assign lopen = lbits[2] -%}
+  {%- assign lane_idx = -1 -%}
+  {%- for k in (0..29) -%}
+    {%- if lane_idx == -1 and k < lane_ends.size -%}
+      {%- assign le = lane_ends[k] | plus: 0 -%}
+      {%- assign lo = lane_opens[k] -%}
+      {%- if lo == "0" and le <= lstart -%}
+        {%- assign lane_idx = k -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign one_end = lend | append: "§" | split: "§" -%}
+  {%- assign one_open = lopen | append: "§" | split: "§" -%}
+  {%- if lane_idx == -1 -%}
+    {%- assign lane_idx = lane_ends.size -%}
+    {%- assign lane_ends = lane_ends | concat: one_end -%}
+    {%- assign lane_opens = lane_opens | concat: one_open -%}
+  {%- else -%}
+    {%- assign head = lane_ends | slice: 0, lane_idx -%}
+    {%- assign tail_off = lane_idx | plus: 1 -%}
+    {%- assign tail = lane_ends | slice: tail_off, 30 -%}
+    {%- assign lane_ends = head | concat: one_end | concat: tail -%}
+    {%- assign head_o = lane_opens | slice: 0, lane_idx -%}
+    {%- assign tail_o = lane_opens | slice: tail_off, 30 -%}
+    {%- assign lane_opens = head_o | concat: one_open | concat: tail_o -%}
+  {%- endif -%}
+  {%- assign lane_num = lane_idx | plus: 1 -%}
+  {%- assign lane_of = lane_of | append: "|" | append: ltid | append: "=" | append: lane_num | append: "|" -%}
+{%- endfor -%}
+{%- assign lane_count = lane_ends.size -%}
+
+{%- comment -%} Back-to-back siblings of the same parent form one continuous chain: only the oldest forks from the parent and only the newest merges back; intermediate tenures are milestones (nodes) on the shared lane, with no empty merge rows between them. {%- endcomment -%}
+{%- assign sibling_pairs = "" -%}
+{%- for t in all_ids -%}
+  {%- assign tneedle3 = "|" | append: t | append: "=" -%}
+  {%- assign pid3 = parent_of | split: tneedle3 | last | split: "|" | first -%}
+  {%- if pid3 != "" -%}
+    {%- assign sibling_pairs = sibling_pairs | append: t | append: "=" | append: pid3 | append: "~" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign siblings = sibling_pairs | split: "~" -%}
+{%- assign chain_merge_skip = "" -%}
+{%- assign chain_curve_skip = "" -%}
+{%- assign chain_succ = "" -%}
+{%- for a_entry in siblings -%}
+  {%- assign ap = a_entry | split: "=" -%}
+  {%- assign aid = ap[0] -%}
+  {%- assign apid = ap[1] -%}
+  {%- assign aneedle = "|" | append: aid | append: "=" -%}
+  {%- assign abits = reg | split: aneedle | last | split: "|" | first | split: "," -%}
+  {%- assign asabs = abits[0] | plus: 0 -%}
+  {%- for b_entry in siblings -%}
+    {%- assign bp = b_entry | split: "=" -%}
+    {%- assign bid = bp[0] -%}
+    {%- if bid != aid and bp[1] == apid -%}
+      {%- assign bneedle = "|" | append: bid | append: "=" -%}
+      {%- assign bbits = reg | split: bneedle | last | split: "|" | first | split: "," -%}
+      {%- assign bsabs = bbits[0] | plus: 0 -%}
+      {%- assign beabs = bbits[1] | plus: 0 -%}
+      {%- assign gap = asabs | minus: beabs -%}
+      {%- if gap >= 0 and gap <= 4 -%}
+        {%- assign amark = "|" | append: aid | append: "|" -%}
+        {%- assign bmark = "|" | append: bid | append: "|" -%}
+        {%- unless chain_curve_skip contains amark -%}{%- assign chain_curve_skip = chain_curve_skip | append: amark -%}{%- endunless -%}
+        {%- unless chain_merge_skip contains bmark -%}{%- assign chain_merge_skip = chain_merge_skip | append: bmark -%}{%- endunless -%}
+        {%- assign pairmark = "|" | append: bid | append: "=" -%}
+        {%- unless chain_succ contains pairmark -%}{%- assign chain_succ = chain_succ | append: pairmark | append: aid | append: "|" -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- assign chain_top_of = "" -%}
+{%- for t in all_ids -%}
+  {%- assign cur = t -%}
+  {%- for step in (0..9) -%}
+    {%- assign cmark = "|" | append: cur | append: "=" -%}
+    {%- assign next_id = chain_succ | split: cmark | last | split: "|" | first -%}
+    {%- if next_id != "" and next_id != cur -%}
+      {%- assign cur = next_id -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign chain_top_of = chain_top_of | append: "|" | append: t | append: "=" | append: cur | append: "|" -%}
+{%- endfor -%}
+
+{%- comment -%} Event keys: parents open after their children and close before them; at the same month, inner lanes close above outer ones so curves do not cross. {%- endcomment -%}
+{%- for t in all_ids -%}
+  {%- assign tneedle2 = "|" | append: t | append: "=" -%}
+  {%- assign ebits = reg | split: tneedle2 | last | split: "|" | first | split: "," -%}
+  {%- assign esabs = ebits[0] | plus: 0 -%}
+  {%- assign eeabs = ebits[1] | plus: 0 -%}
+  {%- assign eopen = ebits[2] -%}
+  {%- assign elane = lane_of | split: tneedle2 | last | split: "|" | first | plus: 0 -%}
+  {%- assign inner_digit = 9 | minus: elane -%}
+  {%- assign tmark2 = "|" | append: t | append: "|" -%}
+  {%- if parent_ids contains tmark2 -%}
+    {%- assign start_prio = "0" -%}
+    {%- assign merge_prio = "1" -%}
+  {%- else -%}
+    {%- assign start_prio = "1" -%}
+    {%- assign merge_prio = "0" -%}
+  {%- endif -%}
+  {%- assign events_str = events_str | append: esabs | append: "1" | append: start_prio | append: inner_digit | append: "@" | append: t | append: "~" -%}
+  {%- assign tmark3 = "|" | append: t | append: "|" -%}
+  {%- if chain_merge_skip contains tmark3 -%}
+    {%- assign eopen = "1" -%}
+  {%- endif -%}
+  {%- if eopen != "1" -%}
+    {%- assign events_str = events_str | append: eeabs | append: "0" | append: merge_prio | append: inner_digit | append: "@" | append: t | append: "~" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign events = events_str | split: "~" | sort | reverse -%}
+
+{%- comment -%} Lane each tenure forks from: its parent's lane, or 0 for main. {%- endcomment -%}
+{%- assign pl_of = "" -%}
+{%- for t in all_ids -%}
+  {%- assign tneedle = "|" | append: t | append: "=" -%}
+  {%- assign pid = parent_of | split: tneedle | last | split: "|" | first -%}
+  {%- assign pl = "0" -%}
+  {%- if pid != "" -%}
+    {%- assign pneedle = "|" | append: pid | append: "=" -%}
+    {%- assign pl = lane_of | split: pneedle | last | split: "|" | first -%}
+  {%- endif -%}
+  {%- assign pl_of = pl_of | append: "|" | append: t | append: "=" | append: pl | append: "|" -%}
+{%- endfor -%}
+
+{%- comment -%} Row index of each start and merge event (newest first). {%- endcomment -%}
+{%- assign start_at = "" -%}
+{%- assign end_at = "" -%}
+{%- for event in events -%}
+  {%- assign idx = forloop.index0 -%}
+  {%- assign eparts = event | split: "@" -%}
+  {%- assign etype = eparts[0] | slice: 5, 1 -%}
+  {%- assign etid = eparts[1] -%}
+  {%- if etype == "1" -%}
+    {%- assign start_at = start_at | append: "|" | append: etid | append: "=" | append: idx | append: "|" -%}
+  {%- else -%}
+    {%- assign end_at = end_at | append: "|" | append: etid | append: "=" | append: idx | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign open_count = 0 -%}
+{%- capture present_graph -%}
+{%- for other in all_ids -%}
+  {%- assign oneedle = "|" | append: other | append: "=" -%}
+  {%- assign obits = reg | split: oneedle | last | split: "|" | first | split: "," -%}
+  {%- if obits[2] == "1" -%}
+    {%- assign open_count = open_count | plus: 1 -%}
+    {%- assign olane = lane_of | split: oneedle | last | split: "|" | first -%}
+    {%- assign ost = obits[3] -%}
+    <span class="career-git__rail career-git__rail--below{% if ost == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ olane }};"></span>
+    <span class="career-git__node career-git__node--open{% if ost == "1" %} career-git__node--study{% endif %}" style="--lane: {{ olane }};"></span>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+<section class="career-git" aria-labelledby="career-git-heading">
+  <h2 id="career-git-heading">Career history</h2>
+  <p class="career-git__intro">
+    Read top to bottom, newest first, like a git log: every tenure — studies
+    or work — opens a branch when it starts and closes when it ends. Tenures
+    that overlapped run as parallel branches; back-to-back tenures in the same
+    context continue on one branch with a node per tenure. Branches still open
+    end in a hollow node at present. Softeam missions fork from Softeam,
+    internships from the Master's degree, and the TotalEnergies roles from an
+    employer branch.
+  </p>
+  <div class="career-git__legend" aria-hidden="true">
+    <span class="career-git__key"><span class="career-git__swatch career-git__swatch--work"></span>Work branch</span>
+    <span class="career-git__key"><span class="career-git__swatch career-git__swatch--study"></span>Studies branch</span>
+    <span class="career-git__key"><span class="career-git__swatch career-git__swatch--open"></span>Still open today</span>
   </div>
-  {%- for band in tl.bands reversed %}
-  {%- assign lane_count = band.lanes | default: 1 -%}
-  {%- assign lane_max = lane_count | minus: 1 %}
-  <section class="career-log__branch" aria-labelledby="career-log-{{ band.id }}">
-    <header class="career-log__branch-header">
-      <h3 id="career-log-{{ band.id }}">{{ band.title }} <span class="career-log__branch-span">{{ band.span }}</span> <span class="career-log__branch-lanes">{{ band.lanes }} lanes</span></h3>
-      <p class="career-log__branch-note">{{ band.note }}</p>
-    </header>
-    <ol class="career-log__commits">
-      {%- for item in band.items %}
-        {%- assign row_highlights = nil -%}
-        {%- assign row_context = "" -%}
-        {%- if item.role -%}
-          {%- assign role = c.roles | where: "id", item.role | first -%}
-          {%- assign row_title = role.title -%}
-          {%- assign row_org = role.employer -%}
-          {%- assign row_start = role.start -%}
-          {%- assign row_end = role.end -%}
-          {%- assign row_track = item.track | default: "practice" -%}
-          {%- assign row_dates = role.start -%}
-          {%- if role.end -%}
-            {%- assign row_dates = row_dates | append: " – " | append: role.end -%}
-          {%- else -%}
-            {%- assign row_dates = row_dates | append: " – Present" -%}
-          {%- endif -%}
-          {%- assign row_context = role.employerContext -%}
-          {%- if role.location -%}
-            {%- assign row_context = row_context | append: " · " | append: role.location -%}
-          {%- endif -%}
-          {%- if role.responsibilityType -%}
-            {%- assign row_context = row_context | append: " · " | append: role.responsibilityType -%}
-          {%- endif -%}
-          {%- if role.teamSize -%}
-            {%- assign row_context = row_context | append: " · " | append: role.teamSize | append: " people" -%}
-          {%- endif -%}
-          {%- if role.budgetAuthority -%}
-            {%- assign row_context = row_context | append: " · " | append: role.budgetAuthority -%}
-          {%- endif -%}
-          {%- assign row_highlights = role.highlights -%}
-        {%- else -%}
-          {%- assign row_title = item.label -%}
-          {%- assign row_org = "" -%}
-          {%- assign row_start = item.start -%}
-          {%- assign row_end = item.end -%}
-          {%- assign row_track = item.track | default: "learning" -%}
-          {%- assign row_dates = item.start | append: " – " | append: item.end -%}
+  <ol class="career-git__rows" style="--lane-count: {{ lane_count }};">
+    <li class="career-git__row career-git__row--present">
+      <div class="career-git__graph" aria-hidden="true">
+        {{ present_graph }}
+      </div>
+      <div class="career-git__body">
+        <p class="career-git__present-line"><strong>Present</strong> <span class="career-git__present-date">{{ site.time | date: "%b %Y" }}</span> · {{ open_count }} branches still open</p>
+      </div>
+    </li>
+{%- for event in events -%}
+  {%- assign r = forloop.index0 -%}
+  {%- assign eparts = event | split: "@" -%}
+  {%- assign raw = eparts[0] -%}
+  {%- assign kind_digit = raw | slice: 5, 1 -%}
+  {%- assign tid = eparts[1] -%}
+  {%- assign needle = "|" | append: tid | append: "=" -%}
+  {%- assign bits = reg | split: needle | last | split: "|" | first | split: "," -%}
+  {%- assign sabs = bits[0] | plus: 0 -%}
+  {%- assign eabs = bits[1] | plus: 0 -%}
+  {%- assign open_bit = bits[2] -%}
+  {%- assign study = bits[3] -%}
+  {%- assign lane_val = lane_of | split: needle | last | split: "|" | first -%}
+  {%- assign lane_num = lane_val | plus: 0 -%}
+  {%- assign pl_str = pl_of | split: needle | last | split: "|" | first -%}
+  {%- assign pl_num = pl_str | plus: 0 -%}
+  {%- if lane_num > pl_num -%}
+    {%- assign curve_left = pl_num -%}
+    {%- assign curve_span = lane_num | minus: pl_num -%}
+    {%- assign child_right = true -%}
+  {%- else -%}
+    {%- assign curve_left = lane_num -%}
+    {%- assign curve_span = pl_num | minus: lane_num -%}
+    {%- assign child_right = false -%}
+  {%- endif -%}
+  {%- assign months = eabs | minus: sabs | plus: 1 -%}
+  {%- assign years = months | divided_by: 12 -%}
+  {%- assign rem = months | modulo: 12 -%}
+  {%- if kind_digit == "1" -%}
+    {%- assign kind = "start" -%}
+  {%- else -%}
+    {%- assign kind = "merge" -%}
+  {%- endif -%}
+
+  {%- comment -%} Rails for every open or ending branch at this row. {%- endcomment -%}
+  {%- assign above_str = "" -%}
+  {%- assign below_str = "" -%}
+  {%- for other in all_ids -%}
+    {%- assign oneedle = "|" | append: other | append: "=" -%}
+    {%- assign obits = reg | split: oneedle | last | split: "|" | first | split: "," -%}
+    {%- assign s_idx = start_at | split: oneedle | last | split: "|" | first | plus: 0 -%}
+    {%- assign oskip = "|" | append: other | append: "|" -%}
+    {%- if chain_merge_skip contains oskip -%}
+      {%- assign top_id = chain_top_of | split: oneedle | last | split: "|" | first -%}
+      {%- assign topneedle = "|" | append: top_id | append: "=" -%}
+      {%- assign e_idx = end_at | split: topneedle | last | split: "|" | first | plus: 0 -%}
+    {%- elsif obits[2] == "1" -%}
+      {%- assign e_idx = 0 | minus: 1 -%}
+    {%- else -%}
+      {%- assign e_idx = end_at | split: oneedle | last | split: "|" | first | plus: 0 -%}
+    {%- endif -%}
+    {%- assign olane = lane_of | split: oneedle | last | split: "|" | first -%}
+    {%- assign ost = obits[3] -%}
+    {%- if e_idx < r and r <= s_idx -%}
+      {%- assign amark = "|" | append: olane | append: ":" | append: ost | append: "|" -%}
+      {%- unless above_str contains amark -%}{%- assign above_str = above_str | append: amark -%}{%- endunless -%}
+    {%- endif -%}
+    {%- if e_idx <= r and r < s_idx -%}
+      {%- assign bmark = "|" | append: olane | append: ":" | append: ost | append: "|" -%}
+      {%- unless below_str contains bmark -%}{%- assign below_str = below_str | append: bmark -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if kind == "start" -%}
+    {%- if study == "1" -%}
+      {%- assign sneedle = "|" | append: tid | append: "@@" -%}
+      {%- assign smeta = study_meta | split: sneedle | last | split: "|" | first | split: "@@" -%}
+      {%- assign row_title = smeta[0] -%}
+      {%- assign row_org = smeta[1] -%}
+      {%- assign row_dates = smeta[2] -%}
+      {%- assign row_context = "" -%}
+      {%- if years > 1 -%}
+        {%- assign dur_label = years | append: " years" -%}
+      {%- else -%}
+        {%- assign dur_label = "1 year" -%}
+      {%- endif -%}
+    {%- elsif study == "2" -%}
+      {%- assign sneedle = "|" | append: tid | append: "@@" -%}
+      {%- assign smeta = study_meta | split: sneedle | last | split: "|" | first | split: "@@" -%}
+      {%- assign row_title = smeta[0] -%}
+      {%- assign row_org = smeta[1] -%}
+      {%- assign row_dates = smeta[2] -%}
+      {%- assign row_context = "" -%}
+      {%- if years > 0 and rem > 0 -%}
+        {%- assign dur_label = years | append: " yr " | append: rem | append: " mo" -%}
+      {%- elsif years > 0 -%}
+        {%- assign dur_label = years | append: " yr" -%}
+      {%- else -%}
+        {%- assign dur_label = months | append: " mo" -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign role = c.roles | where: "id", tid | first -%}
+      {%- assign row_title = role.title -%}
+      {%- assign row_org = role.employer -%}
+      {%- assign row_dates = role.start | append: " – " -%}
+      {%- if role.end and role.end != "" -%}
+        {%- assign row_dates = row_dates | append: role.end -%}
+      {%- else -%}
+        {%- assign row_dates = row_dates | append: "Present" -%}
+      {%- endif -%}
+      {%- if years > 0 and rem > 0 -%}
+        {%- assign dur_label = years | append: " yr " | append: rem | append: " mo" -%}
+      {%- elsif years > 0 -%}
+        {%- assign dur_label = years | append: " yr" -%}
+      {%- else -%}
+        {%- assign dur_label = months | append: " mo" -%}
+      {%- endif -%}
+      {%- assign row_context = role.employerContext -%}
+      {%- if role.location -%}
+        {%- assign row_context = row_context | append: " · " | append: role.location -%}
+      {%- endif -%}
+      {%- if role.responsibilityType -%}
+        {%- assign row_context = row_context | append: " · " | append: role.responsibilityType -%}
+      {%- endif -%}
+      {%- if role.teamSize -%}
+        {%- assign row_context = row_context | append: " · " | append: role.teamSize | append: " people" -%}
+      {%- endif -%}
+      {%- if role.budgetAuthority -%}
+        {%- assign row_context = row_context | append: " · " | append: role.budgetAuthority -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if kind == "start" -%}
+    {%- if child_right -%}
+      {%- assign curve_path = "M0,100 C0,0 100,100 100,0" -%}
+    {%- else -%}
+      {%- assign curve_path = "M100,100 C100,0 0,100 0,0" -%}
+    {%- endif -%}
+    <li class="career-git__row career-git__row--start{% if study == "1" %} career-git__row--study{% endif %}{% if study == "2" %} career-git__row--group{% endif %}">
+      <div class="career-git__graph" aria-hidden="true">
+        {%- assign above = above_str | split: "|" -%}
+        {%- for rail in above -%}
+          {%- assign rl = rail | split: ":" -%}
+        <span class="career-git__rail career-git__rail--above{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+        {%- endfor -%}
+        {%- assign below = below_str | split: "|" -%}
+        {%- for rail in below -%}
+          {%- assign rl = rail | split: ":" -%}
+        <span class="career-git__rail career-git__rail--below{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+        {%- endfor -%}
+        {%- assign fskip = "|" | append: tid | append: "|" -%}
+        {%- if pl_num != 0 -%}
+        {%- unless chain_curve_skip contains fskip -%}
+        <svg class="career-git__curve career-git__curve--fork{% if study == "1" %} career-git__curve--study{% endif %}" style="left: calc(var(--git-origin) + {{ curve_left }} * var(--git-gap)); width: calc({{ curve_span }} * var(--git-gap));" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="{{ curve_path }}"></path></svg>
+        {%- endunless -%}
         {%- endif -%}
-        {%- if item.duration_months -%}
-          {%- assign duration = item.duration_months -%}
-          {%- assign dur_label = item.duration_label -%}
-        {%- else -%}
-          {%- assign s = row_start | strip -%}
-          {%- assign sy = s | slice: 0, 4 | plus: 0 -%}
-          {%- assign s_size = s | size -%}
-          {%- if s_size >= 7 -%}
-            {%- assign sm = s | slice: 5, 2 | plus: 0 -%}
-          {%- else -%}
-            {%- assign sm = 1 -%}
-          {%- endif -%}
-          {%- assign start_abs = sy | times: 12 | plus: sm | minus: 1 -%}
-          {%- if row_end == nil or row_end == "" -%}
-            {%- assign ey = now_y -%}
-            {%- assign em = now_m -%}
-          {%- else -%}
-            {%- assign e = row_end | strip -%}
-            {%- assign ey = e | slice: 0, 4 | plus: 0 -%}
-            {%- assign e_size = e | size -%}
-            {%- if e_size >= 7 -%}
-              {%- assign em = e | slice: 5, 2 | plus: 0 -%}
-            {%- else -%}
-              {%- assign em = 12 -%}
-            {%- endif -%}
-          {%- endif -%}
-          {%- assign end_abs = ey | times: 12 | plus: em | minus: 1 -%}
-          {%- assign duration = end_abs | minus: start_abs | plus: 1 -%}
-          {%- assign years = duration | divided_by: 12 -%}
-          {%- assign rem = duration | modulo: 12 -%}
-          {%- if years > 0 and rem > 0 -%}
-            {%- assign dur_label = years | append: " yr " | append: rem | append: " mo" -%}
-          {%- elsif years > 0 -%}
-            {%- assign dur_label = years | append: " yr" -%}
-          {%- else -%}
-            {%- assign dur_label = duration | append: " mo" -%}
-          {%- endif -%}
-        {%- endif -%}
-        {%- assign dur_h = duration | times: 0.055 | round: 2 -%}
-        {%- if dur_h < 0.25 -%}
-          {%- assign dur_h = 0.25 -%}
-        {%- endif -%}
-        {%- assign row_lane = item.lane | default: 0 -%}
-        {%- assign lane_x = row_lane | plus: 0.5 | times: 100.0 | divided_by: lane_count %}
-      <li class="career-log__commit career-log__commit--{{ row_track }}" style="--dur-h: {{ dur_h }}rem;">
-        <div class="career-log__graph" style="--lane-x: {{ lane_x | round: 2 }}%;">
-          {%- for l in (0..lane_max) %}
-            {%- assign lane_left = l | plus: 0.5 | times: 100.0 | divided_by: lane_count %}
-          <span class="career-log__lane" style="left: {{ lane_left | round: 2 }}%"></span>
+        <span class="career-git__node career-git__node--start{% if study == "1" %} career-git__node--study{% endif %}" style="--lane: {{ lane_val }};"></span>
+      </div>
+      <div class="career-git__body">
+        <div class="career-git__meta">
+          <span class="career-git__dates">{{ row_dates }}</span>
+          <span class="career-git__duration">{{ dur_label }}</span>
+        </div>
+        <h3 class="career-git__title">{{ row_title }}{% if row_org != "" %} <span class="career-git__org">— {{ row_org }}</span>{% endif %}</h3>
+        {%- if row_context != "" %}
+        <p class="career-git__context">{{ row_context }}</p>
+        {%- endif %}
+        {%- if study == "0" and role.highlights.size > 0 %}
+        <ul class="career-git__highlights">
+          {%- for h in role.highlights %}
+          <li>{{ h }}</li>
           {%- endfor %}
-          <span class="career-log__node"></span>
-          <span class="career-log__duration-bar"></span>
-        </div>
-        <div class="career-log__body">
-          <div class="career-log__meta">
-            <span class="career-log__dates">{{ row_dates }}</span>
-            <span class="career-log__duration">{{ dur_label }}</span>
-          </div>
-          <h4 class="career-log__title">{{ row_title }}{% if row_org != "" %} <span class="career-log__org">— {{ row_org }}</span>{% endif %}</h4>
-          {%- if row_context != "" %}
-          <p class="career-log__context">{{ row_context }}</p>
-          {%- endif %}
-          {%- if row_highlights %}
-          <ul class="career-log__highlights">
-            {%- for h in row_highlights %}
-            <li>{{ h }}</li>
-            {%- endfor %}
-          </ul>
-          {%- endif %}
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
-  </section>
-  {%- endfor %}
-  <p class="career-log__footnote">{{ tl.footnote }}</p>
+        </ul>
+        {%- endif %}
+      </div>
+    </li>
+  {%- else -%}
+    {%- if child_right -%}
+      {%- assign curve_path = "M100,100 C100,0 0,100 0,0" -%}
+    {%- else -%}
+      {%- assign curve_path = "M0,100 C0,0 100,100 100,0" -%}
+    {%- endif -%}
+    <li class="career-git__row career-git__row--merge{% if study == "1" %} career-git__row--study{% endif %}">
+      <div class="career-git__graph" aria-hidden="true">
+        {%- assign above = above_str | split: "|" -%}
+        {%- for rail in above -%}
+          {%- assign rl = rail | split: ":" -%}
+        <span class="career-git__rail career-git__rail--above{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+        {%- endfor -%}
+        {%- assign below = below_str | split: "|" -%}
+        {%- for rail in below -%}
+          {%- assign rl = rail | split: ":" -%}
+        <span class="career-git__rail career-git__rail--below{% if rl[1] == "1" %} career-git__rail--study{% endif %}{% if rl[0] == lane_val and pl_num != 0 %} career-git__rail--below-short{% endif %}" style="--lane: {{ rl[0] }};"></span>
+        {%- endfor -%}
+        {%- if pl_num != 0 -%}
+        <svg class="career-git__curve career-git__curve--merge{% if study == "1" %} career-git__curve--study{% endif %}" style="left: calc(var(--git-origin) + {{ curve_left }} * var(--git-gap)); width: calc({{ curve_span }} * var(--git-gap));" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="{{ curve_path }}"></path></svg>
+        {%- else -%}
+        <span class="career-git__node career-git__node--end{% if study == "1" %} career-git__node--study{% endif %}" style="--lane: {{ lane_val }};"></span>
+        {%- endif -%}
+      </div>
+    </li>
+  {%- endif -%}
+{%- endfor -%}
+  </ol>
+  <p class="career-git__footnote">
+    Dates are YYYY-MM; education entries are year-only and drawn from September
+    to August. Same-month handovers reuse a lane; back-to-back tenures under
+    one parent share a continuous branch. Durations and lanes are computed from
+    the dates in the career record.
+  </p>
 </section>
