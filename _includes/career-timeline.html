@@ -511,12 +511,16 @@
         {%- assign above = above_str | split: "|" -%}
         {%- for rail in above -%}
           {%- assign rl = rail | split: ":" -%}
+          {%- if rl[0] -%}
         <span class="career-git__rail career-git__rail--above{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+          {%- endif -%}
         {%- endfor -%}
         {%- assign below = below_str | split: "|" -%}
         {%- for rail in below -%}
           {%- assign rl = rail | split: ":" -%}
+          {%- if rl[0] -%}
         <span class="career-git__rail career-git__rail--below{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+          {%- endif -%}
         {%- endfor -%}
         {%- assign fskip = "|" | append: tid | append: "|" -%}
         {%- if pl_num != 0 -%}
@@ -555,12 +559,16 @@
         {%- assign above = above_str | split: "|" -%}
         {%- for rail in above -%}
           {%- assign rl = rail | split: ":" -%}
+          {%- if rl[0] -%}
         <span class="career-git__rail career-git__rail--above{% if rl[1] == "1" %} career-git__rail--study{% endif %}" style="--lane: {{ rl[0] }};"></span>
+          {%- endif -%}
         {%- endfor -%}
         {%- assign below = below_str | split: "|" -%}
         {%- for rail in below -%}
           {%- assign rl = rail | split: ":" -%}
+          {%- if rl[0] -%}
         <span class="career-git__rail career-git__rail--below{% if rl[1] == "1" %} career-git__rail--study{% endif %}{% if rl[0] == lane_val and pl_num != 0 %} career-git__rail--below-short{% endif %}" style="--lane: {{ rl[0] }};"></span>
+          {%- endif -%}
         {%- endfor -%}
         {%- if pl_num != 0 -%}
         <svg class="career-git__curve career-git__curve--merge{% if study == "1" %} career-git__curve--study{% endif %}" style="left: calc(var(--git-origin) + {{ curve_left }} * var(--git-gap)); width: calc({{ curve_span }} * var(--git-gap));" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="{{ curve_path }}"></path></svg>
