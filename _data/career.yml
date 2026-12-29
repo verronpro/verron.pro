@@ -67,7 +67,7 @@ person:
 metadata:
   schemaVersion: "1.0"
   source: "self-reported"
-  lastVerified: "2026-12-08"
+  lastVerified: "2026-12-29"
   canonicalUrl: "https://verron.pro/career/"
   reuse: "Public professional profile; may be used for evaluation with attribution to https://verron.pro."
 
@@ -89,6 +89,22 @@ roles:
       - "Coordinate local infrastructure and group IT services."
     evidence:
       - "https://verron.pro/about.html"
+
+  - id: "jing-joes-2026-partner"
+    employer: "Jing Joes"
+    employerContext: "Partnership for small software-oriented projects, built with AI assistance"
+    title: "Partner"
+    category: "Independent product development"
+    start: "2026-03"
+    end: null
+    location: "China"
+    responsibilityType: "partnership"
+    highlights:
+      - "Partner to develop small, software-oriented projects with AI assistance."
+      - "Building Ember字, a Chinese-learning Android app, as the partnership's first project."
+    evidence:
+      - "https://verron.pro/projects.html"
+      - "https://emberzi.com"
 
   - id: "caring-coder-2023-content-editor"
     employer: "Caring Coder"

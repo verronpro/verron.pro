@@ -1,0 +1,97 @@
+# Presentation-only grouping for the overlap timeline on /career/.
+# Facts (titles, employers, dates) stay in _data/career.yml; this file only
+# groups role ids into narrative bands and carries the short band notes.
+# Role ids must exist in career.yml. Education items are explicit display rows.
+
+axis:
+  start: "2004-01"
+
+intro: >-
+  Four overlapping threads run through the chronology: studies and early
+  internships, consulting assignments under Softeam, the TotalEnergies Digital
+  Factory years, and current work in China. Every band shares one 2004–present
+  time axis, so concurrent roles line up vertically.
+
+footnote: >-
+  Where only years are recorded, education bars are positioned on school-year
+  boundaries (September to summer) while the labels keep the recorded years.
+  Role dates come from the canonical career data behind this page.
+
+bands:
+  - id: "foundations"
+    title: "Foundations — education and early internships"
+    span: "2004 – 2013"
+    note: >-
+      The engineering degree at Polytech Angers (2007–2013) spans every early
+      internship rather than following them: ThyssenKrupp (2008), MONROC (2011),
+      Thales (2012) and Worldline (2013) all sit inside those study years. The
+      kayak instructor season (2007) sits between the baccalaureate and the
+      engineering cycle.
+    items:
+      - type: "education"
+        track: "learning"
+        label: "Baccalaureate, Sciences — Lycée David d'Angers"
+        start: "2004"
+        end: "2007"
+        pos_start: "2004-09"
+        pos_end: "2007-06"
+      - type: "education"
+        track: "learning"
+        label: "Master of Engineering — Polytech Angers"
+        start: "2007"
+        end: "2013"
+        pos_start: "2007-09"
+        pos_end: "2013-08"
+      - role: "blue-bear-2007-kayak-instructor"
+      - role: "thyssenkrupp-2008-intern"
+        track: "learning"
+      - role: "monroc-2011-intern"
+        track: "learning"
+      - role: "thales-2012-intern"
+        track: "learning"
+      - role: "worldline-2013-intern"
+        track: "learning"
+
+  - id: "softeam"
+    title: "Softeam consulting and client assignments"
+    span: "2013 – 2021"
+    note: >-
+      One consulting tenure at Softeam Cadextan (September 2013 – February 2021)
+      contains six successive client assignments, from Banque Postale to BNP
+      Paribas. The Softeam bar is the umbrella; the rows below it are the
+      missions that sit inside it.
+    items:
+      - role: "softeam-2013-consultant"
+      - role: "banque-postale-2013-data-analyst"
+      - role: "enedis-2014-java-engineer"
+      - role: "amundi-2015-java-engineer"
+      - role: "enedis-2016-craftsman"
+      - role: "bnp-paribas-2019-advisor"
+      - role: "bnp-paribas-2020-lead-engineer"
+
+  - id: "totalenergies"
+    title: "TotalEnergies Digital Factory"
+    span: "2021 – 2024"
+    note: >-
+      Three mandates overlap inside the same three years: team lead (February
+      2021 – October 2022), elected staff representative (March 2022 – January
+      2024) and craftsmanship coach (October 2022 – January 2024). The team lead
+      to coach handover is a clean October 2022 boundary; the staff mandate runs
+      across both.
+    items:
+      - role: "totalenergies-2021-team-lead"
+      - role: "totalenergies-2022-social-committee-secretary"
+      - role: "totalenergies-2022-craftsmanship-coach"
+
+  - id: "china"
+    title: "China, independent practice and partnership"
+    span: "2023 – present"
+    note: >-
+      Caring Coder began in June 2023, while the TotalEnergies mandates shown
+      above were still running and before the move to EDF China in February
+      2024. The Jing Joes partnership began in March 2026, with Ember字 as its
+      first project. All three engagements are concurrent today.
+    items:
+      - role: "caring-coder-2023-content-editor"
+      - role: "edf-china-2024-ciso-it-manager"
+      - role: "jing-joes-2026-partner"

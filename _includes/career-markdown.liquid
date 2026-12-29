@@ -12,6 +12,10 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 
 {{ p.careerIntent }}
 
+{% unless page.url == "/career.md" %}
+{% include career-timeline.html %}
+{% endunless %}
+
 ## Career chronology
 
 {% for role in c.roles %}### {{ role.title }} — {{ role.employer }}
