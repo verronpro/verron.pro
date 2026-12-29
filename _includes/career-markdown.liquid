@@ -25,10 +25,27 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 
 - **{{ p.alumniOf.degree }}**, {{ p.alumniOf.name }} ({{ p.alumniOf.start }}–{{ p.alumniOf.end }})
 - **{{ p.alsoEducatedAt.degree }}**, {{ p.alsoEducatedAt.name }} ({{ p.alsoEducatedAt.start }}–{{ p.alsoEducatedAt.end }})
+{% if c.hobbies %}
+## Hobbies
+
+{% for hob in c.hobbies %}### {{ hob.title }}
+
+**{{ hob.start }} – {{ hob.end }}** · {{ hob.location }} · {{ hob.responsibilityType }}
+
+{% for h in hob.highlights %}- {{ h }}
+{% endfor %}
+{% endfor %}{% endif %}
+{% if c.lifeEvents %}
+## Life events
+
+{% for m in c.lifeEvents %}### {{ m.title }}
+
+**{{ m.date }}** · {{ m.context }}
+
+{% endfor %}{% endif %}
 {% else %}
 {% include career-timeline.html %}
 {% endif %}
-
 ## Languages
 
 {% for lang in p.knowsLanguage %}- {{ lang }}

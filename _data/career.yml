@@ -345,6 +345,7 @@ roles:
       - "https://verron.pro/about.html"
 
   - id: "blue-bear-2007-kayak-instructor"
+    parentId: "kayaking-2007-2011-youth-training"
     employer: "Blue Bear Camping"
     employerContext: "Seasonal work"
     title: "Kayak Instructor"
@@ -357,3 +358,63 @@ roles:
       - "Ran evening kayaking courses for English-speaking participants and enforced safety protocols."
     evidence:
       - "https://verron.pro/about.html"
+
+# Dated personal activities, kept separate from employment roles so they appear
+# in the career graph and profile without being reported as occupations.
+hobbies:
+  - id: "kayaking-2000-2011"
+    employer: "Personal"
+    employerContext: "Hobby"
+    title: "Canoe-kayak"
+    category: "Hobby"
+    start: "2000-01"
+    end: "2011-12"
+    location: "France"
+    responsibilityType: "twice-weekly practice, year-round"
+    highlights:
+      - "Practised canoe-kayak twice a week, year-round, from 2000 to 2011, alone or accompanied."
+
+  - id: "kayaking-2005-initiator-training"
+    parentId: "kayaking-2000-2011"
+    employer: "Personal"
+    employerContext: "Hobby — formal training"
+    title: "Canoe-kayak Initiator Training"
+    category: "Hobby — certification"
+    start: "2005-12"
+    end: "2006-12"
+    location: "France"
+    responsibilityType: "certification training"
+    highlights:
+      - "Formal training from late 2005 to become a certified initiator of canoe-kayak."
+      - "Certification obtained at the end of 2006."
+
+  - id: "kayaking-2007-2011-youth-training"
+    parentId: "kayaking-2000-2011"
+    employer: "Personal"
+    employerContext: "Hobby — voluntary work"
+    title: "Voluntary Canoe-kayak Youth Training"
+    category: "Hobby — voluntary work"
+    start: "2007-01"
+    end: "2011-12"
+    location: "France"
+    responsibilityType: "voluntary youth training"
+    highlights:
+      - "Trained young paddlers as a volunteer, alone or accompanied, until 2011."
+
+# Point-in-time life milestones drawn as muted one-line nodes on the main
+# lifeline. Kept out of hasOccupation in JSON-LD.
+lifeEvents:
+  - id: "life-2026-11-fatherhood"
+    date: "2026-11"
+    title: "Became a father"
+    context: "Father since November 2026"
+
+  - id: "life-2024-08-marriage"
+    date: "2024-08"
+    title: "Married"
+    context: "Husband since August 2024"
+
+  - id: "life-2024-02-move-to-china"
+    date: "2024-02"
+    title: "Moved to China"
+    context: "Rejoined my then girlfriend in China"

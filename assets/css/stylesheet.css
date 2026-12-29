@@ -1275,6 +1275,7 @@ html[data-theme='dark'] {
 }
 
 .career-git {
+    --git-personal: var(--hl-attr);
     --git-origin: .75rem;
     --git-gap: 1.2rem;
     --git-node-y: .95rem;
@@ -1367,6 +1368,57 @@ html[data-theme='dark'] {
     height: .72rem;
     border: 2px solid var(--cc-primary);
     background: var(--cc-bg);
+}
+
+.career-git__rail--personal {
+    background: var(--git-personal);
+}
+
+.career-git__curve--personal path {
+    stroke: var(--git-personal);
+}
+
+.career-git__node--personal {
+    border-color: var(--git-personal);
+    background: var(--git-personal);
+}
+
+.career-git__node--open.career-git__node--personal {
+    background: var(--cc-bg);
+}
+
+.career-git__node--milestone {
+    width: .5rem;
+    height: .5rem;
+    border: 1.5px solid var(--cc-bg);
+    background: var(--cc-muted);
+    opacity: .75;
+}
+
+.career-git__row--milestone .career-git__body {
+    padding-bottom: .3rem;
+}
+
+.career-git__milestone-line {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    min-width: 0;
+    font-size: var(--cc-type--1, .75rem);
+    line-height: 1.4;
+    color: var(--cc-muted);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.career-git__milestone-date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    flex: none;
+}
+
+.career-git__milestone-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .career-git__body {
