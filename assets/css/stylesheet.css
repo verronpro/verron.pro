@@ -1284,50 +1284,6 @@ html[data-theme='dark'] {
     max-width: 100%;
 }
 
-.career-git__intro {
-    max-width: var(--cc-measure);
-}
-
-.career-git__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-    margin: .85rem 0 .5rem;
-    font-size: var(--cc-type--1, .75rem);
-    color: var(--cc-muted);
-}
-
-.career-git__key {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-}
-
-.career-git__swatch {
-    display: inline-block;
-    box-sizing: border-box;
-}
-
-.career-git__swatch--work {
-    width: 1.2rem;
-    height: 2px;
-    background: var(--cc-primary);
-}
-
-.career-git__swatch--study {
-    width: 1.2rem;
-    height: 2px;
-    background: var(--hl-const);
-}
-
-.career-git__swatch--open {
-    width: .65rem;
-    height: .65rem;
-    border: 2px solid var(--cc-primary);
-    border-radius: 50%;
-    background: var(--cc-bg);
-}
-
 .career-git__rows {
     list-style: none;
     margin: .5rem 0 0;
@@ -1352,7 +1308,6 @@ html[data-theme='dark'] {
     width: 2px;
     transform: translateX(-50%);
     background: var(--cc-primary);
-    opacity: .7;
 }
 
 .career-git__rail--above {
@@ -1367,10 +1322,6 @@ html[data-theme='dark'] {
 
 .career-git__rail--below-short {
     top: calc(var(--git-node-y) + var(--git-curve-h));
-}
-
-.career-git__rail--study {
-    background: var(--hl-const);
 }
 
 .career-git__curve {
@@ -1388,8 +1339,10 @@ html[data-theme='dark'] {
     vector-effect: non-scaling-stroke;
 }
 
-.career-git__curve--study path {
-    stroke: var(--hl-const);
+.career-git__rail--main {
+    width: 1px;
+    background: var(--cc-muted);
+    opacity: .45;
 }
 
 .career-git__node {
@@ -1416,25 +1369,6 @@ html[data-theme='dark'] {
     background: var(--cc-bg);
 }
 
-.career-git__node--end {
-    width: .45rem;
-    height: .45rem;
-    background: var(--cc-primary);
-}
-
-.career-git__node--study.career-git__node--start {
-    border-color: var(--hl-const);
-    background: var(--hl-const);
-}
-
-.career-git__node--study.career-git__node--open {
-    border-color: var(--hl-const);
-}
-
-.career-git__node--study.career-git__node--end {
-    background: var(--hl-const);
-}
-
 .career-git__body {
     min-width: 0;
     padding-bottom: .55rem;
@@ -1456,7 +1390,7 @@ html[data-theme='dark'] {
 .career-git__meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: .2rem .55rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: var(--cc-type--1, .75rem);
@@ -1518,25 +1452,57 @@ html[data-theme='dark'] {
 }
 
 .career-git__present-date {
+    color: var(--cc-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.career-git__present-date {
-    color: var(--cc-muted);
     font-size: var(--cc-type--1, .75rem);
 }
 
-.career-git__present-date {
+.career-git__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 .3rem;
+    vertical-align: middle;
+    border: 0;
+    background: none;
     color: var(--cc-muted);
-    font-size: var(--cc-type--1, .75rem);
+    cursor: pointer;
 }
 
-.career-git__footnote {
-    margin: 1rem 0 0;
-    max-width: 72ch;
-    font-size: var(--cc-type--1, .75rem);
-    line-height: 1.5;
-    color: var(--cc-muted);
+.career-git__toggle::after {
+    content: "";
+    display: inline-block;
+    width: .36rem;
+    height: .36rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .15s ease;
+}
+
+.career-git__toggle[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+}
+
+.career-git__toggle:hover {
+    color: var(--cc-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-git__toggle::after {
+        transition: none;
+    }
+}
+
+.career-git--focus .career-git__graph :is(.career-git__rail, .career-git__curve, .career-git__node):not(.is-active) {
+    opacity: .12;
+    transition: opacity .15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-git--focus .career-git__graph :is(.career-git__rail, .career-git__curve, .career-git__node):not(.is-active) {
+        transition: none;
+    }
 }
 
 @media (max-width: 600px) {
