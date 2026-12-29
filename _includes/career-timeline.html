@@ -1,115 +1,134 @@
 {%- comment -%}
-  Curated overlap bands for /career/. Facts come from _data/career.yml; grouping
-  and band notes come from _data/career_timeline.yml. Included only on the HTML
-  page so /career.md keeps its plain Markdown chronology.
+  Vertical git-log style career history for /career/. Facts come from
+  _data/career.yml; branch grouping and notes come from
+  _data/career_timeline.yml. Included only on the HTML page so /career.md keeps
+  its plain Markdown chronology.
 {%- endcomment -%}
 {%- assign c = site.data.career -%}
 {%- assign tl = site.data.career_timeline -%}
-{%- assign base = tl.axis.start %}
-{%- assign base_y = base | slice: 0, 4 | plus: 0 -%}
-{%- assign base_m = base | slice: 5, 2 | plus: 0 -%}
-{%- assign base_abs = base_y | times: 12 | plus: base_m | minus: 1 -%}
 {%- assign now_y = site.time | date: "%Y" | plus: 0 -%}
 {%- assign now_m = site.time | date: "%m" | plus: 0 -%}
-{%- assign now_abs = now_y | times: 12 | plus: now_m | minus: 1 -%}
-{%- assign span = now_abs | minus: base_abs | plus: 1 %}
-<section class="career-timeline" aria-labelledby="career-timeline-heading">
-  <h2 id="career-timeline-heading">Career at a glance</h2>
-  <p class="career-timeline__intro">{{ tl.intro }}</p>
-  <div class="career-timeline__legend" aria-hidden="true">
-    <span class="career-timeline__key"><span class="career-timeline__swatch career-timeline__swatch--practice"></span>Practice</span>
-    <span class="career-timeline__key"><span class="career-timeline__swatch career-timeline__swatch--learning"></span>Learning &amp; internships</span>
+<section class="career-log" aria-labelledby="career-log-heading">
+  <h2 id="career-log-heading">Career history</h2>
+  <p class="career-log__intro">{{ tl.intro }}</p>
+  <div class="career-log__legend" aria-hidden="true">
+    <span class="career-log__key"><span class="career-log__swatch career-log__swatch--practice"></span>Practice</span>
+    <span class="career-log__key"><span class="career-log__swatch career-log__swatch--learning"></span>Learning &amp; internships</span>
+    <span class="career-log__key"><span class="career-log__meter"></span>Bar height = duration</span>
   </div>
-  <p class="career-timeline__hint">Scroll the chart sideways to see the full timeline.</p>
-  <div class="career-timeline__scroll" tabindex="0" role="region" aria-label="Career overlap timeline">
-    <div class="career-timeline__inner">
-      <div class="career-timeline__axis" aria-hidden="true">
-        <div class="career-timeline__axis-label">Role or study</div>
-        <div class="career-timeline__axis-scale">
-          {%- for year in (base_y..now_y) -%}
-            {%- assign mod = year | modulo: 4 -%}
-            {%- if mod == 0 -%}
-              {%- assign tick_abs = year | times: 12 | minus: base_abs -%}
-              {%- assign tick_pct = tick_abs | times: 100.0 | divided_by: span %}
-          <span class="career-timeline__tick" style="left: {{ tick_pct | round: 2 }}%">{{ year }}</span>
+  {%- for band in tl.bands reversed %}
+  <section class="career-log__branch" aria-labelledby="career-log-{{ band.id }}">
+    <header class="career-log__branch-header">
+      <h3 id="career-log-{{ band.id }}">{{ band.title }} <span class="career-log__branch-span">{{ band.span }}</span></h3>
+      <p class="career-log__branch-note">{{ band.note }}</p>
+    </header>
+    <ol class="career-log__commits">
+      {%- for item in band.items %}
+        {%- assign row_highlights = nil -%}
+        {%- assign row_context = "" -%}
+        {%- if item.role -%}
+          {%- assign role = c.roles | where: "id", item.role | first -%}
+          {%- assign row_title = role.title -%}
+          {%- assign row_org = role.employer -%}
+          {%- assign row_start = role.start -%}
+          {%- assign row_end = role.end -%}
+          {%- assign row_track = item.track | default: "practice" -%}
+          {%- assign row_dates = role.start -%}
+          {%- if role.end -%}
+            {%- assign row_dates = row_dates | append: " – " | append: role.end -%}
+          {%- else -%}
+            {%- assign row_dates = row_dates | append: " – Present" -%}
+          {%- endif -%}
+          {%- assign row_context = role.employerContext -%}
+          {%- if role.location -%}
+            {%- assign row_context = row_context | append: " · " | append: role.location -%}
+          {%- endif -%}
+          {%- if role.responsibilityType -%}
+            {%- assign row_context = row_context | append: " · " | append: role.responsibilityType -%}
+          {%- endif -%}
+          {%- if role.teamSize -%}
+            {%- assign row_context = row_context | append: " · " | append: role.teamSize | append: " people" -%}
+          {%- endif -%}
+          {%- if role.budgetAuthority -%}
+            {%- assign row_context = row_context | append: " · " | append: role.budgetAuthority -%}
+          {%- endif -%}
+          {%- assign row_highlights = role.highlights -%}
+        {%- else -%}
+          {%- assign row_title = item.label -%}
+          {%- assign row_org = "" -%}
+          {%- assign row_start = item.start -%}
+          {%- assign row_end = item.end -%}
+          {%- assign row_track = item.track | default: "learning" -%}
+          {%- assign row_dates = item.start | append: " – " | append: item.end -%}
+        {%- endif -%}
+        {%- if item.duration_months -%}
+          {%- assign duration = item.duration_months -%}
+          {%- assign dur_label = item.duration_label -%}
+        {%- else -%}
+          {%- assign s = row_start | strip -%}
+          {%- assign sy = s | slice: 0, 4 | plus: 0 -%}
+          {%- assign s_size = s | size -%}
+          {%- if s_size >= 7 -%}
+            {%- assign sm = s | slice: 5, 2 | plus: 0 -%}
+          {%- else -%}
+            {%- assign sm = 1 -%}
+          {%- endif -%}
+          {%- assign start_abs = sy | times: 12 | plus: sm | minus: 1 -%}
+          {%- if row_end == nil or row_end == "" -%}
+            {%- assign ey = now_y -%}
+            {%- assign em = now_m -%}
+          {%- else -%}
+            {%- assign e = row_end | strip -%}
+            {%- assign ey = e | slice: 0, 4 | plus: 0 -%}
+            {%- assign e_size = e | size -%}
+            {%- if e_size >= 7 -%}
+              {%- assign em = e | slice: 5, 2 | plus: 0 -%}
+            {%- else -%}
+              {%- assign em = 12 -%}
             {%- endif -%}
-          {%- endfor %}
-          <span class="career-timeline__tick career-timeline__tick--end" style="left: 100%">Present</span>
+          {%- endif -%}
+          {%- assign end_abs = ey | times: 12 | plus: em | minus: 1 -%}
+          {%- assign duration = end_abs | minus: start_abs | plus: 1 -%}
+          {%- assign years = duration | divided_by: 12 -%}
+          {%- assign rem = duration | modulo: 12 -%}
+          {%- if years > 0 and rem > 0 -%}
+            {%- assign dur_label = years | append: " yr " | append: rem | append: " mo" -%}
+          {%- elsif years > 0 -%}
+            {%- assign dur_label = years | append: " yr" -%}
+          {%- else -%}
+            {%- assign dur_label = duration | append: " mo" -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- assign dur_h = duration | times: 0.055 | round: 2 -%}
+        {%- if dur_h < 0.4 -%}
+          {%- assign dur_h = 0.25 -%}
+        {%- endif %}
+      <li class="career-log__commit career-log__commit--{{ row_track }}" style="--dur-h: {{ dur_h }}rem;">
+        <div class="career-log__graph" aria-hidden="true">
+          <span class="career-log__node"></span>
+          <span class="career-log__duration-bar"></span>
         </div>
-      </div>
-      {%- for band in tl.bands %}
-      <section class="career-band" aria-labelledby="career-band-{{ band.id }}">
-        <header class="career-band__header">
-          <h3 id="career-band-{{ band.id }}">{{ band.title }} <span class="career-band__span">{{ band.span }}</span></h3>
-          <p class="career-band__note">{{ band.note }}</p>
-        </header>
-        <ol class="career-band__rows">
-          {%- for item in band.items %}
-            {%- if item.role -%}
-              {%- assign role = c.roles | where: "id", item.role | first -%}
-              {%- assign row_title = role.title -%}
-              {%- assign row_org = role.employer -%}
-              {%- assign row_start = role.start -%}
-              {%- assign row_end = role.end -%}
-              {%- assign row_track = item.track | default: "practice" -%}
-              {%- assign row_dates = role.start -%}
-              {%- if role.end -%}
-                {%- assign row_dates = row_dates | append: " – " | append: role.end -%}
-              {%- else -%}
-                {%- assign row_dates = row_dates | append: " – Present" -%}
-              {%- endif -%}
-            {%- else -%}
-              {%- assign row_title = item.label -%}
-              {%- assign row_org = "" -%}
-              {%- assign row_start = item.pos_start | default: item.start -%}
-              {%- assign row_end = item.pos_end | default: item.end -%}
-              {%- assign row_track = item.track | default: "learning" -%}
-              {%- assign row_dates = item.start | append: " – " | append: item.end -%}
-            {%- endif -%}
-            {%- assign s = row_start | strip -%}
-            {%- assign sy = s | slice: 0, 4 | plus: 0 -%}
-            {%- assign s_size = s | size -%}
-            {%- if s_size >= 7 -%}
-              {%- assign sm = s | slice: 5, 2 | plus: 0 -%}
-            {%- else -%}
-              {%- assign sm = 1 -%}
-            {%- endif -%}
-            {%- assign start_abs = sy | times: 12 | plus: sm | minus: 1 -%}
-            {%- if row_end == nil or row_end == "" -%}
-              {%- assign ey = now_y -%}
-              {%- assign em = now_m -%}
-            {%- else -%}
-              {%- assign e = row_end | strip -%}
-              {%- assign ey = e | slice: 0, 4 | plus: 0 -%}
-              {%- assign e_size = e | size -%}
-              {%- if e_size >= 7 -%}
-                {%- assign em = e | slice: 5, 2 | plus: 0 -%}
-              {%- else -%}
-                {%- assign em = 12 -%}
-              {%- endif -%}
-            {%- endif -%}
-            {%- assign end_abs = ey | times: 12 | plus: em | minus: 1 -%}
-            {%- assign offset = start_abs | minus: base_abs -%}
-            {%- assign duration = end_abs | minus: start_abs | plus: 1 -%}
-            {%- assign left_pct = offset | times: 100.0 | divided_by: span -%}
-            {%- assign width_pct = duration | times: 100.0 | divided_by: span %}
-          <li class="career-band__row">
-            <div class="career-band__label">
-              <span class="career-band__title">{{ row_title }}</span>
-              <span class="career-band__meta">{% if row_org != "" %}{{ row_org }} · {% endif %}{{ row_dates }}</span>
-            </div>
-            <div class="career-band__track">
-              <span class="career-band__bar career-band__bar--{{ row_track }}"
-                    style="left: {{ left_pct | round: 3 }}%; width: {{ width_pct | round: 3 }}%;"
-                    title="{{ row_title }}{% if row_org != '' %} — {{ row_org }}{% endif %} ({{ row_dates }})"
-                    aria-hidden="true"></span>
-            </div>
-          </li>
-          {%- endfor %}
-        </ol>
-      </section>
+        <div class="career-log__body">
+          <div class="career-log__meta">
+            <span class="career-log__dates">{{ row_dates }}</span>
+            <span class="career-log__duration">{{ dur_label }}</span>
+          </div>
+          <h4 class="career-log__title">{{ row_title }}{% if row_org != "" %} <span class="career-log__org">— {{ row_org }}</span>{% endif %}</h4>
+          {%- if row_context != "" %}
+          <p class="career-log__context">{{ row_context }}</p>
+          {%- endif %}
+          {%- if row_highlights %}
+          <ul class="career-log__highlights">
+            {%- for h in row_highlights %}
+            <li>{{ h }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </li>
       {%- endfor %}
-    </div>
-  </div>
-  <p class="career-timeline__footnote">{{ tl.footnote }}</p>
+    </ol>
+  </section>
+  {%- endfor %}
+  <p class="career-log__footnote">{{ tl.footnote }}</p>
 </section>

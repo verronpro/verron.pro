@@ -1269,22 +1269,22 @@ html[data-theme='dark'] {
     }
 }
 
-/* 11. CAREER OVERLAP TIMELINE (/career/) */
+/* 11. VERTICAL CAREER LOG (/career/) */
 .home-grid > .home-main {
     min-width: 0;
 }
 
-.career-timeline {
+.career-log {
     margin: 2rem 0 2.5rem;
     min-width: 0;
     max-width: 100%;
 }
 
-.career-timeline__intro {
+.career-log__intro {
     max-width: var(--cc-measure);
 }
 
-.career-timeline__legend {
+.career-log__legend {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem 1.25rem;
@@ -1293,110 +1293,49 @@ html[data-theme='dark'] {
     color: var(--cc-muted);
 }
 
-.career-timeline__key {
+.career-log__key {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
 }
 
-.career-timeline__swatch {
+.career-log__swatch {
     display: inline-block;
     width: 1.4rem;
     height: .75rem;
     box-sizing: border-box;
 }
 
-.career-timeline__swatch--practice {
-    background: var(--cc-primary-10);
-    border-left: 3px solid var(--cc-primary);
+.career-log__swatch--practice {
+    background: var(--cc-primary);
 }
 
-.career-timeline__swatch--learning {
-    background: var(--cc-surface);
-    border: 1px dashed var(--hl-const);
+.career-log__swatch--learning {
+    background: var(--hl-const);
 }
 
-.career-timeline__hint {
-    display: none;
-    margin: .25rem 0 .5rem;
-    font-size: var(--cc-type--1, .75rem);
-    color: var(--cc-muted);
+.career-log__meter {
+    display: inline-block;
+    width: 4px;
+    height: 1rem;
+    border-radius: 2px;
+    background: var(--cc-primary);
 }
 
-.career-timeline__scroll {
-    border: 1px solid var(--cc-border);
-    background: var(--cc-bg);
-    padding: .9rem 1rem 1rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+.career-log__branch {
+    margin-top: 1.75rem;
 }
 
-.career-timeline__scroll:focus-visible {
-    outline: 3px solid var(--cc-primary);
-    outline-offset: 2px;
-}
-
-.career-timeline__inner {
-    min-width: 640px;
-}
-
-.career-timeline__axis,
-.career-band__row {
-    display: grid;
-    grid-template-columns: minmax(10.5rem, 14rem) minmax(0, 1fr);
-    column-gap: .9rem;
-    align-items: center;
-}
-
-.career-timeline__axis {
-    margin-bottom: .35rem;
-}
-
-.career-timeline__axis-label {
-    font-size: var(--cc-type--1, .75rem);
-    color: var(--cc-muted);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-}
-
-.career-timeline__axis-scale {
-    position: relative;
-    height: 1.6rem;
-    border-bottom: 1px solid var(--cc-border);
-}
-
-.career-timeline__tick {
-    position: absolute;
-    bottom: .2rem;
-    transform: translateX(-50%);
-    font-size: var(--cc-type--1, .75rem);
-    color: var(--cc-muted);
-    white-space: nowrap;
-}
-
-.career-timeline__tick::after {
-    content: "";
-    display: block;
-    width: 1px;
-    height: .3rem;
-    margin: .1rem auto 0;
-    background: var(--cc-border);
-}
-
-.career-timeline__tick--end {
-    transform: translateX(-100%);
-}
-
-.career-band {
+.career-log__branch + .career-log__branch {
     border-top: 1px solid var(--cc-border);
-    padding: .95rem 0 .35rem;
+    padding-top: 1.5rem;
 }
 
-.career-timeline__axis + .career-band {
-    border-top: 0;
+.career-log__branch-header {
+    padding-left: 3.1rem;
 }
 
-.career-band__header h3 {
+.career-log__branch-header h3 {
     margin: 0;
     font-size: var(--cc-type-2, 1.125rem);
     font-weight: 650;
@@ -1404,7 +1343,7 @@ html[data-theme='dark'] {
     color: var(--cc-text);
 }
 
-.career-band__span {
+.career-log__branch-span {
     display: inline-block;
     margin-left: .35rem;
     font-size: var(--cc-type--1, .75rem);
@@ -1414,7 +1353,7 @@ html[data-theme='dark'] {
     white-space: nowrap;
 }
 
-.career-band__note {
+.career-log__branch-note {
     margin: .35rem 0 .75rem;
     max-width: 72ch;
     font-size: var(--cc-type-0, .875rem);
@@ -1422,113 +1361,161 @@ html[data-theme='dark'] {
     color: var(--cc-muted);
 }
 
-.career-band__rows {
+.career-log__commits {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
 }
 
-.career-band__row {
-    min-height: 2rem;
+.career-log__commits::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.125rem;
+    width: 1px;
+    background: var(--cc-border);
 }
 
-.career-band__label {
+.career-log__commit {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: .85rem;
+    align-items: start;
+    min-height: calc(var(--dur-h, .4rem) + 1.6rem);
+    padding: .1rem 0 .85rem;
+}
+
+.career-log__graph {
+    position: relative;
+    min-height: 100%;
     display: flex;
-    flex-direction: column;
-    gap: .1rem;
-    line-height: 1.25;
+    justify-content: center;
+}
+
+.career-log__node {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: .7rem;
+    height: .7rem;
+    margin-top: .3rem;
+    box-sizing: border-box;
+    border: 2px solid var(--cc-primary);
+    border-radius: 50%;
+    background: var(--cc-primary);
+}
+
+.career-log__duration-bar {
+    position: absolute;
+    top: 1.05rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: var(--dur-h, .4rem);
+    border-radius: 2px;
+    background: var(--cc-primary);
+}
+
+.career-log__commit--learning .career-log__node {
+    background: var(--cc-bg);
+    border: 2px dashed var(--hl-const);
+}
+
+.career-log__commit--learning .career-log__duration-bar {
+    background: var(--hl-const);
+}
+
+.career-log__body {
     min-width: 0;
+    padding-bottom: .15rem;
 }
 
-.career-band__title {
-    font-size: var(--cc-type-0, .875rem);
-    font-weight: 600;
-    color: var(--cc-text);
-}
-
-.career-band__meta {
+.career-log__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2rem .55rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: var(--cc-type--1, .75rem);
+    line-height: 1.4;
     color: var(--cc-muted);
 }
 
-.career-band__track {
-    position: relative;
-    height: 1.15rem;
-    min-width: 0;
+.career-log__dates {
+    color: var(--cc-text);
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.career-band__track::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 1px;
-    background: var(--cc-border);
-    opacity: .35;
-}
-
-.career-band__bar {
-    position: absolute;
-    top: .12rem;
-    bottom: .12rem;
-    display: block;
-    min-width: 4px;
-    box-sizing: border-box;
-    border-radius: 1px;
-}
-
-.career-band__bar--practice {
-    background: var(--cc-primary-10);
-    border-left: 3px solid var(--cc-primary);
-}
-
-.career-band__bar--learning {
+.career-log__duration {
+    padding: .02rem .45rem;
+    border: 1px solid var(--cc-border);
     background: var(--cc-surface);
-    border: 1px dashed var(--hl-const);
+    color: var(--cc-muted);
+    white-space: nowrap;
 }
 
-.career-timeline__footnote {
-    margin: .65rem 0 0;
+.career-log__title {
+    margin: .2rem 0 0;
+    font-size: var(--cc-type-1, 1rem);
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--cc-text);
+}
+
+.career-log__org {
+    font-weight: 500;
+    color: var(--cc-muted);
+}
+
+.career-log__context {
+    margin: .15rem 0 .4rem;
+    font-size: var(--cc-type--1, .75rem);
+    line-height: 1.45;
+    color: var(--cc-muted);
+}
+
+.career-log__highlights {
+    margin: .25rem 0 0;
+    padding-left: 1.1rem;
+    font-size: var(--cc-type-0, .875rem);
+    line-height: 1.5;
+}
+
+.career-log__highlights li {
+    margin: .15rem 0;
+}
+
+.career-log__footnote {
+    margin: 1rem 0 0;
     max-width: 72ch;
     font-size: var(--cc-type--1, .75rem);
     line-height: 1.5;
     color: var(--cc-muted);
 }
 
-@media (max-width: 760px) {
-    .career-timeline__hint {
-        display: block;
+@media (max-width: 600px) {
+    .career-log__branch-header {
+        padding-left: 0;
     }
 
-    .career-timeline__scroll {
-        padding: .75rem;
+    .career-log__commit {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+        column-gap: .65rem;
     }
 
-    .career-timeline__inner {
-        min-width: 600px;
+    .career-log__commits::before {
+        left: .875rem;
     }
 }
 
 @media print {
-    .career-timeline__hint {
-        display: none;
-    }
-
-    .career-timeline__scroll {
-        border: none;
-        padding: 0;
-        overflow: visible;
-    }
-
-    .career-timeline__inner {
-        min-width: 0;
-    }
-
-    .career-band__bar {
+    .career-log__node,
+    .career-log__duration-bar,
+    .career-log__swatch {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }

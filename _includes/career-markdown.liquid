@@ -12,10 +12,7 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 
 {{ p.careerIntent }}
 
-{% unless page.url == "/career.md" %}
-{% include career-timeline.html %}
-{% endunless %}
-
+{% if page.url == "/career.md" %}
 ## Career chronology
 
 {% for role in c.roles %}### {{ role.title }} — {{ role.employer }}
@@ -28,6 +25,9 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 
 - **{{ p.alumniOf.degree }}**, {{ p.alumniOf.name }} ({{ p.alumniOf.start }}–{{ p.alumniOf.end }})
 - **{{ p.alsoEducatedAt.degree }}**, {{ p.alsoEducatedAt.name }} ({{ p.alsoEducatedAt.start }}–{{ p.alsoEducatedAt.end }})
+{% else %}
+{% include career-timeline.html %}
+{% endif %}
 
 ## Languages
 

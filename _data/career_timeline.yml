@@ -1,21 +1,16 @@
-# Presentation-only grouping for the overlap timeline on /career/.
+# Presentation-only grouping for the vertical career log on /career/.
 # Facts (titles, employers, dates) stay in _data/career.yml; this file only
-# groups role ids into narrative bands and carries the short band notes.
+# groups role ids into narrative branches and carries the short branch notes.
 # Role ids must exist in career.yml. Education items are explicit display rows.
 
-axis:
-  start: "2004-01"
-
 intro: >-
-  Four overlapping threads run through the chronology: studies and early
-  internships, consulting assignments under Softeam, the TotalEnergies Digital
-  Factory years, and current work in China. Every band shares one 2004–present
-  time axis, so concurrent roles line up vertically.
+  Four branches, newest first, like a git log. Every experience appears once;
+  the vertical bar below its node is scaled to its duration (longest = 7 yr
+  6 mo), and each branch gathers the roles that overlapped.
 
 footnote: >-
-  Where only years are recorded, education bars are positioned on school-year
-  boundaries (September to summer) while the labels keep the recorded years.
-  Role dates come from the canonical career data behind this page.
+  Durations are calculated from recorded start and end dates. Year-only
+  education entries show whole years.
 
 bands:
   - id: "foundations"
@@ -33,15 +28,15 @@ bands:
         label: "Baccalaureate, Sciences — Lycée David d'Angers"
         start: "2004"
         end: "2007"
-        pos_start: "2004-09"
-        pos_end: "2007-06"
+        duration_months: 36
+        duration_label: "3 years"
       - type: "education"
         track: "learning"
         label: "Master of Engineering — Polytech Angers"
         start: "2007"
         end: "2013"
-        pos_start: "2007-09"
-        pos_end: "2013-08"
+        duration_months: 72
+        duration_label: "6 years"
       - role: "blue-bear-2007-kayak-instructor"
       - role: "thyssenkrupp-2008-intern"
         track: "learning"
@@ -58,7 +53,7 @@ bands:
     note: >-
       One consulting tenure at Softeam Cadextan (September 2013 – February 2021)
       contains six successive client assignments, from Banque Postale to BNP
-      Paribas. The Softeam bar is the umbrella; the rows below it are the
+      Paribas. The Softeam entry is the umbrella; the entries below it are the
       missions that sit inside it.
     items:
       - role: "softeam-2013-consultant"
