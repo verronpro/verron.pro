@@ -30,7 +30,7 @@ jobs:
         with:
           # Stay on 4.0 until google-protobuf supports Ruby 4.1's rb_len_t ABI
           # (protocolbuffers/protobuf#30941); Jekyll's sass-embedded needs it.
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: 2
 
