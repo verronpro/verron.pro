@@ -1,36 +1,17 @@
 # Blog TODO — open work and working record
 
 Merged 2026-12-08 from `AI-Review-Implementation-Plan.md` (retired and deleted) into this file.
-Sections 1–5 are open work. Sections 6–12 are reference: closed conclusions kept because they
-could inform future work.
+Sections 2–5 are open work (§3 capability map parked until root `TODO.md` CTO facts arrive; §4
+revisit only). Sections 1 and 6–13 are closed records and reference, kept because they could
+inform future work. Completed checklists live in git history.
 
 ## 1. Outdated content — stale posts (Ahrefs Site Audit, Dec 23 crawl; closed 2026-12-24)
 
-Dec 23 crawl: 104 internal URLs analyzed, Health Score 97, Errors 4,
-Warnings 76, Notices 48 (−2 vs the previous crawl per the email). The Dec 2 crawl had
-flagged 17 posts untouched since the 2026-03-23/24 sweeps (everything from
-`2023-06-01` up to `2026-01-01`, plus `2026-04-05` and `2026-05-03`); Dec 23
-reports 36 pages "Content not refreshed in 12+ months". That uses a broader
-12-month cutoff, so the two sets overlap but are not identical.
-
-- [x] 1.1 Fix the 4 "Non-canonical page in sitemap" errors, the only critical
-  issue in the Dec 23 crawl. Align each page's canonical with its sitemap URL.
-  Start with the four clean-URL stubs (`/about/`, `/projects/`, `/archive/`,
-  `/contact/`) added 2026-12-08.
-- [x] 1.2 Cheapest honest refresh: a dated addendum paragraph on the keepers
-  (e.g. the v3-overhaul post pointing at 4.0; "3.1 stabilizing" pointing at
-  3.9/4.0) — clears `dateModified` when committed and the flag on the next crawl.
-  **Awaiting Joseph's pick** — historical monthly-commit posts may be better
-  left as history.
-- [x] 1.3 Check the 7 "Structured data has schema.org validation error" notices,
-  likely around the enriched `Person`/`ProfilePage` JSON-LD shipped 2026-12-08.
-- [x] 1.4 Optional SEO hygiene from the Dec 23 crawl: 63 titles too long,
-  9 meta descriptions too short, 5 too long, 4 missing or empty, 4 orphan
-  pages, 1 3XX redirect, 1 missing H1. Closed 2026-12-24: shortened the title suffix,
-  rewrote all 14 short/long descriptions plus 4 stub descriptions, added a homepage H1,
-  shortened the 23 remaining long post titles to 70 chars or less, and added dated 4.0
-  addenda to the four remaining version-superseded keepers. Zero title, description or
-  H1 findings left.
+Closed 2026-12-24: canonical fixes for the four clean-URL stubs, schema.org notices checked,
+dated addenda on version-superseded keepers and full SEO hygiene (title suffix, all description
+rewrites, homepage H1, long titles ≤70 chars) done — zero title, description or H1 findings
+left. Dec 23 crawl baseline: 104 internal URLs, Health Score 97, Errors 4, Warnings 76,
+Notices 48; 36 pages "Content not refreshed in 12+ months". Detail in the 2026-12-24 commits.
 
 ## 2. Editorial calendar — reviewed 2026-12-24
 
@@ -39,9 +20,8 @@ reports 36 pages "Content not refreshed in 12+ months". That uses a broader
   They replace the stack-organised companion draft, which was retired. All "Questions for Joseph"
   sections were answered on 2026-12-13 and removed. See root `TODO.md` for the decision record.
 - Published: Dec 7 mosaic post; Dec 14 Vermail threading post; Dec 21 office-stamper Surefire
-  post (`6df4f82`). Dec 28 gates post (`a-gate-for-every-cheap-move.md`) is prepared in `_posts/`,
-  uncommitted.
-- Calendar: Dec 28 gates post · next, the `gate-*` series (one article per gate type), Ember
+  post (`6df4f82`); Dec 28 gates post (`2026-12-28-a-gate-for-every-cheap-move.md`), committed.
+- Calendar: next, the `gate-*` series (one article per gate type), Ember
   republish and confirmed state, installable texts, share cards, office-stamper governance and
   GC-sleep · purchase ADR, Maven Central rehearsal and Vermail header in the pool.
 
@@ -116,20 +96,13 @@ Findings from the three-agent CTO validation (§6). Each one points at a capabil
 `/career.md`, `llms.txt`, enriched JSON-LD, `rel="me"` links, clean-URL stubs for
 `/about/`, `/projects/`, `/archive/`, `/contact/`, and employer names on `about.md`.
 
-Committed and pushed as `e679c2c` and `3294dee`, both GPG-signed (`%G?=G`). Pages deploy
-`47980288013` succeeded.
-
-- [x] 6.1 After deploy, fetched every live URL — all 200; internal docs 404.
-  Verified live `profile.json` (17 roles, `lastVerified: 2026-12-08`), valid
-  `ProfilePage` JSON-LD on `/career/` and `/about.html`, 4 `rel=me` links.
-- [x] 6.2 Ran three independent model families (DeepSeek-V4.1-Flash, Kimi-K3.1-Pro,
-  GLM-5.4) as profiling agents against the live site only, starting from
-  `llms.txt`, with no local-file access. All three found the 200+ coaching scope
-  labelled "coaching / matrix influence", the elected works-council role, the
-  current CISO mandate, the career intent verbatim, and the machine-readable
-  profile. All three separated demonstrated employment from open-source hobbies.
-  ChatGPT, Claude and Gemini were not available from this workspace (no API keys
-  or CLIs), so those three named agents were not run. Gaps in §5.
+Verified live after deploy: every URL 200, `profile.json` with 17 roles and
+`lastVerified: 2026-12-08`, valid `ProfilePage` JSON-LD on `/career/` and `/about.html`, four
+`rel="me"` links. Three independent model families (DeepSeek-V4.1-Flash, Kimi-K3.1-Pro,
+GLM-5.4) were run as profiling agents against the live site from `llms.txt` only: all three
+found the 200+ coaching scope, the works-council role, the CISO mandate, the career intent and
+the machine-readable profile; gaps recorded in §5. ChatGPT, Claude and Gemini could not be run
+from this workspace (no API keys or CLIs).
 
 ## 7. Decisions taken 2026-12-08
 
@@ -237,11 +210,11 @@ Closed items whose conclusion could become future work if circumstances change.
 
 ## 11. House rules
 
-- `_config.yml` `exclude`: any edit **must keep `vendor` and `.bundle`**. In Jekyll 3.x a
-  user exclude list replaces the defaults; dropping those two broke Deploy Site on
-  2026-12-03.
+- `_config.yml` `exclude`: keep `vendor` and `.bundle` listed. Jekyll 4 merges user excludes
+  with its defaults, but in the Jekyll 3 era a user list replaced them and dropping the two
+  broke Deploy Site on 2026-12-03.
 - Front matter dates: use `YYYY-MM-DD` only. A zone-less datetime is parsed as UTC by
-  YAML 1.1 and makes Jekyll 3 silently skip the page.
+  YAML 1.1 and can make Jekyll silently skip the page.
 - Folded `description: >-` blocks: every continuation line must be indented, or Jekyll
   drops the page.
 - SVG figures (if any): plain `fill`/`stroke` presentation attributes, dark theme via
