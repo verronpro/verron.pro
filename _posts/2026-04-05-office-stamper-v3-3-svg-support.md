@@ -8,7 +8,7 @@ author: Joseph
 description: Version 3.3 brings high-fidelity vector graphics support with SVG image stamping, a long-requested feature to move beyond traditional raster formats.
 ---
 
-Following our [pivot back to Spring SpEL in v3.2]({{ site.baseurl }}{% post_url
+Following our [pivot back to Spring SpEL in v3.2]({% post_url
 2026-03-01-monthly-topic-the-expression-pivot-harnessing-spring-spel %}),
 version 3.3 of `office-stamper` addresses a request that has been on my radar
 for a long time: high-fidelity vector image stamping.

@@ -13,7 +13,9 @@ guidance for this project; it does not assume any relationship to other projects
 
 ### Prerequisites
 
-- Ruby (>= 3.0 recommended) and Bundler installed.
+- Ruby 4.0.x and Bundler installed. The `github-pages` gem is not used; Jekyll 4.4.x is
+  declared directly in `Gemfile` (CI pins Ruby 4.0 because `google-protobuf`, pulled in by
+  `sass-embedded`, does not yet support Ruby 4.1's `rb_len_t` ABI).
 - On Windows, use RubyInstaller with MSYS2. Ensure `ridk install` is run to provision dev tools.
 
 ### First-time setup
@@ -66,7 +68,9 @@ verify code blocks and admonitions by hand).
 
 ### Publishing
 
-Standard GitHub Pages/Jekyll workflow: push to the default branch; GitHub Pages builds and serves.
+GitHub Actions workflow (`.github/workflows/jekyll.yml`) builds with Jekyll 4.x on Ruby 4.0,
+unpacks the shared `maven-skin` assets via `mvn generate-resources`, and deploys the artifact to
+GitHub Pages via `actions/deploy-pages`. A daily rebuild publishes future-dated posts on schedule.
 
 If building locally for verification, ensure the same gems as production are used; avoid system-wide Jekyll.
 

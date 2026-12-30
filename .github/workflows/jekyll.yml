@@ -28,9 +28,11 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.4.13'
+          # Stay on 4.0 until google-protobuf supports Ruby 4.1's rb_len_t ABI
+          # (protocolbuffers/protobuf#30941); Jekyll's sass-embedded needs it.
+          ruby-version: '4.0'
           bundler-cache: true
-          cache-version: 1
+          cache-version: 2
 
       # The layouts import assets/css/generated/**, which the POM unpacks from the
       # maven-skin artifact. Without this step Jekyll publishes the pages but the
