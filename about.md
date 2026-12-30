@@ -108,7 +108,7 @@ machine to be tested that way.
 - Maintainer of [office-stamper](https://github.com/verronpro/office-stamper) —
   actively maintained since 2022. Forked
   from [docx-stamper](https://github.com/thombergs/docx-stamper).
-- Contributor to the Java craftsmanship community via [verron.pro]({{ site.base_url }}).
+- Contributor to the Java craftsmanship community via [verron.pro]({{ site.url }}).
 - CISO & IT Manager with hands-on experience securing enterprise infrastructure
   in the energy sector.
 - [Career]({% link career/index.md %}) — full dated history and career intent.

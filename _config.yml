@@ -35,6 +35,21 @@ timezone: Asia/Shanghai
 markdown: kramdown
 highlighter: rouge
 
+liquid:
+  strict_filters: true
+
+# Define optional template flags so layouts can rely on them consistently.
+defaults:
+  - scope:
+      path: ""
+    values:
+      title:
+      toc: false
+      description:
+      image:
+      aside:
+        toc: false
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap

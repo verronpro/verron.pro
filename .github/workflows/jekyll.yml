@@ -3,6 +3,7 @@ name: Deploy Jekyll site to Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
   # Daily rebuild so posts dated in the future publish automatically
   # when their date arrives, without a new push.
@@ -15,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: false
 
 jobs:
@@ -56,10 +57,14 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      - name: Check internal links
+        run: ruby scripts/check_links.rb _site
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

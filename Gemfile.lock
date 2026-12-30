@@ -71,7 +71,7 @@ GEM
     rb-inotify (0.11.1)
       ffi (~> 1.0)
     rexml (3.4.4)
-    rouge (3.30.0)
+    rouge (4.7.0)
     safe_yaml (1.0.5)
     sass-embedded (1.109.0-x64-mingw-ucrt)
       google-protobuf (~> 4.31)
@@ -101,4 +101,4 @@ DEPENDENCIES
   tzinfo-data
 
 BUNDLED WITH
-  4.0.20
+   4.0.20
