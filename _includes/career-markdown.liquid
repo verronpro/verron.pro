@@ -42,7 +42,7 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 
 {% for m in c.lifeEvents %}### {{ m.title }}
 
-**{{ m.date }}** · {{ m.context }}
+**{{ m.date }}**{% if m.context %} · {{ m.context }}{% endif %}
 
 {% endfor %}{% endif %}
 {% else %}

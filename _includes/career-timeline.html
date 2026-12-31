@@ -529,7 +529,7 @@
         <span class="career-git__node career-git__node--milestone" style="--lane: 0;" data-lane="0" data-branch="main"></span>
       </div>
       <div class="career-git__body">
-        <p class="career-git__milestone-line" title="{{ milestone.title }} — {{ milestone.context }}"><span class="career-git__milestone-date">{{ milestone.date }}</span><span class="career-git__milestone-text">{{ milestone.title }}{% if milestone.context %} — {{ milestone.context }}{% endif %}</span></p>
+        <p class="career-git__milestone-line" title="{{ milestone.title }}{% if milestone.context %} — {{ milestone.context }}{% endif %}"><span class="career-git__milestone-date">{{ milestone.date }}</span><span class="career-git__milestone-text">{{ milestone.title }}{% if milestone.context %} — {{ milestone.context }}{% endif %}</span></p>
       </div>
     </li>
     {%- continue -%}
