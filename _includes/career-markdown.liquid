@@ -6,6 +6,7 @@
 {%- assign p = c.person -%}
 {{ p.summary }}
 
+How I work is on [About]({% link about.md %}); what I build is on [Projects]({% link projects.md %}).
 Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url }}/profile.json)
 
 ## Career intent
@@ -57,5 +58,5 @@ Last verified: {{ c.metadata.lastVerified }} · [Structured profile]({{ site.url
 {% endfor %}
 ## Elsewhere
 
-{% for link in p.sameAs %}- {{ link }}
+{% for link in p.sameAs %}- [{{ link | remove: "https://" | remove: "http://" }}]({{ link }})
 {% endfor %}

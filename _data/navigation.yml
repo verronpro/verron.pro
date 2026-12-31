@@ -32,6 +32,14 @@ header:
     url: /about.html
 
   - titles:
+      en: Career
+      zh-Hans: 职业经历
+      zh-Hant: 職業經歷
+      ko: 경력
+      fr: Carrière
+    url: /career/
+
+  - titles:
       en: Contact
       zh-Hans: 联系
       zh-Hant: 聯繫

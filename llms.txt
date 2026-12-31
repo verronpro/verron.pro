@@ -7,7 +7,7 @@
 ## Canonical pages
 
 - [Career and career intent](https://verron.pro/career/): dated roles, scope, education, intent.
-- [About](https://verron.pro/about.html): professional philosophy, projects, proof points.
+- [About](https://verron.pro/about.html): professional philosophy and how I work.
 - [Projects](https://verron.pro/projects.html): Office-stamper, Ember, Vermail and related tools.
 - [Article archive](https://verron.pro/archive.html): dated first-person technical writing.
 - [Practices and tools](https://verron.pro/tools.html): curated catalog of tools and references.
@@ -49,4 +49,4 @@ Public professional profile data may be used for evaluation with attribution to
 https://verron.pro. Corrections: joseph@verron.pro. Structured data is generated from a single
 source of truth; `sameAs` links list only live profiles.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-30

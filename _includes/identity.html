@@ -1,0 +1,15 @@
+{%- comment -%}
+  Shared identity header for /about.html and /career/.
+  Facts come from _data/career.yml — the canonical professional profile.
+{%- endcomment -%}
+{%- assign c = site.data.career -%}
+{%- assign p = c.person -%}
+<div class="identity">
+  <img class="identity__photo" src="/assets/images/joseph-verron.jpg"
+       alt="{{ p.name }} — {{ p.jobTitle }}">
+  <div>
+    <h2 class="identity__name">{{ p.name }}</h2>
+    <p class="identity__role">{{ p.jobTitle }} — {{ p.worksFor }}</p>
+    <p class="identity__tagline">{{ p.brand }} · {{ p.location }}</p>
+  </div>
+</div>

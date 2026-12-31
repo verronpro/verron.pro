@@ -1,7 +1,7 @@
 <div class="site-footer__inner container-wide">
   <div>
     <strong>{{ site.title }}</strong>
-    <p class="muted">Consultant in engineering practices and docs‑as‑code. Maintainer of Office‑stamper.</p>
+    <p class="muted">{{ site.data.career.person.jobTitle }} · {{ site.data.career.person.worksFor }} · {{ site.data.career.person.location }}</p>
   </div>
   <nav class="site-footer__links" aria-label="Footer">
     <strong>Links</strong>
@@ -10,6 +10,7 @@
       <a href="{{ site.baseurl }}/archive.html">Archive</a> ·
       <a href="{{ site.baseurl }}/projects.html">Projects</a> ·
       <a href="{{ site.baseurl }}/about.html">About</a> ·
+      <a href="{{ site.baseurl }}/career/">Career</a> ·
       <a href="{{ site.baseurl }}/contact.html">Contact</a> ·
       <a href="{{ site.baseurl }}{{ site.data.variables.default.paths.rss }}">RSS</a>
     </p>

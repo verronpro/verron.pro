@@ -13,17 +13,24 @@ time right now: **Office-stamper** (document automation, open source),
 **Ember** (a Chinese-learning app), and **Vermail** (an email client).
 
 If you want to collaborate on any of these, or if a topic would help your team,
-reach out via LinkedIn (see About) or GitHub issues.
+reach out via [Contact]({% link contact.md %}) — LinkedIn, GitHub or email.
 
 ## Office‑stamper
 
 **A Java template engine for dynamic DOCX and PPTX generation — secure by default, crafted with care.**
 
-Office‑stamper lets you design a Word or PowerPoint template in your favourite processor and stamp it at runtime with any Java object as context.
-It uses Spring Expression Language (SpEL) for powerful, type-safe expressions and preserves all formatting from the original template.
+[![GitHub Stars](https://img.shields.io/github/stars/verronpro/office-stamper?style=flat-square&logo=github&label=Stars)](https://github.com/verronpro/office-stamper)
+[![GitHub Forks](https://img.shields.io/github/forks/verronpro/office-stamper?style=flat-square&logo=github&label=Forks)](https://github.com/verronpro/office-stamper/network/members)
+[![Maven Central](https://img.shields.io/maven-central/v/pro.verron.office-stamper/engine?style=flat-square&logo=apachemaven&label=Maven+Central)](https://central.sonatype.com/artifact/pro.verron.office-stamper/engine)
+[![Issues Closed](https://img.shields.io/github/issues-closed/verronpro/office-stamper?style=flat-square&label=Issues+Closed)](https://github.com/verronpro/office-stamper/issues?q=is%3Aissue+is%3Aclosed)
 
-**Why it exists:** generating `.docx` files programmatically and compliant to company graphic guidelines is harder than it looks.
-Office‑stamper handles the edge cases — nested repeats, conditional sections, table rows, image insertion, and more — so you don't have to.
+Office‑stamper generates `.docx` and `.pptx` documents from real Word or
+PowerPoint templates with any Java object as context. It uses Spring Expression
+Language (SpEL) for type-safe expressions and preserves all formatting from the
+original template. Generating files that comply with company graphic guidelines
+is harder than it looks: Office‑stamper handles nested repeats, conditional
+sections, table rows, and image insertion so you don't have to. Maintained since
+2022, forked from [docx-stamper](https://github.com/thombergs/docx-stamper).
 
 ### Key links
 
@@ -31,7 +38,7 @@ Office‑stamper handles the edge cases — nested repeats, conditional sections
 |-----------------------|------------------------------------------------------------------------------------|
 | 📦 **Source**         | [github.com/verronpro/office-stamper](https://github.com/verronpro/office-stamper) |
 | 📖 **Docs**           | [office-stamper.verron.pro](https://office-stamper.verron.pro/engine)              |
-| 🚀 **Latest release** | v3.9 — weak-reference image pool, portable Windows EXE (December 2026)             |
+| 🚀 **Latest release** | v4.0 — docx4j-free engine, provider artifacts, portable Windows EXE (December 2026) |
 | 🪪 **License**        | MIT                                                                                |
 
 ### Quick start
@@ -40,7 +47,7 @@ Office‑stamper handles the edge cases — nested repeats, conditional sections
 <dependency>
   <groupId>pro.verron.office-stamper</groupId>
   <artifactId>engine</artifactId>
-  <version>3.9</version>
+  <version>4.0</version>
 </dependency>
 ```
 
@@ -54,11 +61,13 @@ void main(){
 }
 ```
 
-> **Coming in 4.0** — the engine is being decoupled from docx4j: a docx4j-free engine module,
-> provider artifacts (`officestamper-docx4j11` / `officestamper-docx4j17`) that each bring the
-> matching docx4j line, format-aware discovery (`OfficeStampers.stamper("pptx")`), and an
-> auditable API diff for the breaking changes. The migration machinery is already documented:
-> compatibility shims, a migration guide, and a japicmp report on every pull request.
+### 4.0 architecture
+
+The 4.0 split puts a docx4j-free engine at the centre, with
+`officestamper-docx4j11` and `officestamper-docx4j17` providers that each bring
+the matching docx4j line, format-aware discovery
+(`OfficeStampers.stamper("pptx")`), compatibility shims, a migration guide, and
+an auditable API diff on every pull request.
 
 ### Stories behind the code
 
@@ -70,14 +79,36 @@ void main(){
 - [The Expression Pivot — Harnessing Spring SpEL]({% post_url 2026-03-01-monthly-topic-the-expression-pivot-harnessing-spring-spel %})
 - [Predicting the Unpredictable — the v3 Overhaul]({% post_url 2025-12-15-monthly-topic-predicting-the-unpredictable-v3-overhaul %})
 
-### Current status
+### Status
 
-- **Shipped:** v3.9 (December 2026) — fully weak image-pool (no more memory growth on large
-  documents with images), section round-trips that converge, and a portable Windows EXE shipped
-  with the release.
-- **In progress:** 4.0 — the docx4j split described above, hardened by static analysis
-  (Sonar, Qodana) and an automated API-diff workflow.
-- **Used in:** energy sector document automation in China, where strict schema compliance and security are non-negotiable.
+- **Shipped:** v4.0 (December 2026) — docx4j-free engine, provider artifacts for
+  docx4j 11 and 17, weak-reference image pool, section round-trips that converge,
+  and a portable Windows EXE shipped with the release.
+- **In progress:** 4.1 — hardened by static analysis (Sonar, Qodana) and an
+  automated API-diff workflow.
+- **Used in:** energy sector document automation in China, where strict schema
+  compliance and security are non-negotiable, and by Java teams who let
+  business-facing users write the templates.
+
+<span id="trust"></span>
+### Adoption evidence
+
+> *"This library saved us weeks of work. The template-based approach is exactly
+> what we needed for our standardized specifications document generation
+> pipeline."*
+> — Oil & Gas enterprise Java team (TotalEnergies, Paris)
+
+> *"The stamping logic is sound, and I had .pptx slides working as expected in a
+> few hours. Shame that the engine doesn't support more complex template
+> structures."*
+> — Energy-sector developer (EDF China)
+
+External developers also leave their mark in the issue tracker. One reporter opened
+[issue #775](https://github.com/verronpro/office-stamper/issues/775) with "First of all, thank you
+very much for maintaining this project", and another ran a 95-document regression harness across
+seven versions before filing [issue #805](https://github.com/verronpro/office-stamper/issues/805).
+Those are bug reports, not endorsements, but they show the library is used far enough from my own
+machine to be tested that way.
 
 ---
 
@@ -119,14 +150,14 @@ ruling.
 Vermail is an email client I build alone — a desktop app today, with mobile
 planned in due time. Its purpose is simple: keep my exchanges with
 contacts outside China flowing over plain email, without pushing them onto
-WeChat. It syncs IMAP
-mailboxes into a local SQLite store and presents mail as conversations, not lists. It is spec-first:
-behavior lives in executable Cucumber features that are written before the kernel that satisfies
-them. Its design is driven by measured provider quirks — 163/Coremail refusing mailboxes that don't
-announce themselves, reference chains missing from 97% of real mail, CJK full-text search via
-character bigrams.
+WeChat. It syncs IMAP mailboxes into a local SQLite store and presents mail as
+conversations, not lists. It is spec-first: behavior lives in executable Cucumber
+features that are written before the kernel that satisfies them. Its design is
+driven by measured provider quirks — 163/Coremail refusing mailboxes that don't
+announce themselves, reference chains missing from 97% of real mail, CJK
+full-text search via character bigrams. In active development.
 
-In active development; the design journey is documented here:
+### Stories behind the code
 
 - [The Sync Engine]({% post_url 2026-11-02-vermail-the-sync-engine %})
 - [CJK Search with Character Bigrams]({% post_url 2026-11-09-vermail-cjk-search-character-bigrams %})
@@ -156,14 +187,21 @@ automation becomes a real product concern:
 
 ## Other ongoing projects
 
+### Personal and client sites
+
 - Le cloud familial — https://cloud.verron.pro/
 - L'espace de Pascal — https://pascal.verron.pro/
 - Les recettes d'Yvette — https://yvette.verron.pro/
 - Isabelle Muñoz, Ennoblisseur textile à l'habit en roses — https://habit-en-roses.fr/
 - Hugues Malbreil, Sculpteur — https://malbreil.fr/
+- Le coin des fantasmes — http://fantas.me
+- Best emails — http://isda.best and http://isze.best
+
+### Docs-as-code experiments
+
 - Docs‑as‑Code pipelines for diagrams
 
-## Backlog
+## Backlog — product ideas
 
 - Mock screenshot generator for Office apps (Word/PowerPoint)
   - Description: generate images that mimic editor chrome, and a sample document layout from a simple text input.
@@ -172,10 +210,8 @@ automation becomes a real product concern:
 - Word-processing SaaS on the Office-stamper base
   - Description: a hosted template-stamping service — Office-stamper as the technical base,
     Documentero as the market inspiration.
-  - Status: **Idea**. Revisits naturally once 4.0 ships and the provider model is proven.
+  - Status: **Idea**. Revisits naturally once the provider model has more production mileage.
 
-- Le coin des fantasmes — http://fantas.me
-- Best emails — http://isda.best and http://isze.best
 - Diagram‑as‑Code cookbook — seeded from Practices & Tools
   - Description: practical snippets for PlantUML, Mermaid, and Graphviz (themes, layout tricks, and export recipes) with copy‑paste ready examples.
   - Output: post series, or a dedicated repo linked from the blog.

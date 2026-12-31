@@ -193,6 +193,38 @@ input:focus-visible {
     margin: 0 0 .5rem;
 }
 
+/* Shared identity header on About and Career — facts from _data/career.yml. */
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.identity__photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.identity__name {
+    margin: 0 0 .25rem;
+}
+
+.identity__role {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.identity__tagline {
+    margin: .5rem 0 0;
+    color: var(--cc-muted);
+}
+
 /* Post rows: rules instead of boxes, with the newest post as the lead. */
 .post-card {
     border: 0;
