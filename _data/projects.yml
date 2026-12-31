@@ -1,0 +1,230 @@
+# Canonical project facts — single source of truth for /projects.html.
+# Rendered by _includes/projects.md; edit this file, never the template.
+products:
+  - id: office-stamper
+    name: Office‑stamper
+    tagline: "A Java template engine for dynamic DOCX and PPTX generation — secure by default, crafted with care."
+    badges:
+      - label: GitHub Stars
+        image: "https://img.shields.io/github/stars/verronpro/office-stamper?style=flat-square&logo=github&label=Stars"
+        url: "https://github.com/verronpro/office-stamper"
+      - label: GitHub Forks
+        image: "https://img.shields.io/github/forks/verronpro/office-stamper?style=flat-square&logo=github&label=Forks"
+        url: "https://github.com/verronpro/office-stamper/network/members"
+      - label: Maven Central
+        image: "https://img.shields.io/maven-central/v/pro.verron.office-stamper/engine?style=flat-square&logo=apachemaven&label=Maven+Central"
+        url: "https://central.sonatype.com/artifact/pro.verron.office-stamper/engine"
+      - label: Issues Closed
+        image: "https://img.shields.io/github/issues-closed/verronpro/office-stamper?style=flat-square&label=Issues+Closed"
+        url: "https://github.com/verronpro/office-stamper/issues?q=is%3Aissue+is%3Aclosed"
+    description: |-
+      Office‑stamper generates `.docx` and `.pptx` documents from real Word or
+      PowerPoint templates with any Java object as context. It uses Spring Expression
+      Language (SpEL) for type-safe expressions and preserves all formatting from the
+      original template. Generating files that comply with company graphic guidelines
+      is harder than it looks: Office‑stamper handles nested repeats, conditional
+      sections, table rows, and image insertion so you don't have to. Maintained since
+      2022, forked from [docx-stamper](https://github.com/thombergs/docx-stamper).
+    links:
+      - icon: 📦
+        label: Source
+        text: "[github.com/verronpro/office-stamper](https://github.com/verronpro/office-stamper)"
+      - icon: 📖
+        label: Docs
+        text: "[office-stamper.verron.pro](https://office-stamper.verron.pro/engine)"
+      - icon: 🚀
+        label: Latest release
+        text: "v4.0 — docx4j-free engine, provider artifacts, portable Windows EXE (December 2026)"
+      - icon: 🪪
+        label: License
+        text: MIT
+    quick_start:
+      dependency: |-
+        ```xml
+        <dependency>
+          <groupId>pro.verron.office-stamper</groupId>
+          <artifactId>engine</artifactId>
+          <version>4.0</version>
+        </dependency>
+        ```
+      code: |-
+        ```java
+        void main(){
+          var stamper = OfficeStampers.docxStamper();
+          try (var template = Files.newInputStream(templatePath);
+               var output  = Files.newOutputStream(outputPath)) {
+              stamper.stamp(template, context, output);
+          }
+        }
+        ```
+    architecture:
+      title: 4.0 architecture
+      body: |-
+        The 4.0 split puts a docx4j-free engine at the centre, with
+        `officestamper-docx4j11` and `officestamper-docx4j17` providers that each bring
+        the matching docx4j line, format-aware discovery
+        (`OfficeStampers.stamper("pptx")`), compatibility shims, a migration guide, and
+        an auditable API diff on every pull request.
+    stories:
+      - title: The Engine That Stopped Needing docx4j
+        slug: office-stamper-the-engine-that-stopped-needing-docx4j
+      - title: Shipping a Breaking Release You Can Audit
+        slug: office-stamper-shipping-a-breaking-release-you-can-audit
+      - title: When a DOCX Round Trip Stops Converging
+        slug: when-a-docx-round-trip-stops-converging
+      - title: "office-stamper 3.8: Shared Headers, Once"
+        slug: office-stamper-3-8-shared-headers-once
+      - title: Expression Safety Patterns with SpEL
+        slug: monthly-topic-expression-safety-patterns-with-spel
+      - title: The Expression Pivot — Harnessing Spring SpEL
+        slug: monthly-topic-the-expression-pivot-harnessing-spring-spel
+      - title: Predicting the Unpredictable — the v3 Overhaul
+        slug: monthly-topic-predicting-the-unpredictable-v3-overhaul
+    status:
+      - label: Shipped
+        text: "v4.0 (December 2026) — docx4j-free engine, provider artifacts for docx4j 11 and 17, weak-reference image pool, section round-trips that converge, and a portable Windows EXE shipped with the release."
+      - label: In progress
+        text: "4.1 — hardened by static analysis (Sonar, Qodana) and an automated API-diff workflow."
+      - label: Used in
+        text: "energy sector document automation in China, where strict schema compliance and security are non-negotiable, and by Java teams who let business-facing users write the templates."
+    adoption:
+      anchor: trust
+      quotes:
+        - quote: "This library saved us weeks of work. The template-based approach is exactly what we needed for our standardized specifications document generation pipeline."
+          attribution: "Oil & Gas enterprise Java team (TotalEnergies, Paris)"
+        - quote: "The stamping logic is sound, and I had .pptx slides working as expected in a few hours. Shame that the engine doesn't support more complex template structures."
+          attribution: "Energy-sector developer (EDF China)"
+      evidence: |-
+        External developers also leave their mark in the issue tracker. One reporter opened
+        [issue #775](https://github.com/verronpro/office-stamper/issues/775) with "First of all, thank you
+        very much for maintaining this project", and another ran a 95-document regression harness across
+        seven versions before filing [issue #805](https://github.com/verronpro/office-stamper/issues/805).
+        Those are bug reports, not endorsements, but they show the library is used far enough from my own
+        machine to be tested that way.
+
+  - id: ember
+    name: Ember (ember字)
+    tagline: "A Chinese-learning app that treats studying as a daily sitting, not a chore."
+    description: |-
+      Ember is an Android app for learners of Chinese: spaced repetition with FSRS, graded reader texts,
+      a CC-CEDICT dictionary of 125,000+ entries, vocabulary and grammar packages organized by level,
+      and share-your-progress cards you can hand to a friend. Grades are squares that wedge; the study
+      day starts at 4 a.m.; every design decision has an ADR behind it.
+
+      The product is now moving past the free tier: paid levels with accounts, one SKU per level,
+      Play Billing and a merchant-of-record web checkout, gated CDN downloads, and refunds that
+      uninstall what you paid for — with "a purchase belongs to the account, not the store" as the
+      ruling.
+    links:
+      - icon: 🌐
+        label: Website
+        text: "[emberzi.com](https://emberzi.com)"
+      - icon: 🤖
+        label: Google Play
+        text: "[Ember字 — com.emberzi.study](https://play.google.com/store/apps/details?id=com.emberzi.study) — live, in open testing"
+      - icon: 📝
+        label: Design record
+        text: "90+ ADRs and a 4000-scenario BDD suite, developed in the open on this blog"
+    stories:
+      - title: The Study Day and Share Cards
+        slug: emberzi-the-study-day-and-share-cards
+      - title: Slimming the Decks
+        slug: emberzi-slimming-the-decks
+      - title: Naming the Product and Going Proprietary
+        slug: emberzi-naming-the-product-and-going-proprietary
+      - title: Testing on Device with Maestro
+        slug: emberzi-testing-on-device-with-maestro
+
+  - id: vermail
+    name: Vermail
+    tagline: "A conversation-first email client — my solo answer to \"just add me on WeChat\"."
+    description: |-
+      Vermail is an email client I build alone — a desktop app today, with mobile
+      planned in due time. Its purpose is simple: keep my exchanges with
+      contacts outside China flowing over plain email, without pushing them onto
+      WeChat. It syncs IMAP mailboxes into a local SQLite store and presents mail as
+      conversations, not lists. It is spec-first: behavior lives in executable Cucumber
+      features that are written before the kernel that satisfies them. Its design is
+      driven by measured provider quirks — 163/Coremail refusing mailboxes that don't
+      announce themselves, reference chains missing from 97% of real mail, CJK
+      full-text search via character bigrams. In active development.
+    stories:
+      - title: The Sync Engine
+        slug: vermail-the-sync-engine
+      - title: CJK Search with Character Bigrams
+        slug: vermail-cjk-search-character-bigrams
+      - title: Decisions Before Code
+        slug: vermail-decisions-before-code
+      - title: Test Against the Real Server
+        slug: vermail-test-against-the-real-server
+
+ecosystem:
+  intro: |-
+    Office-stamper remains the origin project, but the work around it has become larger than a single
+    template engine. The surrounding projects address recurring needs that appear when document
+    automation becomes a real product concern:
+  projects:
+    - name: asciidoc
+      role: textual Word-document representation
+      url: "https://github.com/verronpro/asciidoc"
+      description: |-
+        representing document structures in AsciiDoc so generated `.docx` files can be tested,
+        compared, and discussed like source code. Recently released 4.1.0, with section round-trips
+        that converge.
+    - name: imageio
+      role: vector-image format support
+      url: "https://github.com/verronpro/imageio"
+      description: |-
+        ImageIO plugins and tooling so diagrams, logos, and illustrations stay sharp when embedded in Office
+        documents.
+    - name: maven-skin
+      role: Maven-based visual identity
+      url: "https://github.com/verronpro/maven-skin"
+      description: |-
+        a consistent look for the ecosystem's Maven-generated sites, keeping publishing close to
+        standard Maven practice.
+
+other:
+  sites:
+    - name: Le cloud familial
+      url: "https://cloud.verron.pro/"
+    - name: L'espace de Pascal
+      url: "https://pascal.verron.pro/"
+    - name: Les recettes d'Yvette
+      url: "https://yvette.verron.pro/"
+    - name: "Isabelle Muñoz, Ennoblisseur textile à l'habit en roses"
+      url: "https://habit-en-roses.fr/"
+    - name: Hugues Malbreil, Sculpteur
+      url: "https://malbreil.fr/"
+    - name: Le coin des fantasmes
+      url: "http://fantas.me"
+    - name: Best emails
+      url: "http://isda.best and http://isze.best"
+  experiments:
+    - Docs‑as‑Code pipelines for diagrams
+
+backlog:
+  - title: Mock screenshot generator for Office apps (Word/PowerPoint)
+    description: generate images that mimic editor chrome, and a sample document layout from a simple text input.
+    field: Status
+    detail: "**Prototype phase**. Using JavaFX as the graphical engine and the Office-stamper AsciiDoc module to compile formatted text to a JavaFX Scene. Rendering is functional but still needs refinement for clean, usable outputs."
+  - title: Word-processing SaaS on the Office-stamper base
+    description: "a hosted template-stamping service — Office-stamper as the technical base, Documentero as the market inspiration."
+    field: Status
+    detail: "**Idea**. Revisits naturally once the provider model has more production mileage."
+  - title: Diagram‑as‑Code cookbook — seeded from Practices & Tools
+    description: "practical snippets for PlantUML, Mermaid, and Graphviz (themes, layout tricks, and export recipes) with copy‑paste ready examples."
+    field: Output
+    detail: "post series, or a dedicated repo linked from the blog."
+  - title: Presentations‑as‑Code starter
+    description: "a thin starter showing Reveal.js or Marp with syntax‑highlighting presets and CI export to PDF."
+    field: Output
+    detail: "repo and short guide; link from the blog's Practices & Tools."
+
+prioritization:
+  intro: "I pick tasks that:"
+  criteria:
+    - unblock current users or reduce maintenance toil,
+    - can be shipped in small, verifiable increments,
+    - produce reusable checklists, scripts, or examples others can adopt.
+  closing: If you depend on any of these, tell me — real users trump curiosity.
